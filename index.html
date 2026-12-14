@@ -220,7 +220,7 @@
         <button class="primary" onclick="showSection('createSection')">إنشاء ملف</button>
         <button class="soft" onclick="showSection('browseSection')">الملفات (<span id="profilesCount">0</span>)</button>
         <button onclick="showSection('shortlistSection')">القائمة المختصرة (<span id="shortlistCount">0</span>)</button>
-        <button onclick="showSection('adminSection')">بوابة الإدارة</button>
+        <button onclick="openAdminGate()">بوابة الإدارة</button>
       </div>
     </div>
   </header>
@@ -296,6 +296,27 @@
           </div>
 
           <div class="field">
+            <label for="spouseWorkStatus">موقف عمل الزوجة</label>
+            <select id="spouseWorkStatus">
+              <option value="غير محددة / لا ينطبق">غير محددة / لا ينطبق</option>
+              <option value="عاملة بدوام كامل">عاملة بدوام كامل</option>
+              <option value="عاملة بدوام جزئي أو عمل حر">عاملة بدوام جزئي أو عمل حر</option>
+              <option value="ماكثة بالبيت">ماكثة بالبيت</option>
+              <option value="طالبة / متفرغة للدراسة">طالبة / متفرغة للدراسة</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="relocationReadiness">الاستعداد للانتقال</label>
+            <select id="relocationReadiness">
+              <option value="مستعد للانتقال إلى ولاية أخرى">مستعد للانتقال إلى ولاية أخرى</option>
+              <option value="مستعد للانتقال داخل الولايات المجاورة">مستعد للانتقال داخل الولايات المجاورة</option>
+              <option value="يفضّل البقاء في نفس الولاية">يفضّل البقاء في نفس الولاية</option>
+              <option value="حسب الاتفاق والتفاهم">حسب الاتفاق والتفاهم</option>
+            </select>
+          </div>
+
+          <div class="field">
             <label for="guardianRole">آلية الولي</label>
             <input id="guardianRole" type="text" placeholder="مثال: الولي المباشر يتابع التواصل" />
           </div>
@@ -313,8 +334,23 @@
         </div>
 
         <div class="field" style="margin-top:12px;">
-          <label for="bioInput">نبذة تعريفية ومواصفات الشريك المطلوب</label>
+          <label for="bioInput">نبذة تعريفية</label>
           <textarea id="bioInput" placeholder="اكتب نبذة مختصرة وجادة..."></textarea>
+        </div>
+
+        <div class="field" style="margin-top:12px;">
+          <label for="profileSummary">ملخص الملف</label>
+          <textarea id="profileSummary" placeholder="ملخص مختصر للملف (يُستكمل تلقائياً إذا تُرك فارغاً)..."></textarea>
+        </div>
+
+        <div class="field" style="margin-top:12px;">
+          <label for="partnerSpecs">مواصفات الشريك المطلوب</label>
+          <textarea id="partnerSpecs" placeholder="اذكر الصفات والمواصفات المطلوبة في شريك الحياة..."></textarea>
+        </div>
+
+        <div class="field" style="margin-top:12px;">
+          <label for="followUpNotes">ملاحظات المتابعة</label>
+          <input id="followUpNotes" type="text" placeholder="ملاحظات أو تنبيهات للمتابعة إن وجدت" />
         </div>
 
         <div class="field" style="margin-top:12px;">
@@ -358,10 +394,36 @@
       <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
         <button class="primary" onclick="saveConfig()">حفظ الإعدادات</button>
         <button onclick="testConnection()">اختبار الاتصال</button>
+        <button onclick="lockAdminGate()">قفل البوابة</button>
       </div>
       <div id="adminStatus" class="status-msg"></div>
     </section>
   </main>
+
+  <!-- نافذة دخول الإدارة بالبريد والرمز -->
+  <div id="adminLoginModal" class="modal-backdrop">
+    <div class="modal">
+      <h2>دخول بوابة الإدارة</h2>
+      <p style="font-size:13px; color:var(--muted); margin-top:0;">
+        أدخل البريد الإلكتروني الإداري ورمز الدخول للتحقق عبر النظام.
+      </p>
+      <form id="adminLoginForm">
+        <div class="field" style="margin-bottom:10px;">
+          <label for="adminEmailInput">البريد الإلكتروني الإداري *</label>
+          <input id="adminEmailInput" type="email" required placeholder="admin@example.com" />
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="adminPassInput">رمز الدخول *</label>
+          <input id="adminPassInput" type="password" required placeholder="أدخل رمز الدخول" />
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button type="button" onclick="closeAdminLoginModal()">إلغاء</button>
+          <button type="submit" class="primary" id="adminLoginBtn">تحقق ودخول</button>
+        </div>
+        <div id="adminLoginStatus" class="status-msg"></div>
+      </form>
+    </div>
+  </div>
 
   <!-- نافذة طلب التواصل عبر الولي -->
   <div id="contactModal" class="modal-backdrop">
@@ -400,6 +462,7 @@
     const STORAGE_PROFILES = "iffa_dz_profiles_v1";
     const STORAGE_SHORTLIST = "iffa_dz_shortlist_v1";
     const STORAGE_CONFIG = "iffa_dz_config_v1";
+    const POLY_VALUE = "متزوج (يرغب في التعدد)";
 
     let profiles = JSON.parse(localStorage.getItem(STORAGE_PROFILES) || "[]");
     let shortlist = JSON.parse(localStorage.getItem(STORAGE_SHORTLIST) || "[]");
@@ -409,29 +472,28 @@
     );
 
     let activeTargetCode = "";
+    let isAdminUnlocked = false;
 
-    const POLY_VALUE = "متزوج (يرغب في التعدد)";
+    function syncMaritalOptionsByRole() {
+      const roleVal = document.getElementById("roleSelect").value;
+      const isMale = roleVal.includes("خاطب") || roleVal.includes("رجل");
+      const maritalEl = document.getElementById("maritalStatus");
+      let polyOption = Array.from(maritalEl.options).find((opt) => opt.value === POLY_VALUE);
 
-function syncMaritalOptionsByRole() {
-  const roleVal = document.getElementById("roleSelect").value;
-  const isMale = roleVal.includes("خاطب") || roleVal.includes("رجل");
-  const maritalEl = document.getElementById("maritalStatus");
-  let polyOption = Array.from(maritalEl.options).find((opt) => opt.value === POLY_VALUE);
-
-  if (isMale) {
-    if (!polyOption) {
-      polyOption = new Option(POLY_VALUE, POLY_VALUE);
-      maritalEl.insertBefore(polyOption, maritalEl.options[1] || null);
-    }
-  } else {
-    if (polyOption) {
-      if (maritalEl.value === POLY_VALUE) {
-        maritalEl.value = "أعزب / عزباء";
+      if (isMale) {
+        if (!polyOption) {
+          polyOption = new Option(POLY_VALUE, POLY_VALUE);
+          maritalEl.insertBefore(polyOption, maritalEl.options[1] || null);
+        }
+      } else {
+        if (polyOption) {
+          if (maritalEl.value === POLY_VALUE) {
+            maritalEl.value = "أعزب / عزباء";
+          }
+          polyOption.remove();
+        }
       }
-      polyOption.remove();
     }
-  }
-}
 
     function init() {
       document.getElementById("webhookUrl").value = config.webhookUrl || "";
@@ -446,6 +508,57 @@ function syncMaritalOptionsByRole() {
         document.getElementById(sec).classList.toggle("hidden", sec !== id);
       });
     }
+
+    function openAdminGate() {
+      if (isAdminUnlocked) {
+        showSection("adminSection");
+        return;
+      }
+      document.getElementById("adminLoginStatus").className = "status-msg";
+      document.getElementById("adminLoginModal").classList.add("open");
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById("adminLoginModal").classList.remove("open");
+      document.getElementById("adminLoginForm").reset();
+    }
+
+    function lockAdminGate() {
+      isAdminUnlocked = false;
+      showSection("createSection");
+    }
+
+    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("adminLoginStatus");
+      const btn = document.getElementById("adminLoginBtn");
+      const email = document.getElementById("adminEmailInput").value.trim();
+      const passcode = document.getElementById("adminPassInput").value.trim();
+
+      if (!(config.webhookUrl || "").trim()) {
+        statusEl.className = "status-msg err";
+        statusEl.textContent = "لم يتم ضبط رابط Web App بعد؛ لا يمكن التحقق عن بُعد.";
+        return;
+      }
+
+      btn.disabled = true;
+      try {
+        const res = await postToSheet("admin_login", { email, passcode });
+        if (res && res.ok) {
+          isAdminUnlocked = true;
+          closeAdminLoginModal();
+          showSection("adminSection");
+        } else {
+          statusEl.className = "status-msg err";
+          statusEl.textContent = (res && res.message) || "البريد الإلكتروني أو رمز الدخول غير صحيح.";
+        }
+      } catch (err) {
+        statusEl.className = "status-msg err";
+        statusEl.textContent = "تعذر الاتصال بخدمة التحقق حالياً.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
     function toggleChip(el) {
       el.classList.toggle("active");
@@ -496,25 +609,46 @@ function syncMaritalOptionsByRole() {
       const role = document.getElementById("roleSelect").value;
       const isMale = role.includes("خاطب") || role.includes("رجل");
       const gender = isMale ? "ذكر" : "أنثى";
+      const displayName = document.getElementById("displayName").value.trim();
+      const age = document.getElementById("ageInput").value.trim();
       const height = document.getElementById("heightInput").value.trim();
       const weight = document.getElementById("weightInput").value.trim();
+      const wilaya = document.getElementById("wilayaInput").value.trim();
+      const maritalStatus = document.getElementById("maritalStatus").value;
+      const spouseWorkStatus = document.getElementById("spouseWorkStatus").value;
+      const relocationReadiness = document.getElementById("relocationReadiness").value;
+      const adminStatus = "بانتظار المراجعة";
+      const paymentRef = "";
+      const followUpNotes = document.getElementById("followUpNotes").value.trim();
+      const bio = document.getElementById("bioInput").value.trim();
+      const partnerSpecs = document.getElementById("partnerSpecs").value.trim();
+      const profileSummary =
+        document.getElementById("profileSummary").value.trim() ||
+        `${displayName} (${age} سنة) — ${wilaya} — ${maritalStatus}${partnerSpecs ? " — المطلوب: " + partnerSpecs : ""}`;
 
       const payload = {
         code: generateLocalCode(isMale),
         gender,
         role,
-        displayName: document.getElementById("displayName").value.trim(),
-        age: document.getElementById("ageInput").value.trim(),
+        displayName,
+        age,
         height,
         weight,
-        wilaya: document.getElementById("wilayaInput").value.trim(),
-        maritalStatus: document.getElementById("maritalStatus").value,
+        wilaya,
+        maritalStatus,
         education: document.getElementById("educationInput").value.trim(),
         profession: document.getElementById("professionInput").value.trim(),
         housing: document.getElementById("housingInput").value.trim(),
         religiosity: document.getElementById("religiosityInput").value.trim(),
+        spouseWorkStatus,
+        relocationReadiness,
+        adminStatus,
+        paymentRef,
+        followUpNotes,
+        profileSummary,
+        partnerSpecs,
         values: getSelectedValues(),
-        bio: document.getElementById("bioInput").value.trim(),
+        bio,
         guardianRole: document.getElementById("guardianRole").value.trim(),
         guardianContact: document.getElementById("guardianContact").value.trim()
       };
@@ -527,6 +661,8 @@ function syncMaritalOptionsByRole() {
 
         const publicProfile = Object.assign({}, payload);
         delete publicProfile.guardianContact;
+        delete publicProfile.paymentRef;
+        delete publicProfile.adminStatus;
 
         profiles.unshift(publicProfile);
         localStorage.setItem(STORAGE_PROFILES, JSON.stringify(profiles));
@@ -537,7 +673,7 @@ function syncMaritalOptionsByRole() {
         document.querySelectorAll("#valuesChips .chip.active").forEach((c) => c.classList.remove("active"));
 
         statusEl.className = "status-msg ok";
-        statusEl.textContent = `تم حفظ الملف بالرمز ${payload.code} (الطول: ${height} سم، الوزن: ${weight} كغ).`;
+        statusEl.textContent = `تم حفظ الملف بالرمز ${payload.code} وإرسال جميع البيانات إلى الجدول.`;
       } catch (err) {
         statusEl.className = "status-msg err";
         statusEl.textContent = "تعذر الإرسال إلى الجدول حالياً، تحقق من رابط Web App أو الاتصال.";
@@ -572,7 +708,10 @@ function syncMaritalOptionsByRole() {
             ${p.wilaya || ""} | ${p.gender || ""} | الطول: ${p.height || "-"} سم | الوزن: ${p.weight || "-"} كغ
           </div>
           <div style="font-size:13px; margin-top:6px;">${p.profession || ""} — ${p.maritalStatus || ""}</div>
-          ${p.bio ? `<p style="font-size:13px; margin:8px 0;">${p.bio}</p>` : ""}
+          ${p.relocationReadiness ? `<div style="font-size:12px; color:var(--muted); margin-top:4px;">الانتقال: ${p.relocationReadiness}</div>` : ""}
+          ${p.spouseWorkStatus ? `<div style="font-size:12px; color:var(--muted);">عمل الزوجة: ${p.spouseWorkStatus}</div>` : ""}
+          ${p.profileSummary ? `<p style="font-size:13px; margin:8px 0;">${p.profileSummary}</p>` : ""}
+          ${p.partnerSpecs ? `<p style="font-size:12px; color:var(--muted); margin:6px 0;">المطلوب: ${p.partnerSpecs}</p>` : ""}
           <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
             <button class="primary" onclick="openContactModal('${p.code}')">تواصل عبر الولي</button>
             <button onclick="toggleShortlist('${p.code}')">${saved ? "إزالة من القائمة" : "إضافة للقائمة"}</button>
