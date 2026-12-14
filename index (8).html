@@ -268,6 +268,7 @@
             <label for="maritalStatus">الحالة الاجتماعية</label>
             <select id="maritalStatus">
               <option value="أعزب / عزباء">أعزب / عزباء</option>
+              <option value="متزوج (يرغب في التعدد)">متزوج (يرغب في التعدد)</option>
               <option value="مطلق / مطلقة بدون أولاد">مطلق / مطلقة بدون أولاد</option>
               <option value="مطلق / مطلقة ولديه أطفال">مطلق / مطلقة ولديه أطفال</option>
               <option value="أرمل / أرملة">أرمل / أرملة</option>
@@ -409,9 +410,24 @@
 
     let activeTargetCode = "";
 
+    function syncMaritalOptionsByRole() {
+      const roleVal = document.getElementById("roleSelect").value;
+      const isMale = roleVal.includes("خاطب") || roleVal.includes("رجل");
+      const maritalEl = document.getElementById("maritalStatus");
+      const polyOption = maritalEl.querySelector('option[value="متزوج (يرغب في التعدد)"]');
+      if (polyOption) {
+        polyOption.hidden = !isMale;
+        if (!isMale && maritalEl.value === "متزوج (يرغب في التعدد)") {
+          maritalEl.value = "أعزب / عزباء";
+        }
+      }
+    }
+
     function init() {
       document.getElementById("webhookUrl").value = config.webhookUrl || "";
       document.getElementById("secretToken").value = config.token || "IFFA_DZ_SECRET_2026";
+      document.getElementById("roleSelect").addEventListener("change", syncMaritalOptionsByRole);
+      syncMaritalOptionsByRole();
       renderAll();
     }
 
@@ -499,7 +515,6 @@
           payload.code = remoteRes.code;
         }
 
-        // عدم تخزين بيانات الولي السرية في التخزين العام للمتصفح
         const publicProfile = Object.assign({}, payload);
         delete publicProfile.guardianContact;
 
@@ -508,6 +523,7 @@
         renderAll();
 
         e.target.reset();
+        syncMaritalOptionsByRole();
         document.querySelectorAll("#valuesChips .chip.active").forEach((c) => c.classList.remove("active"));
 
         statusEl.className = "status-msg ok";
