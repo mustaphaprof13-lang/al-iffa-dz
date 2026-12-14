@@ -1,0 +1,677 @@
+<!-- ... existing code ... -->
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-sandSoft/70">
+              <div>
+                <span class="text-inkMuted block text-[10px]">الحساب البريدي الذهبي (RIP)</span>
+                <strong class="text-xs font-extrabold text-emeraldDeep break-all">00799999000845446993</strong>
+              </div>
+              <button type="button" onclick="copyTextValue('00799999000845446993', 'تم نسخ رقم RIP: 00799999000845446993')" class="px-3 py-1.5 rounded-lg bg-sandGold text-inkDark text-[11px] font-bold whitespace-nowrap">
+                نسخ RIP
+              </button>
+            </div>
+<!-- ... existing code ... -->
+          <div class="bg-ivoryBg border-r-4 border-sandGold p-3.5 rounded-xl space-y-1">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-extrabold text-emeraldDeep">بوابة الإدارة والمتابعة المؤمّنة</h2>
+              <span class="text-[10px] font-bold bg-sandSoft text-emeraldDeep px-2 py-0.5 rounded-full">SHA-256 + قفل ذكي</span>
+            </div>
+            <p class="text-[11px] text-inkMuted leading-relaxed">
+              أدخل رمز الدخول الإداري لمتابعة الملفات وطلبات التواصل. الرمز الافتراضي هو <strong class="text-emeraldDeep">2026</strong> ويُتحقق منه عبر بصمة مشفرة <code class="text-[10px]">SHA-256</code>.
+            </p>
+            <p id="adminLockoutNotice" class="hidden text-[11px] font-bold text-red-700 bg-red-50 border border-red-200 p-2 rounded-lg"></p>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-xs font-bold text-emeraldDeep">رمز الدخول الإداري</label>
+            <input type="password" id="adminPinInput" maxlength="24" placeholder="أدخل رمز الإدارة (الافتراضي: 2026)" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/60 text-sm font-bold focus:outline-none focus:border-emeraldDeep" />
+          </div>
+
+          <button type="button" id="adminUnlockBtn" onclick="unlockAdminPanel()" class="w-full py-3.5 px-4 rounded-2xl bg-emeraldDeep text-white font-bold text-sm shadow hover:bg-emeraldLight transition">
+            🔓 دخول لوحة الإدارة
+          </button>
+        </div>
+
+        <div id="adminDashboard" class="hidden space-y-4">
+          <div class="bg-emeraldDeep text-white p-4 rounded-2xl shadow-card flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] text-sandGold font-bold">لوحة الإدارة والولي (مؤمّنة)</span>
+              <h2 class="text-base font-extrabold">إدارة العفة للزواج الشرعي</h2>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="privacyMaskBtn" onclick="togglePrivacyMask()" class="text-[11px] bg-sandGold/20 hover:bg-sandGold/30 text-sandGold border border-sandGold/40 px-2.5 py-1.5 rounded-xl font-bold transition">
+                🙈 إخفاء
+              </button>
+              <button type="button" onclick="lockAdminPanel('تم قفل لوحة الإدارة فوراً.')" class="text-xs bg-white/10 hover:bg-white/20 border border-white/20 px-3 py-1.5 rounded-xl font-bold transition">
+                قفل 🔒
+              </button>
+            </div>
+          </div>
+<!-- ... existing code ... -->
+              <div class="space-y-1.5">
+                <label class="block text-[11px] font-bold text-inkMuted">رابط تطبيق الويب (Google Apps Script Web App URL)</label>
+                <input type="url" id="appsScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full p-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs focus:outline-none focus:border-emeraldDeep" />
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="block text-[11px] font-bold text-inkMuted">مفتاح التحقق المشترك (Secret Token)</label>
+                <input type="text" id="appsScriptSecretInput" placeholder="مثال: IFFA_DZ_SECRET_2026" class="w-full p-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold focus:outline-none focus:border-emeraldDeep" />
+              </div>
+
+              <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-ivoryBg/70 border border-sandSoft/80 cursor-pointer">
+                <span class="text-[11px] font-bold text-inkDark">إرسال تلقائي عند تسجيل ملف جديد أو طلب تواصل</span>
+                <input type="checkbox" id="autoSyncSheetsToggle" class="w-4 h-4 accent-emeraldDeep rounded cursor-pointer" />
+              </label>
+<!-- ... existing code ... -->
+            <div class="bg-white p-4 rounded-2xl border border-sandSoft shadow-card space-y-3">
+              <h3 class="text-xs font-extrabold text-emeraldDeep">تغيير رمز الدخول الإداري (تحديث بصمة SHA-256)</h3>
+              <div class="flex gap-2">
+                <input type="password" id="newAdminPinInput" maxlength="24" placeholder="رمز جديد (4 أحرف/أرقام فأكثر)" class="flex-1 p-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold" />
+                <button type="button" onclick="updateAdminPin()" class="py-2.5 px-4 rounded-xl bg-emeraldDeep text-white font-bold text-xs">
+                  تغيير الرمز
+                </button>
+              </div>
+            </div>
+<!-- ... existing code ... -->
+            <div class="bg-white p-4 rounded-2xl border border-red-200 shadow-card space-y-2">
+              <h3 class="text-xs font-extrabold text-red-700">استعادة البيانات التجريبية</h3>
+              <button type="button" onclick="confirmResetAdminDemoData()" class="w-full py-2.5 rounded-xl border border-red-300 text-red-700 font-bold text-xs hover:bg-red-50 transition">
+                ↺ استعادة البيانات التجريبية الافتراضية
+              </button>
+            </div>
+<!-- ... existing code ... -->
+    const ADMIN_WHATSAPP_DEFAULT = '213699391789';
+    const CCP_ACCOUNT = '8454469/68';
+    const RIP_ACCOUNT = '00799999000845446993';
+    const DEFAULT_ADMIN_PIN_HASH = '0b25f15674657b68a14879f78a0ba5a5943025aa84d7a103f231438a20b56d03'; // SHA-256("2026")
+    const MAX_FAILED_ATTEMPTS = 5;
+    const LOCKOUT_DURATION_MS = 3 * 60 * 1000; // 3 دقائق
+    const IDLE_LOCK_MS = 4 * 60 * 1000; // قفل تلقائي بعد 4 دقائق خمول
+
+    let currentStep = 1;
+    const totalSteps = 5;
+    let matchListMode = 'all';
+    let idleLockTimer = null;
+    let lockoutInterval = null;
+<!-- ... existing code ... -->
+    let adminState = {
+      pinHash: DEFAULT_ADMIN_PIN_HASH,
+      failedAttempts: 0,
+      lockoutUntil: 0,
+      privacyMask: true, // إخفاء البيانات الحساسة افتراضياً
+      unlocked: false,
+      profiles: [],
+      requests: [],
+      cloud: {
+        scriptUrl: '',
+        secretToken: 'IFFA_DZ_SECRET_2026',
+        autoSync: true,
+        whatsapp: ADMIN_WHATSAPP_DEFAULT,
+        telegram: ''
+      }
+    };
+<!-- ... existing code ... -->
+    document.addEventListener('DOMContentLoaded', async () => {
+      populateWilayas();
+      renderValuesCheckboxes();
+      loadFromStorage();
+      await initAdminStorage();
+      bindFormEvents();
+      bindSecurityListeners();
+      onGenderChange(true);
+      syncFormUIWithState();
+      updateStepUI();
+      renderMatches();
+      renderMyProfile();
+    });
+
+    async function sha256Hex(text) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(String(text || ''));
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+    }
+
+    function bindSecurityListeners() {
+      // قفل تلقائي عند إخفاء التبويب أو تصغير المتصفح إذا كانت الإدارة مفتوحة
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && adminState.unlocked) {
+          lockAdminPanel('تم قفل الإدارة تلقائياً لحماية الخصوصية عند مغادرة الشاشة.');
+        }
+      });
+
+      // تتبع النشاط لقفل الإدارة تلقائياً عند الخمول
+      ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(evt => {
+        window.addEventListener(evt, () => {
+          if (adminState.unlocked) resetIdleLockTimer();
+        }, { passive: true });
+      });
+    }
+
+    function resetIdleLockTimer() {
+      clearTimeout(idleLockTimer);
+      if (!adminState.unlocked) return;
+      idleLockTimer = setTimeout(() => {
+        if (adminState.unlocked) {
+          lockAdminPanel('تم قفل لوحة الإدارة تلقائياً بسبب الخمول.');
+        }
+      }, IDLE_LOCK_MS);
+    }
+<!-- ... existing code ... -->
+            <div class="flex items-center justify-between pt-2 border-t border-sandSoft">
+              <div>
+                <span class="text-[10px] text-inkMuted block">حساب RIP</span>
+                <strong class="text-xs font-extrabold text-emeraldDeep break-all">${RIP_ACCOUNT}</strong>
+              </div>
+              <button type="button" onclick="copyTextValue('${RIP_ACCOUNT}', 'تم نسخ رقم RIP: ${RIP_ACCOUNT}')" class="px-3 py-1.5 rounded-lg bg-sandGold text-inkDark font-bold text-[11px]">نسخ</button>
+            </div>
+<!-- ... existing code ... -->
+    // =========================================================================
+    // قسم الإدارة، التشفير SHA-256، الخصوصية، الملاحظات، والربط السحابي
+    // =========================================================================
+    async function initAdminStorage() {
+      try {
+        const raw = localStorage.getItem(ADMIN_STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.pinHash && typeof parsed.pinHash === 'string') {
+            adminState.pinHash = parsed.pinHash;
+          } else if (parsed.pin) {
+            adminState.pinHash = await sha256Hex(String(parsed.pin));
+          } else {
+            adminState.pinHash = DEFAULT_ADMIN_PIN_HASH;
+          }
+          adminState.failedAttempts = Number(parsed.failedAttempts) || 0;
+          adminState.lockoutUntil = Number(parsed.lockoutUntil) || 0;
+          adminState.privacyMask = parsed.privacyMask !== undefined ? !!parsed.privacyMask : true;
+          adminState.profiles = Array.isArray(parsed.profiles) && parsed.profiles.length > 0
+            ? parsed.profiles
+            : SAMPLE_PROFILES.map(p => ({ ...p }));
+          adminState.requests = Array.isArray(parsed.requests) ? parsed.requests : getDefaultRequests();
+          adminState.cloud = {
+            scriptUrl: parsed.cloud?.scriptUrl || '',
+            secretToken: parsed.cloud?.secretToken || 'IFFA_DZ_SECRET_2026',
+            autoSync: parsed.cloud?.autoSync !== undefined ? !!parsed.cloud.autoSync : true,
+            whatsapp: parsed.cloud?.whatsapp || ADMIN_WHATSAPP_DEFAULT,
+            telegram: parsed.cloud?.telegram || ''
+          };
+        } else {
+          adminState.profiles = SAMPLE_PROFILES.map(p => ({ ...p }));
+          adminState.requests = getDefaultRequests();
+          saveAdminStorage();
+        }
+      } catch (e) {
+        adminState.profiles = SAMPLE_PROFILES.map(p => ({ ...p }));
+        adminState.requests = getDefaultRequests();
+      }
+      updateLockoutUI();
+      updatePrivacyMaskButtonUI();
+      syncCloudSettingsUI();
+      updateAdminBadge();
+    }
+
+    function saveAdminStorage() {
+      try {
+        localStorage.setItem(ADMIN_STORE_KEY, JSON.stringify({
+          pinHash: adminState.pinHash,
+          failedAttempts: adminState.failedAttempts,
+          lockoutUntil: adminState.lockoutUntil,
+          privacyMask: adminState.privacyMask,
+          profiles: adminState.profiles,
+          requests: adminState.requests,
+          cloud: adminState.cloud
+        }));
+      } catch (e) {
+        console.warn('Admin storage save failed', e);
+      }
+      updateAdminBadge();
+    }
+
+    function maskSensitiveText(text) {
+      if (!text) return '';
+      if (!adminState.privacyMask) return text;
+      return '•••••••• (مخفي لحماية الخصوصية)';
+    }
+
+    function togglePrivacyMask() {
+      adminState.privacyMask = !adminState.privacyMask;
+      saveAdminStorage();
+      updatePrivacyMaskButtonUI();
+      if (adminState.unlocked) {
+        renderAdminProfiles();
+        renderAdminRequests();
+      }
+      showToast(adminState.privacyMask ? 'تم تفعيل وضع إخفاء البيانات الحساسة.' : 'تم إظهار البيانات الحساسة مؤقتاً.');
+    }
+
+    function updatePrivacyMaskButtonUI() {
+      const btn = document.getElementById('privacyMaskBtn');
+      if (!btn) return;
+      btn.textContent = adminState.privacyMask ? '👁️ إظهار' : '🙈 إخفاء';
+    }
+
+    function updateLockoutUI() {
+      const notice = document.getElementById('adminLockoutNotice');
+      const btn = document.getElementById('adminUnlockBtn');
+      const input = document.getElementById('adminPinInput');
+      if (!notice || !btn || !input) return;
+
+      const now = Date.now();
+      if (adminState.lockoutUntil > now) {
+        const remainingSec = Math.ceil((adminState.lockoutUntil - now) / 1000);
+        const mins = Math.floor(remainingSec / 60);
+        const secs = remainingSec % 60;
+        notice.classList.remove('hidden');
+        notice.textContent = `تم إيقاف محاولات الدخول مؤقتاً بسبب تكرار الخطأ. المتبقي: ${mins}:${String(secs).padStart(2, '0')}`;
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+        input.disabled = true;
+
+        if (!lockoutInterval) {
+          lockoutInterval = setInterval(() => {
+            if (Date.now() >= adminState.lockoutUntil) {
+              clearInterval(lockoutInterval);
+              lockoutInterval = null;
+              adminState.failedAttempts = 0;
+              adminState.lockoutUntil = 0;
+              saveAdminStorage();
+            }
+            updateLockoutUI();
+          }, 1000);
+        }
+      } else {
+        notice.classList.add('hidden');
+        notice.textContent = '';
+        btn.disabled = false;
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+        input.disabled = false;
+      }
+    }
+
+    async function unlockAdminPanel() {
+      const now = Date.now();
+      if (adminState.lockoutUntil > now) {
+        updateLockoutUI();
+        showToast('الدخول مقفل مؤقتاً؛ يرجى الانتظار حتى انتهاء المهلة.');
+        return;
+      }
+
+      const entered = (document.getElementById('adminPinInput').value || '').trim();
+      const enteredHash = await sha256Hex(entered);
+
+      if (enteredHash === adminState.pinHash) {
+        adminState.unlocked = true;
+        adminState.failedAttempts = 0;
+        adminState.lockoutUntil = 0;
+        saveAdminStorage();
+        updateLockoutUI();
+        document.getElementById('adminPinInput').value = '';
+        document.getElementById('adminLockBox').classList.add('hidden');
+        document.getElementById('adminDashboard').classList.remove('hidden');
+        resetIdleLockTimer();
+        refreshAdminDashboard();
+        showToast('تم فتح لوحة الإدارة المؤمّنة.');
+      } else {
+        adminState.failedAttempts += 1;
+        if (adminState.failedAttempts >= MAX_FAILED_ATTEMPTS) {
+          adminState.lockoutUntil = Date.now() + LOCKOUT_DURATION_MS;
+          saveAdminStorage();
+          updateLockoutUI();
+          showToast('تجاوزت الحد المسموح (5 محاولات). تم القفل المؤقت لمدة 3 دقائق.');
+        } else {
+          saveAdminStorage();
+          const left = MAX_FAILED_ATTEMPTS - adminState.failedAttempts;
+          showToast(`رمز الدخول غير صحيح. متبقٍ ${left} محاولات قبل القفل المؤقت.`);
+        }
+      }
+    }
+
+    function lockAdminPanel(reasonMsg = 'تم قفل لوحة الإدارة.') {
+      clearTimeout(idleLockTimer);
+      adminState.unlocked = false;
+      document.getElementById('adminDashboard').classList.add('hidden');
+      document.getElementById('adminLockBox').classList.remove('hidden');
+      showToast(reasonMsg);
+    }
+<!-- ... existing code ... -->
+          <div>
+            <input type="text" value="${(p.adminNote || '').replace(/"/g, '&quot;')}" onchange="saveProfileAdminNote('${p.code}', this.value)" placeholder="ملاحظة متابعة داخلية لهذا الملف..." class="w-full p-2 rounded-xl border border-sandSoft bg-ivoryBg text-[11px]" />
+          </div>
+          ${p.adminNote ? `<p class="text-[10px] text-inkMuted bg-ivoryBg px-2.5 py-1.5 rounded-lg">ملاحظة محفوظة: <strong class="text-emeraldDeep">${maskSensitiveText(p.adminNote)}</strong></p>` : ''}
+
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setAdminProfileStatus('${p.code}', 'معتمد')" class="px-2.5 py-1.5 rounded-lg bg-emeraldDeep text-white text-[11px] font-bold">اعتماد</button>
+            <button type="button" onclick="setAdminProfileStatus('${p.code}', 'قيد المراجعة')" class="px-2.5 py-1.5 rounded-lg bg-sandSoft text-emeraldDeep text-[11px] font-bold">مراجعة</button>
+            <button type="button" onclick="setAdminProfileStatus('${p.code}', 'موقوف')" class="px-2.5 py-1.5 rounded-lg border border-amber-300 text-amber-900 text-[11px] font-bold">إيقاف</button>
+            <button type="button" onclick="sendProfileViaChannel('${p.code}', 'whatsapp')" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 text-white text-[11px] font-bold">واتساب</button>
+            <button type="button" onclick="sendProfileViaChannel('${p.code}', 'telegram')" class="px-2.5 py-1.5 rounded-lg bg-sky-700 text-white text-[11px] font-bold">تيليغرام</button>
+            <button type="button" onclick="confirmDeleteAdminProfile('${p.code}')" class="px-2.5 py-1.5 rounded-lg border border-red-200 text-red-700 text-[11px] font-bold">حذف</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function saveProfileAdminNote(code, noteVal) {
+      const p = adminState.profiles.find(item => item.code === code);
+      if (!p) return;
+      p.adminNote = noteVal.trim();
+      saveAdminStorage();
+      renderAdminProfiles();
+      showToast(`تم حفظ ملاحظة المتابعة للملف ${code}.`);
+    }
+<!-- ... existing code ... -->
+    function confirmDeleteAdminProfile(code) {
+      const modal = document.getElementById('modalContent');
+      modal.innerHTML = `
+        <div class="space-y-4 text-xs">
+          <div class="flex items-center justify-between border-b border-sandSoft pb-2.5">
+            <h3 class="text-sm font-extrabold text-red-700">تأكيد حذف الملف</h3>
+            <button type="button" onclick="closeModal()" class="w-7 h-7 rounded-full bg-ivoryBg font-bold">✕</button>
+          </div>
+          <p class="text-inkDark leading-relaxed">
+            هل أنت متأكد من حذف الملف <strong class="text-emeraldDeep">${code}</strong> نهائياً؟ يُنصح باستعمال "إيقاف" إذا رغبت في إخفائه دون فقدان سجله.
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="closeModal()" class="py-2.5 rounded-xl border border-sandSoft font-bold text-inkMuted">إلغاء</button>
+            <button type="button" onclick="deleteAdminProfile('${code}'); closeModal();" class="py-2.5 rounded-xl bg-red-700 text-white font-bold">تأكيد الحذف</button>
+          </div>
+        </div>
+      `;
+      showModal();
+    }
+
+    function deleteAdminProfile(code) {
+      adminState.profiles = adminState.profiles.filter(p => p.code !== code);
+      saveAdminStorage();
+      refreshAdminDashboard();
+      showToast(`تم حذف الملف ${code}.`);
+    }
+<!-- ... existing code ... -->
+      adminState.requests.forEach(req => {
+        const card = document.createElement('div');
+        card.className = 'bg-white p-3.5 rounded-2xl border border-sandSoft shadow-card space-y-2.5';
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-extrabold text-emeraldDeep">${req.id} → ${req.targetCode}</span>
+            <span class="text-[10px] text-inkMuted">${req.createdAt || ''}</span>
+          </div>
+          <p class="text-xs text-inkDark bg-ivoryBg p-2.5 rounded-xl">${req.requesterSummary}</p>
+          ${req.introMessage ? `<p class="text-[11px] text-inkMuted italic">"${req.introMessage}"</p>` : ''}
+          ${req.paymentRef ? `<p class="text-[11px] font-bold text-emeraldDeep">مرجع الدفع: ${maskSensitiveText(req.paymentRef)}</p>` : ''}
+          <div>
+            <input type="text" value="${(req.adminNote || '').replace(/"/g, '&quot;')}" onchange="saveRequestAdminNote('${req.id}', this.value)" placeholder="ملاحظة متابعة (مثال: تم التواصل مع الولي)..." class="w-full p-2 rounded-xl border border-sandSoft bg-ivoryBg text-[11px]" />
+          </div>
+          ${req.adminNote ? `<p class="text-[10px] text-inkMuted bg-ivoryBg px-2.5 py-1.5 rounded-lg">ملاحظة محفوظة: <strong class="text-emeraldDeep">${maskSensitiveText(req.adminNote)}</strong></p>` : ''}
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+<!-- ... existing code ... -->
+    // إعدادات الربط السحابي (Google Sheets / Apps Script)
+    function syncCloudSettingsUI() {
+      const urlEl = document.getElementById('appsScriptUrlInput');
+      const secretEl = document.getElementById('appsScriptSecretInput');
+      const autoEl = document.getElementById('autoSyncSheetsToggle');
+      const waEl = document.getElementById('adminWhatsappInput');
+      const tgEl = document.getElementById('adminTelegramInput');
+      const badge = document.getElementById('sheetsConnectionStatus');
+
+      if (urlEl) urlEl.value = adminState.cloud.scriptUrl || '';
+      if (secretEl) secretEl.value = adminState.cloud.secretToken || 'IFFA_DZ_SECRET_2026';
+      if (autoEl) autoEl.checked = !!adminState.cloud.autoSync;
+      if (waEl) waEl.value = adminState.cloud.whatsapp || ADMIN_WHATSAPP_DEFAULT;
+      if (tgEl) tgEl.value = adminState.cloud.telegram || '';
+
+      if (badge) {
+        if (adminState.cloud.scriptUrl) {
+          badge.textContent = 'مربوط ومحمي';
+          badge.className = 'text-[10px] font-bold bg-emeraldDeep/10 text-emeraldDeep px-2.5 py-0.5 rounded-full border border-emeraldDeep/30';
+        } else {
+          badge.textContent = 'غير مربوط';
+          badge.className = 'text-[10px] font-bold bg-ivoryBg text-inkMuted px-2.5 py-0.5 rounded-full border border-sandSoft';
+        }
+      }
+    }
+
+    function saveCloudSettings() {
+      adminState.cloud.scriptUrl = (document.getElementById('appsScriptUrlInput')?.value || '').trim();
+      adminState.cloud.secretToken = (document.getElementById('appsScriptSecretInput')?.value || '').trim() || 'IFFA_DZ_SECRET_2026';
+      adminState.cloud.autoSync = !!document.getElementById('autoSyncSheetsToggle')?.checked;
+      saveAdminStorage();
+      syncCloudSettingsUI();
+      showToast('تم حفظ رابط Apps Script ومفتاح التحقق المشترك.');
+    }
+
+    function clearAppsScriptUrl() {
+      adminState.cloud.scriptUrl = '';
+      saveAdminStorage();
+      syncCloudSettingsUI();
+      showToast('تم مسح رابط Apps Script.');
+    }
+
+    async function testAppsScriptConnection() {
+      const url = (document.getElementById('appsScriptUrlInput')?.value || adminState.cloud.scriptUrl || '').trim();
+      const secretToken = (document.getElementById('appsScriptSecretInput')?.value || adminState.cloud.secretToken || '').trim();
+      if (!url) {
+        showToast('يرجى إدخال رابط Google Apps Script أولاً.');
+        return;
+      }
+      adminState.cloud.scriptUrl = url;
+      adminState.cloud.secretToken = secretToken;
+      saveAdminStorage();
+      syncCloudSettingsUI();
+
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type: 'ping',
+            secretToken,
+            app: 'العفة للزواج الشرعي في الجزائر',
+            timestamp: new Date().toISOString()
+          })
+        });
+        showToast('تم إرسال إشارة الاختبار المحمية بالمفتاح إلى Apps Script.');
+      } catch (e) {
+        showToast('تعذّر الوصول للرابط حالياً.');
+      }
+    }
+
+    async function sendToGoogleSheets(type, data) {
+      const url = (adminState.cloud.scriptUrl || '').trim();
+      if (!url) return { sent: false };
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type,
+            secretToken: adminState.cloud.secretToken || '',
+            app: 'العفة للزواج الشرعي في الجزائر',
+            timestamp: new Date().toISOString(),
+            data
+          })
+        });
+        return { sent: true };
+      } catch (e) {
+        return { sent: false };
+      }
+    }
+
+    async function syncFromGoogleSheets() {
+      const url = (adminState.cloud.scriptUrl || '').trim();
+      const secretToken = encodeURIComponent(adminState.cloud.secretToken || '');
+      if (!url) {
+        showToast('يرجى حفظ رابط Apps Script أولاً.');
+        return;
+      }
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const resp = await fetch(`${url}${sep}action=list&token=${secretToken}`);
+        if (!resp.ok) throw new Error('HTTP error');
+        const payload = await resp.json();
+        if (payload && payload.ok === false) {
+          showToast('تم رفض المزامنة؛ تحقق من تطابق مفتاح التحقق المشترك (Secret Token).');
+          return;
+        }
+        let added = 0;
+        if (Array.isArray(payload.profiles)) {
+          payload.profiles.forEach(item => {
+            if (item && item.code && !adminState.profiles.some(p => p.code === item.code)) {
+              adminState.profiles.unshift({
+                ...SAMPLE_PROFILES[0],
+                ...item,
+                status: item.status || 'قيد المراجعة',
+                values: Array.isArray(item.values) ? item.values : ['الصدق والوضوح', 'حسن الخلق والهدوء']
+              });
+              added++;
+            }
+          });
+        }
+        saveAdminStorage();
+        refreshAdminDashboard();
+        showToast(`تمت المزامنة؛ أُضيف ${added} ملف جديد.`);
+      } catch (e) {
+        showToast('تعذّر الاستيراد المباشر؛ تأكد من نشر Apps Script وصحة المفتاح.');
+      }
+    }
+
+    function copyAppsScriptTemplate() {
+      const expectedToken = adminState.cloud.secretToken || 'IFFA_DZ_SECRET_2026';
+      const code = `var EXPECTED_TOKEN = '${expectedToken}';
+
+function isAuthorized_(token) {
+  return !EXPECTED_TOKEN || token === EXPECTED_TOKEN;
+}
+
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var body = JSON.parse(e.postData.contents || '{}');
+  if (!isAuthorized_(body.secretToken)) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Unauthorized' })).setMimeType(ContentService.MimeType.JSON);
+  }
+  if (body.type === 'contact_request' && body.data) {
+    var rsh = ss.getSheetByName('طلبات_التواصل') || ss.insertSheet('طلبات_التواصل');
+    if (rsh.getLastRow() === 0) {
+      rsh.appendRow(['التاريخ', 'رقم الطلب', 'الملف المطلوب', 'مقدم الطلب', 'الحالة', 'مرجع الدفع', 'الرسالة التمهيدية', 'ملاحظات الإدارة']);
+    }
+    var r = body.data;
+    rsh.appendRow([new Date(), r.id, r.targetCode, r.requesterSummary, r.status, r.paymentRef || '', r.introMessage || '', r.adminNote || '']);
+  } else if (body.data) {
+    var sh = ss.getSheetByName('الملفات') || ss.insertSheet('الملفات');
+    if (sh.getLastRow() === 0) {
+      sh.appendRow(['التاريخ', 'رمز الملف', 'الحالة', 'الجنس', 'العمر', 'الولاية', 'الحالة الاجتماعية', 'المستوى الدراسي', 'الوضع المهني', 'السكن', 'عمل الزوجة', 'الانتقال', 'مرجع الدفع', 'ملاحظات']);
+    }
+    var d = body.data;
+    sh.appendRow([new Date(), d.code, d.status || 'قيد المراجعة', d.gender, d.age, d.currentWilaya, d.maritalStatus, d.education, d.profession, d.housingType, d.workStance, d.relocation, d.paymentRef || '', d.adminNote || '']);
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var token = (e && e.parameter && e.parameter.token) ? e.parameter.token : '';
+  if (!isAuthorized_(token)) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Unauthorized' })).setMimeType(ContentService.MimeType.JSON);
+  }
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName('الملفات');
+  var profiles = [];
+  if (sh && sh.getLastRow() > 1) {
+    var rows = sh.getDataRange().getValues();
+    for (var i = 1; i < rows.length; i++) {
+      profiles.push({
+        code: rows[i][1], status: rows[i][2], gender: rows[i][3], age: Number(rows[i][4]) || 28,
+        currentWilaya: rows[i][5], maritalStatus: rows[i][6], education: rows[i][7],
+        profession: rows[i][8], housingType: rows[i][9], workStance: rows[i][10],
+        relocation: rows[i][11], adminNote: rows[i][13] || '',
+        bioAbout: 'ملف متزامن من جدول البيانات.',
+        values: ['الصدق والوضوح', 'حسن الخلق والهدوء']
+      });
+    }
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, profiles: profiles })).setMimeType(ContentService.MimeType.JSON);
+}`;
+      copyTextValue(code, 'تم نسخ كود Apps Script المحمي بمفتاح التحقق المشترك.');
+    }
+<!-- ... existing code ... -->
+    async function updateAdminPin() {
+      const pin = (document.getElementById('newAdminPinInput').value || '').trim();
+      if (pin.length < 4) {
+        showToast('يرجى إدخال رمز إداري من 4 خانات على الأقل.');
+        return;
+      }
+      adminState.pinHash = await sha256Hex(pin);
+      document.getElementById('newAdminPinInput').value = '';
+      saveAdminStorage();
+      showToast('تم تحديث رمز الدخول الإداري وتشفير بصمته SHA-256.');
+    }
+
+    function exportAdminBackupJSON() {
+      const json = JSON.stringify({
+        app: 'العفة للزواج الشرعي في الجزائر',
+        exportedAt: new Date().toISOString(),
+        pinHash: adminState.pinHash,
+        profiles: adminState.profiles,
+        requests: adminState.requests,
+        cloud: adminState.cloud
+      }, null, 2);
+      copyTextValue(json, 'تم نسخ النسخة الاحتياطية JSON.');
+    }
+
+    function toggleImportJsonArea() {
+      document.getElementById('importJsonBox').classList.toggle('hidden');
+    }
+
+    async function applyImportedJSON() {
+      const raw = (document.getElementById('importJsonTextarea').value || '').trim();
+      if (!raw) {
+        showToast('يرجى لصق نص JSON أولاً.');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.profiles)) adminState.profiles = parsed.profiles;
+        if (Array.isArray(parsed.requests)) adminState.requests = parsed.requests;
+        if (parsed.pinHash) adminState.pinHash = String(parsed.pinHash);
+        else if (parsed.pin) adminState.pinHash = await sha256Hex(String(parsed.pin));
+        if (parsed.cloud) adminState.cloud = { ...adminState.cloud, ...parsed.cloud };
+        saveAdminStorage();
+        syncCloudSettingsUI();
+        refreshAdminDashboard();
+        document.getElementById('importJsonTextarea').value = '';
+        document.getElementById('importJsonBox').classList.add('hidden');
+        showToast('تم استيراد النسخة الاحتياطية بنجاح.');
+      } catch (e) {
+        showToast('صيغة JSON غير صالحة.');
+      }
+    }
+
+    function confirmResetAdminDemoData() {
+      const modal = document.getElementById('modalContent');
+      modal.innerHTML = `
+        <div class="space-y-4 text-xs">
+          <div class="flex items-center justify-between border-b border-sandSoft pb-2.5">
+            <h3 class="text-sm font-extrabold text-red-700">تأكيد استعادة البيانات التجريبية</h3>
+            <button type="button" onclick="closeModal()" class="w-7 h-7 rounded-full bg-ivoryBg font-bold">✕</button>
+          </div>
+          <p class="text-inkDark leading-relaxed">
+            سيؤدي هذا الإجراء إلى استبدال الملفات والطلبات الحالية بالبيانات التجريبية الافتراضية. يُنصح بأخذ نسخة JSON أولاً.
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="closeModal()" class="py-2.5 rounded-xl border border-sandSoft font-bold text-inkMuted">إلغاء</button>
+            <button type="button" onclick="resetAdminDemoData(); closeModal();" class="py-2.5 rounded-xl bg-red-700 text-white font-bold">تأكيد الاستعادة</button>
+          </div>
+        </div>
+      `;
+      showModal();
+    }
+
+    function resetAdminDemoData() {
+      adminState.profiles = SAMPLE_PROFILES.map(p => ({ ...p }));
+      adminState.requests = getDefaultRequests();
+      saveAdminStorage();
+      refreshAdminDashboard();
+      showToast('تمت استعادة البيانات التجريبية.');
+    }
+<!-- ... existing code ... -->
