@@ -410,18 +410,28 @@
 
     let activeTargetCode = "";
 
-    function syncMaritalOptionsByRole() {
-      const roleVal = document.getElementById("roleSelect").value;
-      const isMale = roleVal.includes("خاطب") || roleVal.includes("رجل");
-      const maritalEl = document.getElementById("maritalStatus");
-      const polyOption = maritalEl.querySelector('option[value="متزوج (يرغب في التعدد)"]');
-      if (polyOption) {
-        polyOption.hidden = !isMale;
-        if (!isMale && maritalEl.value === "متزوج (يرغب في التعدد)") {
-          maritalEl.value = "أعزب / عزباء";
-        }
-      }
+    const POLY_VALUE = "متزوج (يرغب في التعدد)";
+
+function syncMaritalOptionsByRole() {
+  const roleVal = document.getElementById("roleSelect").value;
+  const isMale = roleVal.includes("خاطب") || roleVal.includes("رجل");
+  const maritalEl = document.getElementById("maritalStatus");
+  let polyOption = Array.from(maritalEl.options).find((opt) => opt.value === POLY_VALUE);
+
+  if (isMale) {
+    if (!polyOption) {
+      polyOption = new Option(POLY_VALUE, POLY_VALUE);
+      maritalEl.insertBefore(polyOption, maritalEl.options[1] || null);
     }
+  } else {
+    if (polyOption) {
+      if (maritalEl.value === POLY_VALUE) {
+        maritalEl.value = "أعزب / عزباء";
+      }
+      polyOption.remove();
+    }
+  }
+}
 
     function init() {
       document.getElementById("webhookUrl").value = config.webhookUrl || "";
