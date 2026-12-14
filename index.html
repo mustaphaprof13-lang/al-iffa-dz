@@ -46,10 +46,6 @@
       min-height: 100vh;
     }
 
-    .font-serif-ar {
-      font-family: 'Amiri', serif;
-    }
-
     .container {
       width: 100%;
       max-width: 1120px;
@@ -57,12 +53,11 @@
       padding: 0 16px;
     }
 
-    /* Top Bar */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -179,7 +174,6 @@
       font-size: 0.8rem;
     }
 
-    /* Hero */
     .hero {
       padding: 28px 0 18px;
     }
@@ -261,7 +255,6 @@
       margin-bottom: 18px;
     }
 
-    /* Section Tabs */
     .tabs-bar {
       display: flex;
       gap: 8px;
@@ -300,7 +293,6 @@
       display: block;
     }
 
-    /* Cards & Grids */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -334,13 +326,6 @@
       gap: 16px;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-    }
-
-    /* Profile Cards */
     .profile-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -430,7 +415,6 @@
       font-weight: 600;
     }
 
-    /* Form Controls */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -497,7 +481,6 @@
       accent-color: var(--emerald);
     }
 
-    /* Stepper */
     .steps {
       display: flex;
       gap: 8px;
@@ -532,7 +515,6 @@
       color: var(--success);
     }
 
-    /* Payment Box */
     .payment-box {
       background: linear-gradient(135deg, #f8f3e7 0%, #eef6f2 100%);
       border: 1px solid #d5cab5;
@@ -563,7 +545,6 @@
       word-break: break-all;
     }
 
-    /* Table */
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
@@ -591,7 +572,6 @@
       white-space: nowrap;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -633,7 +613,6 @@
       color: var(--emerald-dark);
     }
 
-    /* Alerts & Toast */
     .alert {
       padding: 11px 14px;
       border-radius: var(--radius-sm);
@@ -708,7 +687,6 @@
   </style>
 </head>
 <body>
-  <!-- Header -->
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand" onclick="switchTab('matches'); return false;">
@@ -723,12 +701,11 @@
         <button type="button" class="btn btn-soft btn-sm" onclick="switchTab('shortlist')">
           القائمة المختصرة (<span id="shortlistCount">0</span>)
         </button>
-        <button type="button" class="btn btn-primary btn-sm" onclick="openAdminModal()">بوابة الإدارة</button>
+        <button type="button" id="openAdminBtn" class="btn btn-primary btn-sm" onclick="openAdminModal()">بوابة الإدارة</button>
       </div>
     </div>
   </header>
 
-  <!-- Hero -->
   <section id="top" class="hero">
     <div class="container">
       <div class="hero-card">
@@ -752,7 +729,6 @@
     </div>
   </section>
 
-  <!-- Navigation Tabs -->
   <div class="container">
     <div class="tabs-bar" role="tablist">
       <button type="button" class="tab-btn active" data-tab="matches" onclick="switchTab('matches')">1. الملفات والتوافق</button>
@@ -761,7 +737,6 @@
       <button type="button" class="tab-btn" data-tab="guidance" onclick="switchTab('guidance')">4. التوعية الأسرية والدفع</button>
     </div>
 
-    <!-- TAB 1: MATCHES -->
     <section id="tab-matches" class="panel active">
       <div class="card">
         <div class="card-title">
@@ -802,4 +777,19 @@
               <option value="60">60% فأعلى</option>
               <option value="75">75% فأعلى</option>
               <option value="85">85% فأعلى</option>
-         </html>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="matchesGrid" class="grid-2"></div>
+    </section>
+
+    <section id="tab-form" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span>استمارة التسجيل وبناء الملف (5 خطوات)</span>
+          <span class="badge badge-gold" id="stepIndicator">الخطوة 1 من 5</span>
+        </div>
+        <p class="card-desc">
+          أكمل البيانات بصدق وجدية؛ علماً أن التواصل قبل العقد الشرعي يتم
