@@ -198,6 +198,7 @@
               <label class="block text-xs font-bold text-emeraldDeep mb-1.5">الحالة الاجتماعية</label>
               <select id="maritalStatus" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-sm font-medium focus:outline-none focus:border-emeraldDeep">
                 <option value="أعزب / عزباء (لم يسبق له الزواج)">أعزب / عزباء (لم يسبق له الزواج)</option>
+                <option value="متزوج يريد التعدد">متزوج يريد التعدد</option>
                 <option value="مطلق(ة) بدون أطفال">مطلق(ة) بدون أطفال</option>
                 <option value="مطلق(ة) مع أطفال">مطلق(ة) مع أطفال</option>
                 <option value="أرمل(ة) بدون أطفال">أرمل(ة) بدون أطفال</option>
@@ -325,6 +326,7 @@
                   <select id="prefMaritalScope" class="w-full p-2.5 rounded-xl border border-sandSoft bg-ivoryBg/50 text-xs font-medium">
                     <option value="all">جميع الحالات</option>
                     <option value="single_only">أعزب / عزباء فقط</option>
+                    <option value="no_polygyny">غير متزوج حالياً (أعزب / مطلق / أرمل)</option>
                     <option value="no_children">بدون أطفال</option>
                   </select>
                 </div>
@@ -1336,8 +1338,25 @@
 
       const attireSelect = document.getElementById('attireStyle');
       const workSelect = document.getElementById('workStance');
+      const maritalSelect = document.getElementById('maritalStatus');
       const attireLabel = document.getElementById('attireLabel');
       const workLabel = document.getElementById('workStanceLabel');
+
+      if (maritalSelect) {
+        const polyOption = [...maritalSelect.options].find(o => o.value === 'متزوج يريد التعدد');
+        if (selectedGender === 'أنثى') {
+          if (polyOption) polyOption.remove();
+          if (userProfile.maritalStatus === 'متزوج يريد التعدد') {
+            maritalSelect.value = 'أعزب / عزباء (لم يسبق له الزواج)';
+            userProfile.maritalStatus = maritalSelect.value;
+          }
+        } else if (!polyOption) {
+          const opt = document.createElement('option');
+          opt.value = 'متزوج يريد التعدد';
+          opt.textContent = 'متزوج يريد التعدد';
+          maritalSelect.insertBefore(opt, maritalSelect.options[1] || null);
+        }
+      }
 
       if (selectedGender === 'أنثى') {
         attireLabel.textContent = 'اللباس الشرعي للمرأة';
@@ -1677,6 +1696,9 @@
         .filter(p => {
           if (userProfile.prefMaritalScope === 'single_only') {
             return (p.maritalStatus || '').includes('أعزب') || (p.maritalStatus || '').includes('عزباء');
+          }
+          if (userProfile.prefMaritalScope === 'no_polygyny') {
+            return !(p.maritalStatus || '').includes('متزوج يريد التعدد');
           }
           if (userProfile.prefMaritalScope === 'no_children') {
             return !(p.maritalStatus || '').includes('مع أطفال');
@@ -2892,40 +2914,103 @@
       const scriptText = [
         'const EXPECTED_TOKEN = "IFFA_DZ_SECRET_2026";',
         'const ADMIN_EMAIL = "Mustaphaprof13@gmail.com";',
+        'const PROFILES_SHEET_NAME = "الملفات";',
+        'const REQUESTS_SHEET_NAME = "طلبات_التواصل";',
+        'const RECOVERY_SHEET_NAME = "سجل_الاسترجاع";',
+        '',
         'function doGet(e) {',
-        '  return ContentService.createTextOutput(JSON.stringify({ ok: true, service: "al-iffa-dz-api", adminEmail: ADMIN_EMAIL })).setMimeType(ContentService.MimeType.JSON);',
-        '}',
-        'function doPost(e) {',
-        '  const ss = SpreadsheetApp.getActiveSpreadsheet();',
-        '  const body = JSON.parse(e.postData.contents || "{}");',
-        '  if (EXPECTED_TOKEN && body.token && body.token !== EXPECTED_TOKEN) {',
-        '    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: "unauthorized" })).setMimeType(ContentService.MimeType.JSON);',
+        '  try {',
+        '    const params = (e && e.parameter) || {};',
+        '    const action = String(params.action || "ping").trim();',
+        '    const token = String(params.token || "").trim();',
+        '    if (action === "ping") {',
+        '      return jsonResponse({ ok: true, service: "al-iffa-dz-api", adminEmail: ADMIN_EMAIL, timestamp: new Date().toISOString() });',
+        '    }',
+        '    if (action === "list") {',
+        '      if (EXPECTED_TOKEN && token && token !== EXPECTED_TOKEN) {',
+        '        return jsonResponse({ ok: false, error: "unauthorized" });',
+        '      }',
+        '      return jsonResponse({ ok: true, adminEmail: ADMIN_EMAIL, profiles: readProfilesFromSheet_() });',
+        '    }',
+        '    return jsonResponse({ ok: true, service: "al-iffa-dz-api", adminEmail: ADMIN_EMAIL });',
+        '  } catch (err) {',
+        '    return jsonResponse({ ok: false, error: String(err && err.message ? err.message : err) });',
         '  }',
-        '  const d = body.data || {};',
-        '  const sh = ss.getSheetByName("الملفات") || ss.insertSheet("الملفات");',
-        '  sh.appendRow([',
-        '    body.timestamp || new Date().toISOString(),',
-        '    d.code || "",',
-        '    d.gender || "",',
-        '    d.age || "",',
-        '    d.currentWilaya || "",',
-        '    d.maritalStatus || "",',
-        '    d.education || "",',
-        '    d.profession || "",',
-        '    d.height || "",',
-        '    d.weight || "",',
-        '    d.housingType || "",',
-        '    d.workStance || "",',
-        '    d.relocation || "",',
-        '    d.status || "بانتظار المراجعة",',
-        '    d.paymentRef || "",',
-        '    d.adminNote || "",',
-        '    d.bioAbout || ""',
-        '  ]);',
-        '  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);',
+        '}',
+        '',
+        'function doPost(e) {',
+        '  try {',
+        '    const rawText = e && e.postData && e.postData.contents ? e.postData.contents : "{}";',
+        '    const body = JSON.parse(rawText);',
+        '    if (EXPECTED_TOKEN && body.token && body.token !== EXPECTED_TOKEN) {',
+        '      return jsonResponse({ ok: false, error: "unauthorized" });',
+        '    }',
+        '    const type = String(body.type || "profile").trim();',
+        '    const timestamp = body.timestamp || new Date().toISOString();',
+        '    const d = body.data || body || {};',
+        '    if (type === "ping") {',
+        '      return jsonResponse({ ok: true, type: "ping", adminEmail: ADMIN_EMAIL, timestamp: timestamp });',
+        '    }',
+        '    if (type === "contact_request") {',
+        '      const reqSheet = getOrCreateSheet_(REQUESTS_SHEET_NAME, [',
+        '        "التاريخ", "رقم الطلب", "الملف المطلوب", "رمز مقدم الطلب", "ملخص مقدم الطلب", "الرسالة التمهيدية", "مرجع الدفع", "الحالة", "ملاحظة الإدارة"',
+        '      ]);',
+        '      reqSheet.appendRow([',
+        '        timestamp, d.id || "", d.targetCode || "", d.requesterCode || "", d.requesterSummary || "", d.introMessage || "", d.paymentRef || "", d.status || "جديد", d.adminNote || ""',
+        '      ]);',
+        '      return jsonResponse({ ok: true, type: "contact_request", id: d.id || "" });',
+        '    }',
+        '    if (type === "password_recovery_otp") {',
+        '      const recSheet = getOrCreateSheet_(RECOVERY_SHEET_NAME, [',
+        '        "التاريخ", "البريد الإداري", "رمز الاسترجاع المؤقت", "تاريخ الانتهاء"',
+        '      ]);',
+        '      recSheet.appendRow([timestamp, d.adminEmail || ADMIN_EMAIL, d.otpCode || "", d.expiresAt || ""]);',
+        '      return jsonResponse({ ok: true, type: "password_recovery_otp" });',
+        '    }',
+        '    const sh = getOrCreateSheet_(PROFILES_SHEET_NAME, [',
+        '      "التاريخ (A)", "الرمز (B)", "الجنس (C)", "العمر (D)", "الولاية (E)", "الحالة الاجتماعية (F)", "المستوى الدراسي (G)", "المهنة (H)", "الطول (I)", "الوزن (J)", "السكن (K)", "العمل (L)", "الانتقال (M)", "الحالة (N)", "مرجع الدفع (O)", "ملاحظة الإدارة (P)", "النبذة (Q)"',
+        '    ]);',
+        '    const valuesArr = Array.isArray(d.values) ? d.values.join("، ") : String(d.values || "");',
+        '    const bioCombined = [d.bioAbout || "", d.bioVision ? "الرؤية: " + d.bioVision : "", d.bioPartner ? "الشريك: " + d.bioPartner : "", valuesArr ? "القيم: " + valuesArr : ""].filter(Boolean).join(" | ");',
+        '    sh.appendRow([',
+        '      timestamp, d.code || "", d.gender || "", d.age || "", d.currentWilaya || "", d.maritalStatus || "", d.education || "", d.profession || "", d.height || "", d.weight || "", d.housingType || "", d.workStance || "", d.relocation || "", d.status || "بانتظار المراجعة", d.paymentRef || "", d.adminNote || "", bioCombined',
+        '    ]);',
+        '    return jsonResponse({ ok: true, type: "profile", code: d.code || "" });',
+        '  } catch (err) {',
+        '    return jsonResponse({ ok: false, error: String(err && err.message ? err.message : err) });',
+        '  }',
+        '}',
+        '',
+        'function getOrCreateSheet_(name, headers) {',
+        '  const ss = SpreadsheetApp.getActiveSpreadsheet();',
+        '  let sh = ss.getSheetByName(name);',
+        '  if (!sh) { sh = ss.insertSheet(name); if (headers && headers.length) sh.appendRow(headers); }',
+        '  else if (sh.getLastRow() === 0 && headers && headers.length) { sh.appendRow(headers); }',
+        '  return sh;',
+        '}',
+        '',
+        'function readProfilesFromSheet_() {',
+        '  const ss = SpreadsheetApp.getActiveSpreadsheet();',
+        '  const sh = ss.getSheetByName(PROFILES_SHEET_NAME);',
+        '  if (!sh || sh.getLastRow() < 2) return [];',
+        '  const rows = sh.getRange(2, 1, sh.getLastRow() - 1, Math.min(17, sh.getLastColumn())).getValues();',
+        '  return rows.filter(r => String(r[1] || "").trim()).map(r => ({',
+        '    code: String(r[1] || "").trim(), gender: String(r[2] || "ذكر").trim(), age: Number(r[3]) || 28,',
+        '    currentWilaya: String(r[4] || "16 - الجزائر العاصمة").trim(), originWilaya: String(r[4] || "16 - الجزائر العاصمة").trim(),',
+        '    maritalStatus: String(r[5] || "أعزب / عزباء (لم يسبق له الزواج)").trim(), education: String(r[6] || "جامعي (ليسانس / ماستر / مهندس)").trim(),',
+        '    profession: String(r[7] || "موظف(ة)").trim(), height: Number(r[8]) || 170, weight: Number(r[9]) || 70,',
+        '    housingType: String(r[10] || "سكن مستقل (ملك أو كراء) من البداية").trim(), workStance: String(r[11] || "مرن(ة) حسب الاتفاق والظروف").trim(),',
+        '    relocation: String(r[12] || "أفضّل البقاء في ولايتي الحالية").trim(), status: String(r[13] || "قيد المراجعة").trim(),',
+        '    paymentRef: String(r[14] || "").trim(), adminNote: String(r[15] || "").trim(), bioAbout: String(r[16] || "").trim(),',
+        '    bioVision: "", bioPartner: "", values: ["الصدق والوضوح", "حسن الخلق والهدوء"]',
+        '  }));',
+        '}',
+        '',
+        'function jsonResponse(obj) {',
+        '  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);',
         '}'
       ].join('\n');
-      copyTextValue(scriptText, 'تم نسخ كود Apps Script المحدث.');
+      copyTextValue(scriptText, 'تم نسخ كود Apps Script الكامل والمحدث.');
     }
 
     function saveMessagingChannels() {
