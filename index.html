@@ -370,6 +370,19 @@
               <h3 class="font-extrabold text-emeraldDeep text-xs">ملخص سريع لملفك قبل الحفظ</h3>
               <div id="step5SummaryBox" class="text-inkMuted space-y-1 leading-relaxed"></div>
             </div>
+
+            <div class="bg-emerald-50/70 p-3.5 rounded-2xl border border-emerald-200 space-y-2.5 text-xs">
+              <label class="flex items-start gap-2.5 cursor-pointer select-none">
+                <input type="checkbox" id="sendFormWhatsappAuto" checked class="mt-0.5 w-4 h-4 shrink-0 accent-emerald-700 rounded cursor-pointer" />
+                <span class="text-emerald-950 font-bold leading-relaxed">
+                  إرسال نسخة الاستمارة تلقائياً إلى <span class="text-emerald-700">واتساب أعمال الإدارة</span> عند الحفظ لتسريع المراجعة والاعتماد
+                </span>
+              </label>
+              <button type="button" onclick="sendCurrentFormToWhatsappBusiness(false)" class="w-full py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-2 transition">
+                <span>📲</span>
+                <span>إرسال الاستمارة الآن عبر واتساب أعمال</span>
+              </button>
+            </div>
           </div>
 
           <div class="flex items-center justify-between gap-3 pt-1">
@@ -479,7 +492,7 @@
             </div>
 
             <p class="text-[11px] text-inkMuted pt-1 leading-relaxed">
-              يمكن التحويل عبر <strong>BaridiMob</strong> أو <strong>CCP</strong>، ثم إرسال مرجع العملية عبر واتساب الإدارة الرسمي: <strong class="text-emeraldDeep">213699391789</strong> أو البريد: <strong class="text-emeraldDeep">Mustaphaprof13@gmail.com</strong>.
+              يمكن التحويل عبر <strong>BaridiMob</strong> أو <strong>CCP</strong>، ثم إرسال مرجع العملية عبر واتساب أعمال الإدارة الرسمي: <strong class="text-emeraldDeep">213699391789</strong> أو البريد: <strong class="text-emeraldDeep">Mustaphaprof13@gmail.com</strong>.
             </p>
           </div>
 
@@ -490,13 +503,17 @@
 
           <button type="button" onclick="openAdminWhatsappDirect()" class="w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-2 shadow transition">
             <span>💬</span>
-            <span>تواصل مع واتساب الإدارة (213699391789)</span>
+            <span>تواصل مع واتساب أعمال الإدارة (213699391789)</span>
           </button>
         </div>
 
         <div class="bg-white p-4 rounded-2xl shadow-card border border-sandSoft space-y-3">
           <h3 class="text-sm font-bold text-emeraldDeep">أدوات الملف والمشاركة</h3>
-          <button type="button" onclick="copyProfileText()" class="w-full py-3.5 px-4 rounded-xl bg-emeraldDeep text-white font-bold text-sm flex items-center justify-center gap-2 shadow hover:bg-emeraldLight transition">
+          <button type="button" onclick="sendCurrentFormToWhatsappBusiness(false)" class="w-full py-3.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm flex items-center justify-center gap-2 shadow transition">
+            <span>📲</span>
+            <span>إرسال الاستمارة الكاملة إلى واتساب أعمال</span>
+          </button>
+          <button type="button" onclick="copyProfileText()" class="w-full py-3 px-4 rounded-xl bg-emeraldDeep text-white font-bold text-xs flex items-center justify-center gap-2 shadow hover:bg-emeraldLight transition">
             <span>📋</span>
             <span>نسخ نص الاستمارة المنسق</span>
           </button>
@@ -750,10 +767,10 @@
               </div>
 
               <div class="pt-2 border-t border-sandSoft space-y-2">
-                <h4 class="text-[11px] font-extrabold text-emeraldDeep">قنوات الإرسال السريع (واتساب وتيليغرام)</h4>
+                <h4 class="text-[11px] font-extrabold text-emeraldDeep">ربط واتساب أعمال وتيليغرام للإدارة</h4>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
-                    <label class="block text-[10px] font-bold text-inkMuted mb-1">رقم واتساب الإدارة</label>
+                    <label class="block text-[10px] font-bold text-inkMuted mb-1">رقم واتساب أعمال (مع رمز الدولة 213)</label>
                     <input type="text" id="adminWhatsappInput" placeholder="213699391789" class="w-full p-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold" />
                   </div>
                   <div>
@@ -761,8 +778,12 @@
                     <input type="text" id="adminTelegramInput" placeholder="@AliffaDz أو https://t.me/..." class="w-full p-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold" />
                   </div>
                 </div>
-                <button type="button" onclick="saveMessagingChannels()" class="w-full py-2 rounded-xl bg-emeraldDeep/90 text-white font-bold text-[11px]">
-                  حفظ قنوات التواصل
+                <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 cursor-pointer">
+                  <span class="text-[11px] font-bold text-emerald-950">فتح واتساب أعمال تلقائياً عند إرسال أي استمارة جديدة</span>
+                  <input type="checkbox" id="autoWhatsappFormToggle" class="w-4 h-4 shrink-0 accent-emerald-700 rounded cursor-pointer" />
+                </label>
+                <button type="button" onclick="saveMessagingChannels()" class="w-full py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[11px]">
+                  حفظ إعدادات واتساب أعمال والتواصل
                 </button>
               </div>
             </div>
@@ -1079,7 +1100,8 @@
         secretToken: 'IFFA_DZ_SECRET_2026',
         autoSync: true,
         whatsapp: ADMIN_WHATSAPP,
-        telegram: ''
+        telegram: '',
+        autoWhatsappForm: true
       }
     };
 
@@ -1426,6 +1448,14 @@
         userProfile.pledgeAccepted = e.target.checked;
         saveToStorage();
       });
+
+      const sendWaAutoEl = document.getElementById('sendFormWhatsappAuto');
+      if (sendWaAutoEl) {
+        sendWaAutoEl.addEventListener('change', (e) => {
+          adminState.cloud.autoWhatsappForm = !!e.target.checked;
+          saveAdminStorage();
+        });
+      }
     }
 
     function updateCharCounters() {
@@ -1471,9 +1501,54 @@
       const payInput = document.getElementById('paymentRefInput');
       if (payInput) payInput.value = userProfile.paymentRef || '';
 
+      const sendWaAutoEl = document.getElementById('sendFormWhatsappAuto');
+      if (sendWaAutoEl) sendWaAutoEl.checked = adminState.cloud.autoWhatsappForm !== false;
+
       updateValuesUI();
       updateCharCounters();
       renderStep5Summary();
+    }
+
+    function buildWhatsappBusinessFormMessage(profileObj = userProfile) {
+      const vals = Array.isArray(profileObj.values) && profileObj.values.length > 0
+        ? profileObj.values.join('، ')
+        : 'غير محددة';
+      const aboutLine = profileObj.bioAbout ? `\n• نبذة عن النفس: ${profileObj.bioAbout}` : '';
+      const visionLine = profileObj.bioVision ? `\n• الرؤية الزوجية: ${profileObj.bioVision}` : '';
+      const partnerLine = profileObj.bioPartner ? `\n• مواصفات الشريك: ${profileObj.bioPartner}` : '';
+      const payLine = profileObj.paymentRef ? `\n• مرجع الدفع / الوصل: ${profileObj.paymentRef}` : '';
+
+      return `السلام عليكم ورحمة الله وبركاته،
+🌿 *تسجيل استمارة جديدة — العفة للزواج الشرعي في الجزائر* 🌿
+• الرمز التعريفي: *${profileObj.code}*
+• الجنس والعمر: ${profileObj.gender} — ${profileObj.age} سنة
+• الطول والوزن والبنية: ${profileObj.height} سم | ${profileObj.weight} كغ | ${profileObj.bodyType} | ${profileObj.skinTone}
+• ولاية الإقامة: ${profileObj.currentWilaya} (الأصل: ${profileObj.originWilaya})
+• الحالة الاجتماعية: ${profileObj.maritalStatus}
+• المستوى الدراسي: ${profileObj.education}
+• الوضع المهني: ${profileObj.profession}
+• السكن المتوقع: ${profileObj.housingType}
+• الالتزام والمظهر: ${profileObj.religiousLevel} — ${profileObj.attireStyle}
+• الموقف من عمل الزوجة: ${profileObj.workStance}
+• الاستعداد للانتقال: ${profileObj.relocation}
+• الجدول الزمني: ${profileObj.timeline}
+• معايير الطرف الآخر: من ${profileObj.prefMinAge} إلى ${profileObj.prefMaxAge} سنة
+• أهم القيم: ${vals}${aboutLine}${visionLine}${partnerLine}${payLine}
+• الإقرار الشرعي: أقرّ بالجدّية وبأنه لا يوجد تواصل مباشر قبل العقد الشرعي، والتواصل حصراً عبر الولي والأسرة.`;
+    }
+
+    function sendCurrentFormToWhatsappBusiness(isAuto = false, profileObj = userProfile) {
+      if (!userProfile.pledgeAccepted && !document.getElementById('pledgeAccepted')?.checked) {
+        if (!isAuto) showToast('يرجى الموافقة على ميثاق الجدّية والوقار وحصرية الولي في الخطوة 1 أولاً.');
+        return;
+      }
+      const phone = (adminState.cloud.whatsapp || ADMIN_WHATSAPP).replace(/[^\d]/g, '') || ADMIN_WHATSAPP;
+      const msg = buildWhatsappBusinessFormMessage(profileObj);
+      const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      if (!isAuto) {
+        showToast('تم فتح واتساب أعمال مع نص الاستمارة جاهزاً للإرسال.');
+      }
     }
 
     async function changeStep(delta) {
@@ -1494,13 +1569,20 @@
         adminState.profiles.unshift(submittedProfile);
         saveAdminStorage();
 
+        const shouldSendWa = document.getElementById('sendFormWhatsappAuto')?.checked ?? (adminState.cloud.autoWhatsappForm !== false);
+        if (shouldSendWa) {
+          sendCurrentFormToWhatsappBusiness(true, submittedProfile);
+        }
+
         if (adminState.cloud.autoSync && adminState.cloud.scriptUrl) {
           const res = await sendToGoogleSheets('profile', submittedProfile);
           showToast(res.sent
-            ? 'تم حفظ الملف وإرساله إلى Google Sheets وقسم الإدارة.'
-            : 'تم حفظ الملف محلياً؛ تعذّر الإرسال السحابي الآن.');
+            ? 'تم حفظ الملف وإرساله إلى Google Sheets وواتساب أعمال.'
+            : 'تم حفظ الملف وتجهيز إرساله عبر واتساب أعمال.');
         } else {
-          showToast('تم حفظ ملفك بنجاح! إليك الملفات الأكثر توافقاً.');
+          showToast(shouldSendWa
+            ? 'تم حفظ ملفك وفتح واتساب أعمال لإرسال الاستمارة للإدارة.'
+            : 'تم حفظ ملفك بنجاح! إليك الملفات الأكثر توافقاً.');
         }
 
         renderMatches();
@@ -1570,7 +1652,7 @@
 
       if (currentStep === totalSteps) {
         renderStep5Summary();
-        nextBtn.textContent = 'حفظ وعرض الملفات المتوافقة ✦';
+        nextBtn.textContent = 'حفظ وإرسال عبر واتساب أعمال ✦';
         nextBtn.classList.remove('bg-emeraldDeep');
         nextBtn.classList.add('bg-sandGold', 'text-inkDark');
       } else {
@@ -1944,7 +2026,7 @@
               ✓ تسجيل طلب التواصل عبر الولي
             </button>
             <button type="button" onclick="confirmContactRequest('${candidate.code}', true)" class="w-full py-3 rounded-xl bg-emerald-700 text-white font-bold text-xs shadow">
-              💬 تسجيل وإرسال رسالة منسقة عبر واتساب الإدارة
+              💬 تسجيل وإرسال رسالة منسقة عبر واتساب أعمال الإدارة
             </button>
           </div>
         </div>
@@ -2046,13 +2128,18 @@
               <button type="button" onclick="copyTextValue('${RIP_ACCOUNT}', 'تم نسخ رقم RIP: ${RIP_ACCOUNT}')" class="px-3 py-1.5 rounded-lg bg-sandGold text-inkDark font-bold text-[11px]">نسخ</button>
             </div>
             <p class="text-[11px] text-inkMuted pt-1 leading-relaxed">
-              الدفع عبر <strong>BaridiMob</strong> أو <strong>CCP</strong>، والتواصل عبر واتساب الإدارة: <strong class="text-emeraldDeep">${ADMIN_WHATSAPP}</strong> أو البريد: <strong class="text-emeraldDeep">${ADMIN_EMAIL}</strong>.
+              الدفع عبر <strong>BaridiMob</strong> أو <strong>CCP</strong>، والتواصل عبر واتساب أعمال الإدارة: <strong class="text-emeraldDeep">${ADMIN_WHATSAPP}</strong> أو البريد: <strong class="text-emeraldDeep">${ADMIN_EMAIL}</strong>.
             </p>
           </div>
 
-          <button type="button" onclick="closeModal(); openAdminWhatsappDirect();" class="w-full py-3.5 rounded-xl bg-emerald-700 text-white font-bold text-xs shadow">
-            💬 فتح واتساب الإدارة (${ADMIN_WHATSAPP})
-          </button>
+          <div class="grid grid-cols-1 gap-2">
+            <button type="button" onclick="closeModal(); sendCurrentFormToWhatsappBusiness(false);" class="w-full py-3 rounded-xl bg-emeraldDeep text-white font-bold text-xs shadow">
+              📲 إرسال الاستمارة كاملة إلى واتساب أعمال
+            </button>
+            <button type="button" onclick="closeModal(); openAdminWhatsappDirect();" class="w-full py-3 rounded-xl bg-emerald-700 text-white font-bold text-xs shadow">
+              💬 فتح محادثة واتساب أعمال الإدارة (${ADMIN_WHATSAPP})
+            </button>
+          </div>
         </div>
       `;
       showModal();
@@ -2171,7 +2258,8 @@
             secretToken: parsed.cloud?.secretToken || 'IFFA_DZ_SECRET_2026',
             autoSync: parsed.cloud?.autoSync !== undefined ? !!parsed.cloud.autoSync : true,
             whatsapp: parsed.cloud?.whatsapp || ADMIN_WHATSAPP,
-            telegram: parsed.cloud?.telegram || ''
+            telegram: parsed.cloud?.telegram || '',
+            autoWhatsappForm: parsed.cloud?.autoWhatsappForm !== undefined ? !!parsed.cloud.autoWhatsappForm : true
           };
         } else {
           adminState.adminEmail = ADMIN_EMAIL;
@@ -2756,6 +2844,7 @@
       const autoEl = document.getElementById('autoSyncSheetsToggle');
       const waEl = document.getElementById('adminWhatsappInput');
       const tgEl = document.getElementById('adminTelegramInput');
+      const autoWaFormEl = document.getElementById('autoWhatsappFormToggle');
       const badge = document.getElementById('sheetsConnectionStatus');
 
       const quickUrl = document.getElementById('quickScriptUrlInput');
@@ -2769,6 +2858,7 @@
       if (autoEl) autoEl.checked = !!adminState.cloud.autoSync;
       if (waEl) waEl.value = adminState.cloud.whatsapp || ADMIN_WHATSAPP;
       if (tgEl) tgEl.value = adminState.cloud.telegram || '';
+      if (autoWaFormEl) autoWaFormEl.checked = adminState.cloud.autoWhatsappForm !== false;
 
       if (quickUrl) quickUrl.value = adminState.cloud.scriptUrl || '';
       if (quickToken) quickToken.value = adminState.cloud.secretToken || 'IFFA_DZ_SECRET_2026';
@@ -2786,10 +2876,10 @@
       if (quickBadge) {
         if (adminState.cloud.scriptUrl) {
           quickBadge.textContent = 'مضبوط';
-          quickBadge.className = 'text-[10px] font-bold bg-emeraldDeep/10 text-emeraldDeep px-2 py-0.5 rounded-full border border-emeraldDeep/30';
+          quickBadge.className = 'text-[10px] font-bold bg-emeraldDeep/10 text-emeraldDeep px-2.5 py-0.5 rounded-full border border-emeraldDeep/30';
         } else {
           quickBadge.textContent = 'غير مضبوط';
-          quickBadge.className = 'text-[10px] font-bold text-inkMuted bg-ivoryBg px-2 py-0.5 rounded-full border border-sandSoft';
+          quickBadge.className = 'text-[10px] font-bold text-inkMuted bg-ivoryBg px-2.5 py-0.5 rounded-full border border-sandSoft';
         }
       }
     }
@@ -3016,8 +3106,11 @@
     function saveMessagingChannels() {
       adminState.cloud.whatsapp = (document.getElementById('adminWhatsappInput')?.value || '').replace(/[^\d]/g, '') || ADMIN_WHATSAPP;
       adminState.cloud.telegram = (document.getElementById('adminTelegramInput')?.value || '').trim();
+      adminState.cloud.autoWhatsappForm = !!document.getElementById('autoWhatsappFormToggle')?.checked;
+      const step5Check = document.getElementById('sendFormWhatsappAuto');
+      if (step5Check) step5Check.checked = adminState.cloud.autoWhatsappForm;
       saveAdminStorage();
-      showToast('تم حفظ قنوات التواصل.');
+      showToast('تم حفظ إعدادات واتساب أعمال وقنوات التواصل.');
     }
 
     function getWhatsappUrl(msg) {
