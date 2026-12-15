@@ -524,14 +524,79 @@
 
           <div id="adminLockoutNotice" class="hidden bg-red-50 border border-red-200 text-red-800 p-3 rounded-xl text-xs font-bold"></div>
 
-          <div class="space-y-2">
-            <label class="block text-xs font-bold text-emeraldDeep">رمز الدخول الإداري</label>
-            <input type="password" id="adminPinInput" maxlength="24" onkeydown="if(event.key==='Enter'){ event.preventDefault(); unlockAdminPanel(); }" placeholder="أدخل رمز الدخول الإداري" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/60 text-sm font-bold focus:outline-none focus:border-emeraldDeep" />
+          <div id="adminLoginFormBox" class="space-y-3">
+            <div class="space-y-2">
+              <label class="block text-xs font-bold text-emeraldDeep">البريد الإلكتروني الإداري</label>
+              <input type="email" id="adminLoginEmailInput" value="Mustaphaprof13@gmail.com" onkeydown="if(event.key==='Enter'){ event.preventDefault(); unlockAdminPanel(); }" placeholder="Mustaphaprof13@gmail.com" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/60 text-xs font-bold focus:outline-none focus:border-emeraldDeep" />
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label class="block text-xs font-bold text-emeraldDeep">كلمة المرور أو رمز الدخول الإداري</label>
+                <button type="button" onclick="toggleForgotPasswordBox(true)" class="text-[11px] font-bold text-sandGold hover:underline cursor-pointer">
+                  نسيت كلمة المرور؟
+                </button>
+              </div>
+              <input type="password" id="adminPinInput" maxlength="48" onkeydown="if(event.key==='Enter'){ event.preventDefault(); unlockAdminPanel(); }" placeholder="أدخل كلمة المرور أو الرمز الإداري" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/60 text-sm font-bold focus:outline-none focus:border-emeraldDeep" />
+            </div>
+
+            <button type="button" id="adminUnlockBtn" onclick="unlockAdminPanel()" class="w-full py-3.5 px-4 rounded-2xl bg-emeraldDeep text-white font-bold text-sm shadow hover:bg-emeraldLight transition cursor-pointer">
+              🔓 دخول لوحة الإدارة
+            </button>
           </div>
 
-          <button type="button" id="adminUnlockBtn" onclick="unlockAdminPanel()" class="w-full py-3.5 px-4 rounded-2xl bg-emeraldDeep text-white font-bold text-sm shadow hover:bg-emeraldLight transition cursor-pointer">
-            🔓 دخول لوحة الإدارة
-          </button>
+          <!-- نموذج استرجاع كلمة المرور عند نسيانها -->
+          <div id="forgotPasswordBox" class="hidden bg-ivoryBg/90 border border-sandGold/60 p-3.5 rounded-2xl space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-sandSoft pb-2">
+              <h3 class="text-xs font-extrabold text-emeraldDeep">استرجاع كلمة المرور عبر البريد الإداري</h3>
+              <button type="button" onclick="toggleForgotPasswordBox(false)" class="text-[11px] font-bold text-inkMuted hover:text-emeraldDeep">
+                عودة للدخول
+              </button>
+            </div>
+
+            <p class="text-[11px] text-inkMuted leading-relaxed">
+              أدخل البريد الإداري المعتمد لتوليد رمز تحقق مؤقت (صالح لمدة 10 دقائق) وإرساله إلى البريد/النسخ الاحتياطي أو تعبئته مباشرة لتعيين كلمة مرور جديدة.
+            </p>
+
+            <div class="space-y-1.5">
+              <label class="block text-[11px] font-bold text-emeraldDeep">البريد الإلكتروني الإداري</label>
+              <div class="flex gap-2">
+                <input type="email" id="recoveryEmailInput" value="Mustaphaprof13@gmail.com" class="flex-1 p-2.5 rounded-xl border border-sandSoft bg-white text-xs font-bold focus:outline-none focus:border-emeraldDeep" />
+                <button type="button" onclick="sendPasswordRecoveryCode()" class="px-3 py-2.5 rounded-xl bg-sandGold text-inkDark font-bold text-[11px] whitespace-nowrap cursor-pointer">
+                  إرسال الرمز
+                </button>
+              </div>
+            </div>
+
+            <div id="recoveryCodeDisplayArea" class="hidden bg-white p-2.5 rounded-xl border border-sandGold/50 space-y-1.5 text-[11px]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-inkMuted">رمز التحقق المؤقت (OTP):</span>
+                <div class="flex items-center gap-1.5">
+                  <strong id="generatedOtpBadge" class="text-sm font-extrabold tracking-widest text-emeraldDeep bg-ivoryBg px-2.5 py-0.5 rounded border border-sandSoft">------</strong>
+                  <button type="button" onclick="fillGeneratedOtp()" class="px-2 py-1 rounded bg-emeraldDeep text-white text-[10px] font-bold">إدراج الرمز</button>
+                </div>
+              </div>
+              <p id="recoveryStatusText" class="text-[10px] text-inkMuted leading-relaxed"></p>
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <div>
+                <label class="block text-[11px] font-bold text-emeraldDeep mb-1">رمز التحقق (6 أرقام)</label>
+                <input type="text" id="recoveryOtpInput" maxlength="6" placeholder="أدخل رمز التحقق المؤقت" class="w-full p-2.5 rounded-xl border border-sandSoft bg-white text-xs font-bold tracking-widest focus:outline-none focus:border-emeraldDeep" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-emeraldDeep mb-1">كلمة المرور الجديدة</label>
+                <input type="password" id="recoveryNewPasswordInput" maxlength="48" placeholder="كلمة مرور جديدة (4 أحرف أو أرقام فأكثر)" class="w-full p-2.5 rounded-xl border border-sandSoft bg-white text-xs font-bold focus:outline-none focus:border-emeraldDeep" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-emeraldDeep mb-1">تأكيد كلمة المرور الجديدة</label>
+                <input type="password" id="recoveryConfirmPasswordInput" maxlength="48" onkeydown="if(event.key==='Enter'){ event.preventDefault(); resetPasswordWithRecoveryCode(); }" placeholder="أعد إدخال كلمة المرور الجديدة" class="w-full p-2.5 rounded-xl border border-sandSoft bg-white text-xs font-bold focus:outline-none focus:border-emeraldDeep" />
+              </div>
+              <button type="button" onclick="resetPasswordWithRecoveryCode()" class="w-full py-2.5 px-3 rounded-xl bg-emeraldDeep text-white font-bold text-xs shadow hover:bg-emeraldLight transition cursor-pointer">
+                ✓ تأكيد وتعيين كلمة المرور الجديدة
+              </button>
+            </div>
+          </div>
 
           <div class="pt-3 border-t border-sandSoft space-y-2">
             <div class="flex items-center justify-between">
@@ -701,12 +766,15 @@
             </div>
 
             <div class="bg-white p-4 rounded-2xl border border-sandSoft shadow-card space-y-3">
-              <h3 class="text-xs font-extrabold text-emeraldDeep">تحديث بصمة رمز الدخول (SHA-256)</h3>
-              <div class="flex flex-col sm:flex-row gap-2">
-                <input type="password" id="newAdminPinInput" maxlength="24" placeholder="رمز إداري جديد (4 أحرف أو أرقام فأكثر)" class="flex-1 p-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold" />
-                <button type="button" onclick="updateAdminPin()" class="py-2.5 px-4 rounded-xl bg-emeraldDeep text-white font-bold text-xs">
-                  تحديث الرمز
-                </button>
+              <h3 class="text-xs font-extrabold text-emeraldDeep">تحديث البريد الإلكتروني وكلمة المرور الإدارية (SHA-256)</h3>
+              <div class="space-y-2">
+                <input type="email" id="newAdminEmailInput" placeholder="البريد الإلكتروني الإداري الجديد" class="w-full p-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold" />
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input type="password" id="newAdminPinInput" maxlength="48" placeholder="كلمة مرور أو رمز جديد (4 خانات فأكثر)" class="flex-1 p-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold" />
+                  <button type="button" onclick="updateAdminPin()" class="py-2.5 px-4 rounded-xl bg-emeraldDeep text-white font-bold text-xs">
+                    تحديث البيانات
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -791,6 +859,7 @@
     const MAX_FAILED_ATTEMPTS = 5;
     const LOCKOUT_DURATION_MS = 3 * 60 * 1000;
     const IDLE_LOCK_MS = 4 * 60 * 1000;
+    const RECOVERY_OTP_TTL_MS = 10 * 60 * 1000;
 
     const STORAGE_KEY = 'aliffa_zawaj_dz_profile_v5';
     const ADMIN_STORE_KEY = 'aliffa_zawaj_dz_admin_v5';
@@ -953,6 +1022,11 @@
     let idleLockTimer = null;
     let lockoutInterval = null;
     let toastTimer = null;
+    let recoverySession = {
+      code: '',
+      email: '',
+      expiresAt: 0
+    };
 
     let userProfile = {
       code: 'DZ-2026',
@@ -989,6 +1063,7 @@
     };
 
     let adminState = {
+      adminEmail: ADMIN_EMAIL,
       pinHash: DEFAULT_ADMIN_PIN_HASH,
       failedAttempts: 0,
       lockoutUntil: 0,
@@ -2057,6 +2132,7 @@
         const raw = localStorage.getItem(ADMIN_STORE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
+          adminState.adminEmail = (parsed.adminEmail || parsed.cloud?.adminEmail || ADMIN_EMAIL).trim();
           adminState.pinHash = (typeof parsed.pinHash === 'string' && parsed.pinHash.length === 64)
             ? parsed.pinHash.toLowerCase()
             : DEFAULT_ADMIN_PIN_HASH;
@@ -2068,7 +2144,7 @@
             : SAMPLE_PROFILES.map(p => ({ ...p }));
           adminState.requests = Array.isArray(parsed.requests) ? parsed.requests : getDefaultRequests();
           adminState.cloud = {
-            adminEmail: parsed.cloud?.adminEmail || ADMIN_EMAIL,
+            adminEmail: adminState.adminEmail,
             scriptUrl: parsed.cloud?.scriptUrl || '',
             secretToken: parsed.cloud?.secretToken || 'IFFA_DZ_SECRET_2026',
             autoSync: parsed.cloud?.autoSync !== undefined ? !!parsed.cloud.autoSync : true,
@@ -2076,10 +2152,15 @@
             telegram: parsed.cloud?.telegram || ''
           };
         } else {
+          adminState.adminEmail = ADMIN_EMAIL;
           adminState.profiles = SAMPLE_PROFILES.map(p => ({ ...p }));
           adminState.requests = getDefaultRequests();
         }
         loadExternalConfigBridge();
+        const loginEmailEl = document.getElementById('adminLoginEmailInput');
+        if (loginEmailEl) loginEmailEl.value = adminState.adminEmail || ADMIN_EMAIL;
+        const recEmailEl = document.getElementById('recoveryEmailInput');
+        if (recEmailEl) recEmailEl.value = adminState.adminEmail || ADMIN_EMAIL;
         saveAdminStorage();
       } catch (e) {
         adminState.profiles = SAMPLE_PROFILES.map(p => ({ ...p }));
@@ -2094,16 +2175,17 @@
     function saveAdminStorage() {
       try {
         localStorage.setItem(ADMIN_STORE_KEY, JSON.stringify({
+          adminEmail: adminState.adminEmail || ADMIN_EMAIL,
           pinHash: adminState.pinHash,
           failedAttempts: adminState.failedAttempts,
           lockoutUntil: adminState.lockoutUntil,
           privacyMask: adminState.privacyMask,
           profiles: adminState.profiles,
           requests: adminState.requests,
-          cloud: adminState.cloud
+          cloud: { ...adminState.cloud, adminEmail: adminState.adminEmail || ADMIN_EMAIL }
         }));
         localStorage.setItem(CONFIG_STORE_KEY, JSON.stringify({
-          adminEmail: adminState.cloud.adminEmail || ADMIN_EMAIL,
+          adminEmail: adminState.adminEmail || ADMIN_EMAIL,
           webhookUrl: adminState.cloud.scriptUrl || '',
           token: adminState.cloud.secretToken || 'IFFA_DZ_SECRET_2026'
         }));
@@ -2158,22 +2240,144 @@
       }
     }
 
+    function toggleForgotPasswordBox(show) {
+      const loginBox = document.getElementById('adminLoginFormBox');
+      const forgotBox = document.getElementById('forgotPasswordBox');
+      if (!loginBox || !forgotBox) return;
+      loginBox.classList.toggle('hidden', !!show);
+      forgotBox.classList.toggle('hidden', !show);
+      if (show) {
+        const currentLoginEmail = (document.getElementById('adminLoginEmailInput')?.value || adminState.adminEmail || ADMIN_EMAIL).trim();
+        const recInput = document.getElementById('recoveryEmailInput');
+        if (recInput) recInput.value = currentLoginEmail;
+      }
+    }
+
+    async function sendPasswordRecoveryCode() {
+      const enteredEmail = (document.getElementById('recoveryEmailInput')?.value || '').trim().toLowerCase();
+      const expectedEmail = (adminState.adminEmail || ADMIN_EMAIL).trim().toLowerCase();
+
+      if (!enteredEmail || enteredEmail !== expectedEmail) {
+        showToast('يرجى إدخال البريد الإلكتروني الإداري المعتمد بشكل صحيح.');
+        return;
+      }
+
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      recoverySession = {
+        code,
+        email: enteredEmail,
+        expiresAt: Date.now() + RECOVERY_OTP_TTL_MS
+      };
+
+      const area = document.getElementById('recoveryCodeDisplayArea');
+      const badge = document.getElementById('generatedOtpBadge');
+      const statusText = document.getElementById('recoveryStatusText');
+      const otpInput = document.getElementById('recoveryOtpInput');
+
+      if (badge) badge.textContent = code;
+      if (otpInput) otpInput.value = code;
+      if (area) area.classList.remove('hidden');
+
+      if (adminState.cloud.scriptUrl) {
+        await sendToGoogleSheets('password_recovery_otp', {
+          adminEmail: enteredEmail,
+          otpCode: code,
+          expiresAt: new Date(recoverySession.expiresAt).toISOString()
+        });
+        if (statusText) {
+          statusText.textContent = `تم إرسال إشعار الاسترجاع إلى Apps Script وتوليد الرمز المؤقت (${code}) لمدة 10 دقائق. يمكنك إدراجه وتعيين كلمة المرور الجديدة أدناه.`;
+        }
+      } else {
+        if (statusText) {
+          statusText.textContent = `تم توليد رمز الاسترجاع المؤقت (${code}) صالح لمدة 10 دقائق للبريد ${enteredEmail}. أدخل كلمة المرور الجديدة واضغط تأكيد.`;
+        }
+      }
+
+      showToast('تم تجهيز رمز الاسترجاع المؤقت (صالح لـ 10 دقائق).');
+    }
+
+    function fillGeneratedOtp() {
+      if (!recoverySession.code || Date.now() > recoverySession.expiresAt) {
+        showToast('انتهت صلاحية الرمز أو لم يتم توليده بعد؛ اضغط "إرسال الرمز".');
+        return;
+      }
+      const otpInput = document.getElementById('recoveryOtpInput');
+      if (otpInput) otpInput.value = recoverySession.code;
+      showToast('تم إدراج رمز التحقق المؤقت.');
+    }
+
+    async function resetPasswordWithRecoveryCode() {
+      const enteredEmail = (document.getElementById('recoveryEmailInput')?.value || '').trim().toLowerCase();
+      const expectedEmail = (adminState.adminEmail || ADMIN_EMAIL).trim().toLowerCase();
+      const enteredOtp = (document.getElementById('recoveryOtpInput')?.value || '').trim();
+      const newPass = (document.getElementById('recoveryNewPasswordInput')?.value || '').trim();
+      const confirmPass = (document.getElementById('recoveryConfirmPasswordInput')?.value || '').trim();
+
+      if (!enteredEmail || enteredEmail !== expectedEmail) {
+        showToast('البريد الإلكتروني غير مطابق للبريد الإداري المعتمد.');
+        return;
+      }
+      if (!recoverySession.code || Date.now() > recoverySession.expiresAt) {
+        showToast('انتهت صلاحية رمز الاسترجاع؛ يرجى الضغط على "إرسال الرمز" مجدداً.');
+        return;
+      }
+      if (enteredOtp !== recoverySession.code) {
+        showToast('رمز التحقق المؤقت غير صحيح.');
+        return;
+      }
+      if (newPass.length < 4) {
+        showToast('يجب أن تتكون كلمة المرور الجديدة من 4 خانات على الأقل.');
+        return;
+      }
+      if (newPass !== confirmPass) {
+        showToast('كلمتا المرور الجديدة وغير متطابقتين.');
+        return;
+      }
+
+      adminState.pinHash = (await sha256Hex(newPass)).toLowerCase();
+      adminState.failedAttempts = 0;
+      adminState.lockoutUntil = 0;
+      recoverySession = { code: '', email: '', expiresAt: 0 };
+      saveAdminStorage();
+      updateLockoutUI();
+
+      document.getElementById('recoveryOtpInput').value = '';
+      document.getElementById('recoveryNewPasswordInput').value = '';
+      document.getElementById('recoveryConfirmPasswordInput').value = '';
+      document.getElementById('recoveryCodeDisplayArea')?.classList.add('hidden');
+
+      toggleForgotPasswordBox(false);
+      const loginEmailEl = document.getElementById('adminLoginEmailInput');
+      const pinEl = document.getElementById('adminPinInput');
+      if (loginEmailEl) loginEmailEl.value = adminState.adminEmail || ADMIN_EMAIL;
+      if (pinEl) {
+        pinEl.value = newPass;
+        pinEl.focus();
+      }
+
+      showToast('تم تعيين كلمة المرور الجديدة بنجاح! يمكنك الدخول الآن.');
+    }
+
     async function unlockAdminPanel() {
       if (Date.now() < adminState.lockoutUntil) {
         updateLockoutUI();
         return;
       }
+      const enteredEmail = (document.getElementById('adminLoginEmailInput')?.value || '').trim().toLowerCase();
+      const expectedEmail = (adminState.adminEmail || ADMIN_EMAIL).trim().toLowerCase();
       const entered = (document.getElementById('adminPinInput').value || '').trim();
-      if (!entered) {
-        showToast('يرجى إدخال رمز الدخول الإداري.');
+
+      if (!enteredEmail || !entered) {
+        showToast('يرجى إدخال البريد الإلكتروني وكلمة المرور الإدارية.');
         return;
       }
 
       const enteredHash = (await sha256Hex(entered)).toLowerCase();
       const isDefaultPinMatch = (entered === DEFAULT_ADMIN_PIN_PLAIN && adminState.pinHash === DEFAULT_ADMIN_PIN_HASH);
       const isHashMatch = (enteredHash === adminState.pinHash);
+      const isEmailMatch = (enteredEmail === expectedEmail);
 
-      if (isHashMatch || isDefaultPinMatch) {
+      if (isEmailMatch && (isHashMatch || isDefaultPinMatch)) {
         adminState.pinHash = enteredHash;
         adminState.failedAttempts = 0;
         adminState.lockoutUntil = 0;
@@ -2197,7 +2401,9 @@
         } else {
           saveAdminStorage();
           const left = MAX_FAILED_ATTEMPTS - adminState.failedAttempts;
-          showToast(`رمز الدخول غير صحيح. المحاولات المتبقية قبل القفل المؤقت: ${left}.`);
+          showToast(!isEmailMatch
+            ? `البريد الإلكتروني الإداري غير مطابق. المحاولات المتبقية: ${left}.`
+            : `كلمة المرور أو الرمز غير صحيح. المحاولات المتبقية قبل القفل المؤقت: ${left}.`);
         }
       }
     }
@@ -2205,6 +2411,7 @@
     function lockAdminPanel(msg = 'تم قفل لوحة الإدارة.') {
       clearTimeout(idleLockTimer);
       adminState.unlocked = false;
+      toggleForgotPasswordBox(false);
       document.getElementById('adminDashboard').classList.add('hidden');
       document.getElementById('adminLockBox').classList.remove('hidden');
       updateLockoutUI();
@@ -2521,6 +2728,7 @@
 
     function syncCloudSettingsUI() {
       const emailEl = document.getElementById('adminEmailInput');
+      const newEmailEl = document.getElementById('newAdminEmailInput');
       const urlEl = document.getElementById('appsScriptUrlInput');
       const tokenEl = document.getElementById('secretTokenInput');
       const autoEl = document.getElementById('autoSyncSheetsToggle');
@@ -2532,7 +2740,8 @@
       const quickToken = document.getElementById('quickTokenInput');
       const quickBadge = document.getElementById('quickCloudBadge');
 
-      if (emailEl) emailEl.value = adminState.cloud.adminEmail || ADMIN_EMAIL;
+      if (emailEl) emailEl.value = adminState.adminEmail || ADMIN_EMAIL;
+      if (newEmailEl) newEmailEl.value = adminState.adminEmail || ADMIN_EMAIL;
       if (urlEl) urlEl.value = adminState.cloud.scriptUrl || '';
       if (tokenEl) tokenEl.value = adminState.cloud.secretToken || '';
       if (autoEl) autoEl.checked = !!adminState.cloud.autoSync;
@@ -2756,15 +2965,27 @@
     }
 
     async function updateAdminPin() {
+      const newEmail = (document.getElementById('newAdminEmailInput')?.value || '').trim();
       const pin = (document.getElementById('newAdminPinInput').value || '').trim();
-      if (pin.length < 4) {
-        showToast('يرجى إدخال رمز إداري من 4 خانات على الأقل.');
+
+      if (!newEmail || !newEmail.includes('@')) {
+        showToast('يرجى إدخال بريد إلكتروني صحيح.');
         return;
       }
+      if (pin.length < 4) {
+        showToast('يرجى إدخال كلمة مرور أو رمز من 4 خانات على الأقل.');
+        return;
+      }
+
+      adminState.adminEmail = newEmail;
+      adminState.cloud.adminEmail = newEmail;
       adminState.pinHash = (await sha256Hex(pin)).toLowerCase();
       document.getElementById('newAdminPinInput').value = '';
+      const loginEmailEl = document.getElementById('adminLoginEmailInput');
+      if (loginEmailEl) loginEmailEl.value = newEmail;
       saveAdminStorage();
-      showToast('تم تحديث بصمة رمز الدخول الإداري (SHA-256).');
+      syncCloudSettingsUI();
+      showToast('تم تحديث البريد الإلكتروني وكلمة المرور الإدارية بنجاح.');
     }
 
     function exportAdminBackupJSON() {
