@@ -147,7 +147,7 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-3 gap-2.5">
               <div>
                 <label class="block text-xs font-bold text-emeraldDeep mb-1.5">العمر (سنة)</label>
                 <input type="number" id="age" min="18" max="75" value="29" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-sm font-bold focus:outline-none focus:border-emeraldDeep" />
@@ -155,6 +155,10 @@
               <div>
                 <label class="block text-xs font-bold text-emeraldDeep mb-1.5">الطول (سم)</label>
                 <input type="number" id="height" min="140" max="210" value="175" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-sm font-bold focus:outline-none focus:border-emeraldDeep" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-emeraldDeep mb-1.5">الوزن (كغ)</label>
+                <input type="number" id="weight" min="40" max="160" value="75" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-sm font-bold focus:outline-none focus:border-emeraldDeep" />
               </div>
             </div>
 
@@ -522,14 +526,13 @@
 
           <div class="space-y-2">
             <label class="block text-xs font-bold text-emeraldDeep">رمز الدخول الإداري</label>
-            <input type="password" id="adminPinInput" maxlength="24" onkeydown="if(event.key==='Enter') unlockAdminPanel();" placeholder="أدخل رمز الدخول الإداري" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/60 text-sm font-bold focus:outline-none focus:border-emeraldDeep" />
+            <input type="password" id="adminPinInput" maxlength="24" onkeydown="if(event.key==='Enter'){ event.preventDefault(); unlockAdminPanel(); }" placeholder="أدخل رمز الدخول الإداري" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/60 text-sm font-bold focus:outline-none focus:border-emeraldDeep" />
           </div>
 
-          <button type="button" id="adminUnlockBtn" onclick="unlockAdminPanel()" class="w-full py-3.5 px-4 rounded-2xl bg-emeraldDeep text-white font-bold text-sm shadow hover:bg-emeraldLight transition">
+          <button type="button" id="adminUnlockBtn" onclick="unlockAdminPanel()" class="w-full py-3.5 px-4 rounded-2xl bg-emeraldDeep text-white font-bold text-sm shadow hover:bg-emeraldLight transition cursor-pointer">
             🔓 دخول لوحة الإدارة
           </button>
 
-          <!-- إعداد سريع لرابط Web App ومفتاح التحقق دون الحاجة لفتح Console -->
           <div class="pt-3 border-t border-sandSoft space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold text-emeraldDeep">إعداد رابط Google Sheets السريع</span>
@@ -538,7 +541,7 @@
             <input type="url" id="quickScriptUrlInput" placeholder="الصق رابط Web App هنا (https://script.google.com/macros/s/.../exec)" class="w-full p-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-[11px]" />
             <div class="flex gap-2">
               <input type="text" id="quickTokenInput" value="IFFA_DZ_SECRET_2026" placeholder="مفتاح التحقق" class="flex-1 p-2 rounded-xl border border-sandSoft bg-ivoryBg text-[11px] font-bold" />
-              <button type="button" onclick="saveQuickCloudConfig()" class="px-3 py-2 rounded-xl bg-sandGold text-inkDark font-bold text-[11px] whitespace-nowrap">
+              <button type="button" onclick="saveQuickCloudConfig()" class="px-3 py-2 rounded-xl bg-sandGold text-inkDark font-bold text-[11px] whitespace-nowrap cursor-pointer">
                 حفظ الرابط
               </button>
             </div>
@@ -826,6 +829,7 @@
         gender: "أنثى",
         age: 26,
         height: 164,
+        weight: 60,
         bodyType: "متوسط البنية",
         skinTone: "قمحي / حنطي",
         currentWilaya: "16 - الجزائر العاصمة",
@@ -854,6 +858,7 @@
         gender: "أنثى",
         age: 28,
         height: 168,
+        weight: 62,
         bodyType: "نحيف / رشيق",
         skinTone: "أبيض",
         currentWilaya: "25 - قسنطينة",
@@ -882,6 +887,7 @@
         gender: "ذكر",
         age: 31,
         height: 178,
+        weight: 78,
         bodyType: "متوسط البنية",
         skinTone: "قمحي / حنطي",
         currentWilaya: "16 - الجزائر العاصمة",
@@ -910,6 +916,7 @@
         gender: "ذكر",
         age: 29,
         height: 175,
+        weight: 74,
         bodyType: "متوسط البنية",
         skinTone: "أبيض",
         currentWilaya: "31 - وهران",
@@ -949,6 +956,7 @@
       gender: 'ذكر',
       age: 29,
       height: 175,
+      weight: 75,
       bodyType: 'متوسط البنية',
       skinTone: 'قمحي / حنطي',
       currentWilaya: '16 - الجزائر العاصمة',
@@ -1295,7 +1303,7 @@
 
     function bindFormEvents() {
       const fields = [
-        'timeline', 'age', 'height', 'bodyType', 'skinTone', 'currentWilaya', 'originWilaya',
+        'timeline', 'age', 'height', 'weight', 'bodyType', 'skinTone', 'currentWilaya', 'originWilaya',
         'maritalStatus', 'education', 'profession', 'religiousLevel',
         'attireStyle', 'housingType', 'workStance', 'relocation',
         'applicantRole', 'familyRelation', 'bioAbout', 'bioVision',
@@ -1329,7 +1337,7 @@
       const box = document.getElementById('step5SummaryBox');
       if (!box) return;
       box.innerHTML = `
-        <p><strong class="text-inkDark">البيانات:</strong> ${userProfile.gender}، ${userProfile.age} سنة، ${userProfile.currentWilaya}</p>
+        <p><strong class="text-inkDark">البيانات:</strong> ${userProfile.gender}، ${userProfile.age} سنة، ${userProfile.height} سم / ${userProfile.weight} كغ، ${userProfile.currentWilaya}</p>
         <p><strong class="text-inkDark">الحالة والمهنة:</strong> ${userProfile.maritalStatus.split('(')[0]} — ${userProfile.profession.split('(')[0]}</p>
         <p><strong class="text-inkDark">السكن والعمل:</strong> ${userProfile.housingType.split('(')[0]} • ${userProfile.workStance}</p>
         <p><strong class="text-inkDark">الانتقال والولي:</strong> ${userProfile.relocation} • التواصل حصراً عبر الولي قبل العقد</p>
@@ -1346,7 +1354,7 @@
       onGenderChange(true);
 
       const fields = [
-        'timeline', 'age', 'height', 'bodyType', 'skinTone', 'currentWilaya', 'originWilaya',
+        'timeline', 'age', 'height', 'weight', 'bodyType', 'skinTone', 'currentWilaya', 'originWilaya',
         'maritalStatus', 'education', 'profession', 'religiousLevel',
         'attireStyle', 'housingType', 'workStance', 'relocation',
         'applicantRole', 'familyRelation', 'bioAbout', 'bioVision',
@@ -1962,6 +1970,10 @@
             <strong class="text-inkDark">${userProfile.gender} — ${userProfile.age} سنة</strong>
           </div>
           <div class="bg-ivoryBg p-2.5 rounded-xl">
+            <span class="text-inkMuted block text-[10px]">الطول والوزن</span>
+            <strong class="text-inkDark">${userProfile.height} سم — ${userProfile.weight} كغ</strong>
+          </div>
+          <div class="bg-ivoryBg p-2.5 rounded-xl">
             <span class="text-inkMuted block text-[10px]">ولاية الإقامة</span>
             <strong class="text-inkDark">${userProfile.currentWilaya}</strong>
           </div>
@@ -1969,7 +1981,7 @@
             <span class="text-inkMuted block text-[10px]">الحالة الاجتماعية</span>
             <strong class="text-inkDark">${userProfile.maritalStatus.split('(')[0]}</strong>
           </div>
-          <div class="bg-ivoryBg p-2.5 rounded-xl">
+          <div class="bg-ivoryBg p-2.5 rounded-xl sm:col-span-2">
             <span class="text-inkMuted block text-[10px]">الوضع المهني</span>
             <strong class="text-inkDark">${userProfile.profession.split('(')[0]}</strong>
           </div>
@@ -1989,7 +2001,7 @@
       return `🌿 *استمارة العفة للزواج الشرعي في الجزائر* 🌿
 • الرمز التعريفي: ${userProfile.code}
 • الجنس والعمر: ${userProfile.gender} (${userProfile.age} سنة)
-• المواصفات: ${userProfile.height} سم — ${userProfile.bodyType} — ${userProfile.skinTone}
+• المواصفات: ${userProfile.height} سم — ${userProfile.weight} كغ — ${userProfile.bodyType} — ${userProfile.skinTone}
 • ولاية الإقامة: ${userProfile.currentWilaya} (الأصل: ${userProfile.originWilaya})
 • الحالة الاجتماعية: ${userProfile.maritalStatus}
 • المستوى الدراسي: ${userProfile.education}
@@ -2295,6 +2307,7 @@
           </div>
           <div class="bg-ivoryBg p-3 rounded-xl border border-sandSoft space-y-1.5">
             <p><strong>الجنس والعمر:</strong> ${p.gender} — ${p.age} سنة</p>
+            <p><strong>الطول والوزن:</strong> ${p.height || '—'} سم — ${p.weight || '—'} كغ</p>
             <p><strong>الولاية:</strong> ${p.currentWilaya} (الأصل: ${p.originWilaya || p.currentWilaya})</p>
             <p><strong>الحالة الاجتماعية:</strong> ${p.maritalStatus}</p>
             <p><strong>المستوى والمهنة:</strong> ${p.education} • ${p.profession}</p>
@@ -2375,6 +2388,16 @@
               <input type="number" id="manualAge" min="18" max="75" value="28" class="w-full p-2 rounded-xl border border-sandSoft bg-ivoryBg font-bold" />
             </div>
           </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="font-bold text-emeraldDeep block mb-1">الطول (سم)</label>
+              <input type="number" id="manualHeight" min="140" max="210" value="175" class="w-full p-2 rounded-xl border border-sandSoft bg-ivoryBg font-bold" />
+            </div>
+            <div>
+              <label class="font-bold text-emeraldDeep block mb-1">الوزن (كغ)</label>
+              <input type="number" id="manualWeight" min="40" max="160" value="75" class="w-full p-2 rounded-xl border border-sandSoft bg-ivoryBg font-bold" />
+            </div>
+          </div>
           <div>
             <label class="font-bold text-emeraldDeep block mb-1">الولاية</label>
             <select id="manualWilaya" class="w-full p-2 rounded-xl border border-sandSoft bg-ivoryBg">${opts}</select>
@@ -2396,6 +2419,8 @@
     function saveManualProfile() {
       const gender = document.getElementById('manualGender').value;
       const age = Number(document.getElementById('manualAge').value) || 28;
+      const height = Number(document.getElementById('manualHeight').value) || 175;
+      const weight = Number(document.getElementById('manualWeight').value) || 75;
       const currentWilaya = document.getElementById('manualWilaya').value;
       const profession = document.getElementById('manualProfession').value.trim() || 'موظف(ة)';
       const bioAbout = document.getElementById('manualBio').value.trim() || 'ملف مضاف بنية الزواج الشرعي الجاد.';
@@ -2407,6 +2432,8 @@
         status: 'قيد المراجعة',
         gender,
         age,
+        height,
+        weight,
         currentWilaya,
         originWilaya: currentWilaya,
         profession,
@@ -2660,7 +2687,7 @@
         '    d.education || "",',
         '    d.profession || "",',
         '    d.height || "",',
-        '    "",',
+        '    d.weight || "",',
         '    d.housingType || "",',
         '    d.workStance || "",',
         '    d.relocation || "",',
@@ -2870,3 +2897,6 @@
         container.classList.remove('opacity-100', 'translate-y-0');
       }, 3300);
     }
+  </script>
+</body>
+</html>
