@@ -477,7 +477,7 @@
             </div>
 
             <p class="text-[11px] text-inkMuted pt-1 leading-relaxed">
-              يمكن التحويل عبر <strong>BaridiMob</strong> أو <strong>CCP</strong>، ثم إرسال مرجع العملية عبر واتساب الإدارة الرسمي: <strong class="text-emeraldDeep">213699391789</strong>.
+              يمكن التحويل عبر <strong>BaridiMob</strong> أو <strong>CCP</strong>، ثم إرسال مرجع العملية عبر واتساب الإدارة الرسمي: <strong class="text-emeraldDeep">213699391789</strong> أو البريد: <strong class="text-emeraldDeep">Mustaphaprof13@gmail.com</strong>.
             </p>
           </div>
 
@@ -518,7 +518,7 @@
               <span class="text-[10px] font-bold bg-sandSoft text-emeraldDeep px-2 py-0.5 rounded-full">SHA-256</span>
             </div>
             <p class="text-[11px] text-inkMuted leading-relaxed">
-              أدخل رمز الدخول الإداري للوصول إلى لوحة المتابعة. يتم التحقق عبر بصمة مشفرة بخوارزمية SHA-256 مع قفل مؤقت بعد 5 محاولات خاطئة وقفل تلقائي عند الخمول أو مغادرة التبويب.
+              أدخل رمز الدخول الإداري للوصول إلى لوحة المتابعة (<strong class="text-emeraldDeep">Mustaphaprof13@gmail.com</strong>). يتم التحقق عبر بصمة مشفرة بخوارزمية SHA-256 مع قفل مؤقت بعد 5 محاولات خاطئة وقفل تلقائي عند الخمول أو مغادرة التبويب.
             </p>
           </div>
 
@@ -551,7 +551,7 @@
         <div id="adminDashboard" class="hidden space-y-4">
           <div class="bg-emeraldDeep text-white p-4 rounded-2xl shadow-card flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span class="text-[10px] text-sandGold font-bold">لوحة الإدارة والولي</span>
+              <span class="text-[10px] text-sandGold font-bold">لوحة الإدارة والولي • Mustaphaprof13@gmail.com</span>
               <h2 class="text-base font-extrabold">إدارة العفة للزواج الشرعي</h2>
             </div>
             <div class="flex items-center gap-1.5">
@@ -636,6 +636,11 @@
               <div class="flex items-center justify-between gap-2">
                 <h3 class="text-xs font-extrabold text-emeraldDeep">الربط مع Google Sheets عبر Apps Script</h3>
                 <span id="sheetsConnectionStatus" class="text-[10px] font-bold bg-ivoryBg text-inkMuted px-2.5 py-0.5 rounded-full border border-sandSoft">غير مربوط</span>
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="block text-[11px] font-bold text-inkMuted">البريد الإداري المعتمد</label>
+                <input type="email" id="adminEmailInput" value="Mustaphaprof13@gmail.com" readonly class="w-full p-2.5 rounded-xl border border-sandSoft bg-ivoryBg/80 text-xs font-bold text-emeraldDeep" />
               </div>
 
               <div class="space-y-1.5">
@@ -776,6 +781,7 @@
   </div>
 
   <script>
+    const ADMIN_EMAIL = 'Mustaphaprof13@gmail.com';
     const ADMIN_WHATSAPP = '213699391789';
     const CCP_ACCOUNT = '8454469/68';
     const RIP_ACCOUNT = '00799999000845446968';
@@ -991,6 +997,7 @@
       profiles: [],
       requests: [],
       cloud: {
+        adminEmail: ADMIN_EMAIL,
         scriptUrl: '',
         secretToken: 'IFFA_DZ_SECRET_2026',
         autoSync: true,
@@ -1942,7 +1949,7 @@
               <button type="button" onclick="copyTextValue('${RIP_ACCOUNT}', 'تم نسخ رقم RIP: ${RIP_ACCOUNT}')" class="px-3 py-1.5 rounded-lg bg-sandGold text-inkDark font-bold text-[11px]">نسخ</button>
             </div>
             <p class="text-[11px] text-inkMuted pt-1 leading-relaxed">
-              الدفع عبر <strong>BaridiMob</strong> أو <strong>CCP</strong>، والتواصل عبر واتساب الإدارة: <strong class="text-emeraldDeep">${ADMIN_WHATSAPP}</strong>.
+              الدفع عبر <strong>BaridiMob</strong> أو <strong>CCP</strong>، والتواصل عبر واتساب الإدارة: <strong class="text-emeraldDeep">${ADMIN_WHATSAPP}</strong> أو البريد: <strong class="text-emeraldDeep">${ADMIN_EMAIL}</strong>.
             </p>
           </div>
 
@@ -2025,6 +2032,7 @@
           const cfg = JSON.parse(rawCfg);
           if (cfg.webhookUrl) adminState.cloud.scriptUrl = String(cfg.webhookUrl).trim();
           if (cfg.token) adminState.cloud.secretToken = String(cfg.token).trim();
+          if (cfg.adminEmail) adminState.cloud.adminEmail = String(cfg.adminEmail).trim();
         }
       } catch (e) {}
     }
@@ -2036,6 +2044,7 @@
         showToast('يرجى لصق رابط Web App أولاً.');
         return;
       }
+      adminState.cloud.adminEmail = ADMIN_EMAIL;
       adminState.cloud.scriptUrl = url;
       adminState.cloud.secretToken = token;
       saveAdminStorage();
@@ -2059,6 +2068,7 @@
             : SAMPLE_PROFILES.map(p => ({ ...p }));
           adminState.requests = Array.isArray(parsed.requests) ? parsed.requests : getDefaultRequests();
           adminState.cloud = {
+            adminEmail: parsed.cloud?.adminEmail || ADMIN_EMAIL,
             scriptUrl: parsed.cloud?.scriptUrl || '',
             secretToken: parsed.cloud?.secretToken || 'IFFA_DZ_SECRET_2026',
             autoSync: parsed.cloud?.autoSync !== undefined ? !!parsed.cloud.autoSync : true,
@@ -2093,6 +2103,7 @@
           cloud: adminState.cloud
         }));
         localStorage.setItem(CONFIG_STORE_KEY, JSON.stringify({
+          adminEmail: adminState.cloud.adminEmail || ADMIN_EMAIL,
           webhookUrl: adminState.cloud.scriptUrl || '',
           token: adminState.cloud.secretToken || 'IFFA_DZ_SECRET_2026'
         }));
@@ -2509,6 +2520,7 @@
     }
 
     function syncCloudSettingsUI() {
+      const emailEl = document.getElementById('adminEmailInput');
       const urlEl = document.getElementById('appsScriptUrlInput');
       const tokenEl = document.getElementById('secretTokenInput');
       const autoEl = document.getElementById('autoSyncSheetsToggle');
@@ -2520,6 +2532,7 @@
       const quickToken = document.getElementById('quickTokenInput');
       const quickBadge = document.getElementById('quickCloudBadge');
 
+      if (emailEl) emailEl.value = adminState.cloud.adminEmail || ADMIN_EMAIL;
       if (urlEl) urlEl.value = adminState.cloud.scriptUrl || '';
       if (tokenEl) tokenEl.value = adminState.cloud.secretToken || '';
       if (autoEl) autoEl.checked = !!adminState.cloud.autoSync;
@@ -2551,6 +2564,7 @@
     }
 
     function saveCloudSettings() {
+      adminState.cloud.adminEmail = ADMIN_EMAIL;
       adminState.cloud.scriptUrl = (document.getElementById('appsScriptUrlInput')?.value || '').trim();
       adminState.cloud.secretToken = (document.getElementById('secretTokenInput')?.value || '').trim();
       adminState.cloud.autoSync = !!document.getElementById('autoSyncSheetsToggle')?.checked;
@@ -2596,6 +2610,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             type: 'ping',
+            adminEmail: adminState.cloud.adminEmail || ADMIN_EMAIL,
             token: adminState.cloud.secretToken || '',
             app: 'العفة للزواج الشرعي في الجزائر',
             timestamp: new Date().toISOString()
@@ -2617,6 +2632,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             type,
+            adminEmail: adminState.cloud.adminEmail || ADMIN_EMAIL,
             token: adminState.cloud.secretToken || '',
             app: 'العفة للزواج الشرعي في الجزائر',
             timestamp: new Date().toISOString(),
@@ -2666,8 +2682,9 @@
     function copyAppsScriptTemplate() {
       const scriptText = [
         'const EXPECTED_TOKEN = "IFFA_DZ_SECRET_2026";',
+        'const ADMIN_EMAIL = "Mustaphaprof13@gmail.com";',
         'function doGet(e) {',
-        '  return ContentService.createTextOutput(JSON.stringify({ ok: true, service: "al-iffa-dz-api" })).setMimeType(ContentService.MimeType.JSON);',
+        '  return ContentService.createTextOutput(JSON.stringify({ ok: true, service: "al-iffa-dz-api", adminEmail: ADMIN_EMAIL })).setMimeType(ContentService.MimeType.JSON);',
         '}',
         'function doPost(e) {',
         '  const ss = SpreadsheetApp.getActiveSpreadsheet();',
@@ -2753,6 +2770,7 @@
     function exportAdminBackupJSON() {
       const json = JSON.stringify({
         app: 'العفة للزواج الشرعي في الجزائر',
+        adminEmail: adminState.cloud.adminEmail || ADMIN_EMAIL,
         exportedAt: new Date().toISOString(),
         profiles: adminState.profiles,
         requests: adminState.requests,
