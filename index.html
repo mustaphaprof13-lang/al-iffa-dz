@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>العفة — منصة الزواج الشرعي في الجزائر</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,7 +40,9 @@
       background-color: #FAF7F2;
       color: #1E2929;
       -webkit-tap-highlight-color: transparent;
-      margin: 0;
+      overflow-x: clip;
+      min-height: 100dvh;
+      padding-bottom: 0;
     }
     .zellige-pattern {
       background-image: radial-gradient(rgba(197, 155, 72, 0.16) 1px, transparent 1px),
@@ -56,24 +58,14 @@
       to { opacity: 1; }
     }
     .bottom-nav-fixed {
-      position: -webkit-sticky;
-      position: sticky;
+      position: fixed;
       bottom: 0;
+      left: 0;
+      right: 0;
       width: 100%;
       z-index: 99999;
-      background: #ffffff;
-      border-top: 1px solid #EFE8DA;
-      box-shadow: 0 -6px 24px rgba(15,61,62,0.12);
-      padding: 8px 8px 10px;
+      padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
     }
-    .step-nav-row { display: flex !important; gap: 12px; margin: 8px 0 16px; width: 100%; }
-    .step-nav-btn {
-      display: block; flex: 1; padding: 14px 16px; border-radius: 16px;
-      font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 15px;
-      border: 1px solid #0F3D3E; cursor: pointer;
-    }
-    .step-nav-next { background: #0F3D3E; color: #ffffff; }
-    .step-nav-prev { background: #ffffff; color: #0F3D3E; }
     ::-webkit-scrollbar {
       width: 5px;
       height: 5px;
@@ -86,7 +78,7 @@
 </head>
 <body class="flex flex-col items-center justify-start">
 
-  <div class="w-full max-w-md sm:max-w-lg bg-ivoryBg shadow-soft flex flex-col min-h-screen relative border-x border-sandSoft/80">
+  <div class="w-full max-w-md sm:max-w-lg bg-ivoryBg shadow-soft flex flex-col min-h-[100dvh] relative border-x border-sandSoft/80">
 
     <!-- الرأس العلوي -->
     <header class="zellige-pattern text-white px-4 pt-4 pb-5 rounded-b-3xl shadow-md relative overflow-hidden">
@@ -135,7 +127,7 @@
     </div>
 
     <!-- المحتوى الرئيسي -->
-    <main class="flex-1 px-3.5 sm:px-5 pt-4 pb-6">
+    <main class="flex-1 px-3.5 sm:px-5 pt-4 pb-24">
 
       <!-- 1. استمارة التوافق التفاعلية -->
       <section id="tab-form" class="tab-panel fade-in space-y-4">
@@ -342,4 +334,11 @@
 
           <!-- الخطوة 4: النبذة الشخصية والقيم -->
           <div class="form-step hidden space-y-3.5" data-step="4">
-         
+            <div class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3">
+              <div class="flex items-center gap-2 text-emeraldDeep font-extrabold text-sm">
+                <span class="w-6 h-6 rounded-full bg-emeraldDeep text-white text-xs flex items-center justify-center">4</span>
+                <h2>النبذة الشخصية والقيم</h2>
+              </div>
+
+              <div>
+                <label cla
