@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>العفة — منصة الزواج الشرعي في الجزائر</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,9 +40,7 @@
       background-color: #FAF7F2;
       color: #1E2929;
       -webkit-tap-highlight-color: transparent;
-      overflow-x: clip;
-      min-height: 100dvh;
-      padding-bottom: 0;
+      margin: 0;
     }
     .zellige-pattern {
       background-image: radial-gradient(rgba(197, 155, 72, 0.16) 1px, transparent 1px),
@@ -58,14 +56,25 @@
       to { opacity: 1; }
     }
     .bottom-nav-fixed {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
       width: 100%;
-      z-index: 99999;
-      padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+      z-index: 9999;
+      background: #ffffff;
+      border-bottom: 1px solid #EFE8DA;
+      box-shadow: 0 6px 18px rgba(15,61,62,0.10);
+      padding: 6px 8px;
+      box-sizing: border-box;
     }
+    .step-nav-row { display: flex !important; gap: 12px; margin: 12px 0 0; width: 100%; }
+    .step-nav-btn {
+      display: block; flex: 1; padding: 14px 16px; border-radius: 16px;
+      font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 15px;
+      border: 1px solid #0F3D3E; cursor: pointer;
+    }
+    .step-nav-next { background: #0F3D3E; color: #ffffff; }
+    .step-nav-prev { background: #ffffff; color: #0F3D3E; }
     ::-webkit-scrollbar {
       width: 5px;
       height: 5px;
@@ -78,7 +87,7 @@
 </head>
 <body class="flex flex-col items-center justify-start">
 
-  <div class="w-full max-w-md sm:max-w-lg bg-ivoryBg shadow-soft flex flex-col min-h-[100dvh] relative border-x border-sandSoft/80">
+  <div class="w-full max-w-md sm:max-w-lg bg-ivoryBg shadow-soft flex flex-col min-h-screen relative border-x border-sandSoft/80">
 
     <!-- الرأس العلوي -->
     <header class="zellige-pattern text-white px-4 pt-4 pb-5 rounded-b-3xl shadow-md relative overflow-hidden">
@@ -118,6 +127,41 @@
       </div>
     </header>
 
+    <!-- شريط التنقل العلوي -->
+    <nav class="bottom-nav-fixed">
+      <div class="w-full max-w-md sm:max-w-lg mx-auto grid grid-cols-4 gap-1">
+        <button type="button" onclick="switchTab('form')" id="nav-form" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-emeraldDeep bg-ivoryBg font-bold transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span class="text-[11px]">الاستمارة</span>
+        </button>
+
+        <button type="button" onclick="switchTab('matches')" id="nav-matches" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-inkMuted hover:text-emeraldDeep font-medium transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span class="text-[11px]">التوافق</span>
+        </button>
+
+        <button type="button" onclick="switchTab('profile')" id="nav-profile" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-inkMuted hover:text-emeraldDeep font-medium transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          <span class="text-[11px]">ملفي والدفع</span>
+        </button>
+
+        <button type="button" onclick="switchTab('admin')" id="nav-admin" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-inkMuted hover:text-emeraldDeep font-medium transition relative">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span class="text-[11px]">الإدارة</span>
+          <span id="adminReqBadge" class="hidden absolute top-1 left-2 w-2 h-2 rounded-full bg-sandGold"></span>
+        </button>
+      </div>
+    </nav>
+
     <!-- تنبيه حالة الملف الحالي للمستخدم -->
     <div id="userStatusBanner" class="hidden mx-3.5 sm:mx-5 mt-3 p-3 rounded-2xl bg-sageSoft border border-emeraldDeep/20 text-xs text-emeraldDeep flex items-center justify-between gap-2">
       <div id="userStatusText" class="font-semibold leading-relaxed"></div>
@@ -127,7 +171,7 @@
     </div>
 
     <!-- المحتوى الرئيسي -->
-    <main class="flex-1 px-3.5 sm:px-5 pt-4 pb-24">
+    <main class="flex-1 px-3.5 sm:px-5 pt-4 pb-6">
 
       <!-- 1. استمارة التوافق التفاعلية -->
       <section id="tab-form" class="tab-panel fade-in space-y-4">
@@ -341,4 +385,1090 @@
               </div>
 
               <div>
-                <label cla
+                <label class="block text-xs font-bold text-inkDark mb-1.5">أبرز القيم والأولويات (اختر ما يعبّر عنك)</label>
+                <div id="valuesChipsContainer" class="flex flex-wrap gap-1.5"></div>
+              </div>
+
+              <div>
+                <label for="bioAboutInput" class="block text-xs font-bold text-inkDark mb-1">نبذة مختصرة عن شخصيتك وطباعك</label>
+                <textarea id="bioAboutInput" rows="2" placeholder="مثال: هادئ، صادق، أقدّر الحوار الأسري والسكينة..."
+                  class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs focus:outline-none focus:border-emeraldDeep"></textarea>
+              </div>
+
+              <div>
+                <label for="bioVisionInput" class="block text-xs font-bold text-inkDark mb-1">تصوّرك للحياة الزوجية والأسرة</label>
+                <textarea id="bioVisionInput" rows="2" placeholder="مثال: بناء بيت قائم على المودة والرحمة والتفاهم..."
+                  class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs focus:outline-none focus:border-emeraldDeep"></textarea>
+              </div>
+
+              <div>
+                <label for="bioPartnerInput" class="block text-xs font-bold text-inkDark mb-1">الصفات الأساسية التي ترجوها في الشريك</label>
+                <textarea id="bioPartnerInput" rows="2" placeholder="مثال: حسن الخلق، الجدّية، احترام الأسرة..."
+                  class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs focus:outline-none focus:border-emeraldDeep"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- الخطوة 5: معايير الطرف الآخر والإرسال -->
+          <div class="form-step hidden space-y-3.5" data-step="5">
+            <div class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3">
+              <div class="flex items-center gap-2 text-emeraldDeep font-extrabold text-sm">
+                <span class="w-6 h-6 rounded-full bg-emeraldDeep text-white text-xs flex items-center justify-center">5</span>
+                <h2>معايير الطرف الآخر والإرسال</h2>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="prefMinAgeInput" class="block text-xs font-bold text-inkDark mb-1">أدنى عمر مرغوب</label>
+                  <input type="number" id="prefMinAgeInput" min="18" max="80" value="22"
+                    class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold" />
+                </div>
+                <div>
+                  <label for="prefMaxAgeInput" class="block text-xs font-bold text-inkDark mb-1">أقصى عمر مرغوب</label>
+                  <input type="number" id="prefMaxAgeInput" min="18" max="85" value="38"
+                    class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold" />
+                </div>
+              </div>
+
+              <div>
+                <label for="prefMaritalInput" class="block text-xs font-bold text-inkDark mb-1">الحالة الاجتماعية المفضلة للطرف الآخر</label>
+                <select id="prefMaritalInput" class="w-full px-3 py-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+                  <option value="أي حالة مناسبة">أي حالة مناسبة</option>
+                  <option value="غير متزوج حالياً (أعزب / مطلق / أرمل)">غير متزوج حالياً (أعزب / مطلق / أرمل)</option>
+                  <option value="أعزب / عزباء (لم يسبق له الزواج)">أعزب / عزباء (لم يسبق له الزواج)</option>
+                  <option value="مطلق / مطلقة">مطلق / مطلقة</option>
+                  <option value="أرمل / أرملة">أرمل / أرملة</option>
+                </select>
+              </div>
+
+              <div id="formFeeNotice" class="p-3 rounded-xl bg-ivoryBg border border-sandGold/40 text-xs text-inkDark leading-relaxed"></div>
+
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold cursor-pointer">
+                  <input type="checkbox" id="sendTelegramCheck" checked class="w-4 h-4 accent-emeraldDeep" />
+                  <span>إرسال لتيليغرام</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold cursor-pointer">
+                  <input type="checkbox" id="sendWhatsAppCheck" class="w-4 h-4 accent-emeraldDeep" />
+                  <span>فتح واتساب أعمال</span>
+                </label>
+              </div>
+
+              <button type="submit" id="submitFormBtn" class="w-full py-3.5 px-4 rounded-2xl bg-emeraldDeep text-white font-extrabold text-sm shadow-md hover:bg-emeraldLight transition">
+                حفظ الملف وإرساله للمراجعة
+              </button>
+
+              <div id="postSubmitActions" class="hidden pt-2 space-y-2 border-t border-sandSoft">
+                <p id="generatedCodeBox" class="text-xs font-bold text-emeraldDeep bg-sageSoft p-2.5 rounded-xl text-center"></p>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="sendCurrentProfileToTelegram()" class="py-2.5 px-3 rounded-xl bg-[#0088cc] text-white font-bold text-xs hover:opacity-95 transition">
+                    إرسال عبر تيليغرام
+                  </button>
+                  <button type="button" onclick="sendCurrentProfileToWhatsApp()" class="py-2.5 px-3 rounded-xl bg-[#128C7E] text-white font-bold text-xs hover:opacity-95 transition">
+                    إرسال لواتساب أعمال
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- أزرار التنقل بين الخطوات -->
+          <div id="stepNavButtons" class="step-nav-row">
+            <button type="button" id="prevStepBtn" onclick="changeStep(-1)" class="step-nav-btn step-nav-prev" style="display:none">
+              السابق
+            </button>
+            <button type="button" id="nextStepBtn" onclick="changeStep(1)" class="step-nav-btn step-nav-next">
+              التالي
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 2. التوافق والملفات المقترحة -->
+      <section id="tab-matches" class="tab-panel hidden fade-in space-y-3.5">
+        <div class="bg-white rounded-2xl p-3.5 shadow-card border border-sandSoft space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-emeraldDeep">الملفات والتوافق الشرعي</h2>
+            <button type="button" onclick="syncFromCloud(true)" class="text-xs font-bold text-sandGold hover:underline">
+              تحديث القائمة
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <select id="filterWilaya" onchange="renderMatches()" class="px-2.5 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+              <option value="">كل الولايات</option>
+            </select>
+            <select id="filterMarital" onchange="renderMatches()" class="px-2.5 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+              <option value="">كل الحالات الاجتماعية</option>
+              <option value="أعزب / عزباء">أعزب / عزباء</option>
+              <option value="مطلق / مطلقة">مطلق / مطلقة</option>
+              <option value="أرمل / أرملة">أرمل / أرملة</option>
+              <option value="متزوج يريد التعدد">متزوج يريد التعدد</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <select id="filterChildren" onchange="renderMatches()" class="px-2.5 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+              <option value="">الأطفال (الكل)</option>
+              <option value="لا يوجد أطفال">لا يوجد أطفال</option>
+              <option value="يوجد أطفال">يوجد أطفال</option>
+            </select>
+            <select id="filterHousing" onchange="renderMatches()" class="px-2.5 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+              <option value="">السكن (الكل)</option>
+              <option value="مستقل">سكن مستقل</option>
+              <option value="عائلي">سكن عائلي</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-2.5 rounded-xl bg-sandGold/10 border border-sandGold/30 text-[11px] text-inkDark leading-relaxed">
+          <strong>ميثاق الأمانة والسرية:</strong> الملفات المعروضة أمانة شرعية ولا يجوز تصويرها أو نشرها خارج إطار الجدية. التواصل يكون عبر الولي حصراً.
+        </div>
+
+        <div id="matchesList" class="space-y-3"></div>
+      </section>
+
+      <!-- 3. ملفي والرسوم والدفع -->
+      <section id="tab-profile" class="tab-panel hidden fade-in space-y-3.5">
+        <div id="myProfileCard" class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3"></div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3">
+          <h3 class="text-sm font-extrabold text-emeraldDeep">باقات ورسوم الاعتماد والوساطة الشرعية</h3>
+          <div id="feesBreakdownBox" class="space-y-2 text-xs text-inkDark"></div>
+          <div class="p-3 rounded-xl bg-ivoryBg border border-sandSoft text-xs space-y-1">
+            <p class="font-bold text-emeraldDeep">بيانات الدفع (BaridiMob / CCP):</p>
+            <p>رقم الحساب / RIP: <strong id="displayRipText" class="select-all">00799999002418976315</strong></p>
+            <p>الاسم: <strong id="displayAccountName">مصطفى — منصة العفة</strong></p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="sendCurrentProfileToTelegram()" class="py-2.5 px-3 rounded-xl bg-[#0088cc] text-white font-bold text-xs">
+              إرسال ملفي لتيليغرام
+            </button>
+            <button type="button" onclick="sendCurrentProfileToWhatsApp()" class="py-2.5 px-3 rounded-xl bg-[#128C7E] text-white font-bold text-xs">
+              إرسال لواتساب أعمال
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. لوحة الإدارة -->
+      <section id="tab-admin" class="tab-panel hidden fade-in space-y-3.5">
+        <div id="adminLoginBox" class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3">
+          <h2 class="text-sm font-extrabold text-emeraldDeep">دخول لوحة الإدارة</h2>
+          <p class="text-xs text-inkMuted">مخصصة للإدارة المعتمدة لمراجعة الملفات وطلبات التواصل وضبط الربط.</p>
+          <input type="password" id="adminPassInput" placeholder="أدخل كلمة المرور الإدارية"
+            class="w-full px-3 py-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold" />
+          <p id="adminLoginMsg" class="text-xs text-red-600 font-semibold hidden"></p>
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" onclick="loginAdmin()" class="flex-1 py-2.5 px-4 rounded-xl bg-emeraldDeep text-white font-bold text-xs">
+              دخول
+            </button>
+            <button type="button" onclick="openRecoveryModal()" class="py-2.5 px-3 rounded-xl border border-sandSoft text-xs font-bold text-emeraldDeep">
+              نسيت كلمة المرور؟
+            </button>
+          </div>
+        </div>
+
+        <div id="adminDashboardBox" class="hidden space-y-3.5">
+          <div class="bg-white rounded-2xl p-3.5 shadow-card border border-sandSoft flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold text-emeraldDeep">لوحة المتابعة والإدارة</h2>
+              <p id="adminStatsText" class="text-[11px] text-inkMuted"></p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="syncFromCloud(true)" class="px-2.5 py-1.5 rounded-xl bg-sageSoft text-emeraldDeep text-xs font-bold">
+                مزامنة
+              </button>
+              <button type="button" onclick="logoutAdmin()" class="px-2.5 py-1.5 rounded-xl bg-red-50 text-red-700 text-xs font-bold">
+                خروج
+              </button>
+            </div>
+          </div>
+
+          <!-- تبويبات فرعية داخل الإدارة -->
+          <div class="grid grid-cols-3 gap-1.5 bg-sandSoft/60 p-1 rounded-2xl text-xs font-bold">
+            <button type="button" onclick="switchAdminSubtab('profiles')" id="subtab-profiles" class="admin-subtab py-2 rounded-xl bg-white text-emeraldDeep shadow-xs">
+              الملفات
+            </button>
+            <button type="button" onclick="switchAdminSubtab('requests')" id="subtab-requests" class="admin-subtab py-2 rounded-xl text-inkMuted">
+              الطلبات
+            </button>
+            <button type="button" onclick="switchAdminSubtab('settings')" id="subtab-settings" class="admin-subtab py-2 rounded-xl text-inkMuted">
+              الربط والنسخ
+            </button>
+          </div>
+
+          <div id="adminSubtab-profiles" class="admin-subpanel space-y-2.5"></div>
+          <div id="adminSubtab-requests" class="admin-subpanel hidden space-y-2.5"></div>
+          <div id="adminSubtab-settings" class="admin-subpanel hidden bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3">
+            <h3 class="text-xs font-extrabold text-emeraldDeep">إعدادات Google Sheets وتيليغرام وواتساب أعمال</h3>
+            <div>
+              <label class="block text-[11px] font-bold mb-1">رابط Google Apps Script Web App</label>
+              <input type="url" id="cfgScriptUrl" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold mb-1">معرّف تيليغرام (@username)</label>
+                <input type="text" id="cfgTelegramUser" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold mb-1">رقم واتساب أعمال</label>
+                <input type="text" id="cfgWhatsAppPhone" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold mb-1">رسوم اعتماد ملف رجل (دج)</label>
+                <input type="number" id="cfgMaleFee" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold mb-1">رسوم اعتماد ملف امرأة (دج)</label>
+                <input type="number" id="cfgFemaleFee" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold mb-1">رسوم الوساطة والتنسيق مع الولي (دج)</label>
+              <input type="number" id="cfgMediationFee" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold mb-1">رقم RIP / CCP</label>
+                <input type="text" id="cfgRipNumber" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold mb-1">اسم صاحب الحساب</label>
+                <input type="text" id="cfgAccountName" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
+              </div>
+            </div>
+            <button type="button" onclick="saveAdminSettings()" class="w-full py-2.5 px-4 rounded-xl bg-emeraldDeep text-white font-bold text-xs">
+              حفظ الإعدادات
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+
+    <!-- نافذة حوار مخصصة (بديل آمن لـ alert و confirm) -->
+    <div id="modalOverlay" class="fixed inset-0 bg-inkDark/60 backdrop-blur-xs z-[10000] hidden items-end sm:items-center justify-center p-3">
+      <div id="modalCard" class="w-full max-w-md bg-white rounded-3xl p-4 sm:p-5 shadow-xl border border-sandSoft space-y-3 max-h-[85vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-sandSoft pb-2.5">
+          <h3 id="modalTitle" class="text-sm font-extrabold text-emeraldDeep"></h3>
+          <button type="button" onclick="closeModal()" class="text-xs font-bold text-inkMuted hover:text-inkDark px-2 py-1 rounded-lg bg-ivoryBg">
+            إغلاق
+          </button>
+        </div>
+        <div id="modalBody" class="text-xs text-inkDark space-y-2.5"></div>
+      </div>
+    </div>
+
+    <!-- إشعار خفيف (Toast) -->
+    <div id="toastBox" class="fixed top-4 left-1/2 -translate-x-1/2 z-[10001] hidden px-4 py-2.5 rounded-2xl bg-emeraldDeep text-white text-xs font-bold shadow-lg border border-sandGold/50 max-w-xs text-center"></div>
+
+  </div>
+
+  <script>
+    // الولايات الجزائرية (58 ولاية)
+    const WILAYAS_DZ = [
+      "01 - أدرار", "02 - الشلف", "03 - الأغواط", "04 - أم البواقي", "05 - باتنة", "06 - بجاية",
+      "07 - بسكرة", "08 - بشار", "09 - البليدة", "10 - البويرة", "11 - تمنراست", "12 - تبسة",
+      "13 - تلمسان", "14 - تيارت", "15 - تيزي وزو", "16 - الجزائر العاصمة", "17 - الجلفة",
+      "18 - جيجل", "19 - سطيف", "20 - سعيدة", "21 - سكيكدة", "22 - سيدي بلعباس", "23 - عنابة",
+      "24 - قالمة", "25 - قسنطينة", "26 - المدية", "27 - مستغانم", "28 - المسيلة", "29 - معسكر",
+      "30 - ورقلة", "31 - وهران", "32 - البيض", "33 - إليزي", "34 - برج بوعريريج", "35 - بومرداس",
+      "36 - الطارف", "37 - تندوف", "38 - تيسمسيلت", "39 - الوادي", "40 - خنشلة", "41 - سوق أهراس",
+      "42 - تيبازة", "43 - ميلة", "44 - عين الدفلى", "45 - النعامة", "46 - عين تموشنت",
+      "47 - غرداية", "48 - غيليزان", "49 - تيميمون", "50 - برج باجي مختار", "51 - أولاد جلال",
+      "52 - بني عباس", "53 - إن صالح", "54 - إن قزام", "55 - تقرت", "56 - جانت",
+      "57 - المغير", "58 - المنيعة"
+    ];
+
+    const VALUES_OPTIONS = [
+      "الصدق والأمانة", "السكينة والهدوء", "برّ الوالدين", "التفاهم والحوار",
+      "الجدّية والالتزام", "التعاون الأسري", "الستر والحياء", "القناعة"
+    ];
+
+    const DEFAULT_SETTINGS = {
+      scriptUrl: "",
+      telegramUsername: "al3iffadz",
+      whatsappPhone: "213699391789",
+      maleFee: 1000,
+      femaleFee: 0,
+      mediationFee: 1500,
+      ripNumber: "00799999002418976315",
+      accountName: "مصطفى — منصة العفة"
+    };
+
+    const SAMPLE_PROFILES = [
+      {
+        code: "DZ-4102",
+        gender: "أنثى",
+        age: 26,
+        currentWilaya: "16 - الجزائر العاصمة",
+        originWilaya: "16 - الجزائر العاصمة",
+        maritalStatus: "أعزب / عزباء (لم يسبق له الزواج)",
+        hasChildren: "لا يوجد أطفال",
+        education: "جامعي (ليسانس / ماستر / مهندس)",
+        profession: "محاسبة ومالية",
+        housingType: "مع الأسرة",
+        workStance: "عمل في بيئة محترمة ومناسبة",
+        relocation: "مرن حسب التوافق والظروف",
+        religiosity: "محافظ على الفرائض وأسعى للتحسن المستمر",
+        bioAbout: "هادئة، متزنة، أحب القراءة وتنظيم الوقت.",
+        bioVision: "أسرة يسودها الاحترام والسكينة والتفاهم.",
+        bioPartner: "صادق، صاحب خلق ومسؤولية، يقدّر الحياة الأسرية.",
+        values: ["الصدق والأمانة", "السكينة والهدوء", "برّ الوالدين"],
+        status: "معتمد",
+        paymentRef: "مؤكد"
+      },
+      {
+        code: "DZ-5218",
+        gender: "ذكر",
+        age: 31,
+        currentWilaya: "31 - وهران",
+        originWilaya: "13 - تلمسان",
+        maritalStatus: "أعزب / عزباء (لم يسبق له الزواج)",
+        hasChildren: "لا يوجد أطفال",
+        education: "جامعي (ليسانس / ماستر / مهندس)",
+        profession: "مهندس شبكات",
+        housingType: "سكن مستقل كراء",
+        workStance: "عمل في بيئة محترمة ومناسبة",
+        relocation: "أفضّل البقاء في ولايتي",
+        religiosity: "ملتزم ومهتم بالعلم والصحبة الصالحة",
+        bioAbout: "عملي، صبور، وأميل للوضوح والهدوء.",
+        bioVision: "شراكة قائمة على المودة والاحترام المتبادل.",
+        bioPartner: "ذات دين وخلق، تحب الاستقرار وبناء أسرة مطمئنة.",
+        values: ["الجدّية والالتزام", "التفاهم والحوار", "الستر والحياء"],
+        status: "معتمد",
+        paymentRef: "مؤكد"
+      },
+      {
+        code: "DZ-6389",
+        gender: "أنثى",
+        age: 29,
+        currentWilaya: "25 - قسنطينة",
+        originWilaya: "19 - سطيف",
+        maritalStatus: "مطلق / مطلقة",
+        hasChildren: "لا يوجد أطفال",
+        education: "دراسات عليا (ماجستير / دكتوراه)",
+        profession: "أستاذة تعليم ثانوي",
+        housingType: "سكن عائلي مع إمكانية الاستقلال",
+        workStance: "عمل في بيئة محترمة ومناسبة",
+        relocation: "مرن حسب التوافق والظروف",
+        religiosity: "محافظ على الفرائض وأسعى للتحسن المستمر",
+        bioAbout: "واضحة، حنونة، أقدّر الكلمة الطيبة والاحترام.",
+        bioVision: "بداية جديدة مستقرة على أسس شرعية راسخة.",
+        bioPartner: "ناضج عاطفياً وفكرياً، يحترم المرأة والأسرة.",
+        values: ["التفاهم والحوار", "القناعة", "الصدق والأمانة"],
+        status: "معتمد",
+        paymentRef: "مؤكد"
+      }
+    ];
+
+    let currentStep = 1;
+    const totalSteps = 5;
+    let selectedValues = ["الصدق والأمانة", "التفاهم والحوار"];
+    let lastSubmittedProfile = null;
+    let isAdminLoggedIn = false;
+
+    function getSettings() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("iffa_dz_settings") || "{}");
+        return { ...DEFAULT_SETTINGS, ...saved };
+      } catch (e) {
+        return { ...DEFAULT_SETTINGS };
+      }
+    }
+
+    function getProfiles() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("iffa_dz_profiles") || "null");
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+      } catch (e) {}
+      localStorage.setItem("iffa_dz_profiles", JSON.stringify(SAMPLE_PROFILES));
+      return [...SAMPLE_PROFILES];
+    }
+
+    function saveProfiles(list) {
+      localStorage.setItem("iffa_dz_profiles", JSON.stringify(list));
+    }
+
+    function getRequests() {
+      try {
+        return JSON.parse(localStorage.getItem("iffa_dz_requests") || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveRequests(list) {
+      localStorage.setItem("iffa_dz_requests", JSON.stringify(list));
+      updateAdminBadge();
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 3200);
+    }
+
+    function openModal(title, htmlContent) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = htmlContent;
+      const overlay = document.getElementById("modalOverlay");
+      overlay.classList.remove("hidden");
+      overlay.classList.add("flex");
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById("modalOverlay");
+      overlay.classList.add("hidden");
+      overlay.classList.remove("flex");
+    }
+
+    function populateWilayas() {
+      const selects = document.querySelectorAll(".wilaya-select");
+      selects.forEach((sel, idx) => {
+        sel.innerHTML = WILAYAS_DZ.map(w => `<option value="${w}" ${w === "16 - الجزائر العاصمة" && idx === 0 ? "selected" : ""}>${w}</option>`).join("");
+      });
+      const filterW = document.getElementById("filterWilaya");
+      if (filterW) {
+        filterW.innerHTML = `<option value="">كل الولايات</option>` + WILAYAS_DZ.map(w => `<option value="${w}">${w}</option>`).join("");
+      }
+    }
+
+    function renderValuesChips() {
+      const container = document.getElementById("valuesChipsContainer");
+      if (!container) return;
+      container.innerHTML = VALUES_OPTIONS.map(val => {
+        const active = selectedValues.includes(val);
+        return `
+          <button type="button" onclick="toggleValueChip('${val}')"
+            class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition ${active ? "bg-emeraldDeep text-white border-emeraldDeep" : "bg-ivoryBg text-inkDark border-sandSoft hover:border-emeraldDeep/40"}">
+            ${val}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function toggleValueChip(val) {
+      if (selectedValues.includes(val)) {
+        selectedValues = selectedValues.filter(v => v !== val);
+      } else {
+        if (selectedValues.length >= 4) {
+          showToast("يمكن اختيار حتى 4 قيم أساسية");
+          return;
+        }
+        selectedValues.push(val);
+      }
+      renderValuesChips();
+    }
+
+    function selectGender(gender) {
+      document.getElementById("genderInput").value = gender;
+      const maleBtn = document.getElementById("btnGenderMale");
+      const femaleBtn = document.getElementById("btnGenderFemale");
+      if (gender === "ذكر") {
+        maleBtn.className = "gender-btn py-2.5 px-3 rounded-xl border-2 border-emeraldDeep bg-emeraldDeep text-white font-bold text-xs transition";
+        femaleBtn.className = "gender-btn py-2.5 px-3 rounded-xl border border-sandSoft bg-white text-inkDark font-bold text-xs hover:border-emeraldDeep/40 transition";
+      } else {
+        femaleBtn.className = "gender-btn py-2.5 px-3 rounded-xl border-2 border-emeraldDeep bg-emeraldDeep text-white font-bold text-xs transition";
+        maleBtn.className = "gender-btn py-2.5 px-3 rounded-xl border border-sandSoft bg-white text-inkDark font-bold text-xs hover:border-emeraldDeep/40 transition";
+      }
+      syncMaritalByGender();
+      updateFeeNotices();
+    }
+
+    function syncMaritalByGender() {
+      const gender = document.getElementById("genderInput").value;
+      const sel = document.getElementById("maritalStatusInput");
+      const polyOpt = sel.querySelector('option[data-male-only="true"]');
+      if (polyOpt) {
+        polyOpt.hidden = (gender !== "ذكر");
+        polyOpt.disabled = (gender !== "ذكر");
+        if (gender !== "ذكر" && sel.value === "متزوج يريد التعدد") {
+          sel.value = "أعزب / عزباء (لم يسبق له الزواج)";
+        }
+      }
+      togglePolyDetails();
+    }
+
+    function togglePolyDetails() {
+      const gender = document.getElementById("genderInput").value;
+      const status = document.getElementById("maritalStatusInput").value;
+      const box = document.getElementById("polyDetailsBox");
+      if (gender === "ذكر" && status === "متزوج يريد التعدد") {
+        box.classList.remove("hidden");
+      } else {
+        box.classList.add("hidden");
+      }
+    }
+
+    function changeStep(delta) {
+      if (delta > 0 && !validateStep(currentStep)) return;
+      const next = currentStep + delta;
+      if (next < 1 || next > totalSteps) return;
+      currentStep = next;
+      updateStepUI();
+    }
+
+    function validateStep(step) {
+      if (step === 1) {
+        const pledged = document.getElementById("pledgeCheckbox").checked;
+        const age = Number(document.getElementById("ageInput").value);
+        if (!pledged) {
+          showToast("يرجى الموافقة على الميثاق الشرعي أولاً");
+          return false;
+        }
+        if (!age || age < 18 || age > 85) {
+          showToast("يرجى إدخال عمر صحيح (18 سنة فأكثر)");
+          return false;
+        }
+      }
+      if (step === 3) {
+        const prof = document.getElementById("professionInput").value.trim();
+        if (!prof) {
+          showToast("يرجى كتابة المهنة أو المجال الوظيفي");
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function updateStepUI() {
+      const stepTitles = {
+        1: "الخطوة 1 من 5: الميثاق والبيانات الأساسية",
+        2: "الخطوة 2 من 5: الموقع والحالة الاجتماعية",
+        3: "الخطوة 3 من 5: الدراسة والعمل والسكن والالتزام",
+        4: "الخطوة 4 من 5: النبذة الشخصية والقيم",
+        5: "الخطوة 5 من 5: معايير الطرف الآخر والإرسال"
+      };
+
+      document.querySelectorAll(".form-step").forEach(el => {
+        const s = Number(el.getAttribute("data-step"));
+        el.classList.toggle("hidden", s !== currentStep);
+      });
+
+      document.getElementById("stepTitleLabel").textContent = stepTitles[currentStep];
+      const pct = Math.round((currentStep / totalSteps) * 100);
+      document.getElementById("stepPercentLabel").textContent = pct + "%";
+      document.getElementById("stepProgressBar").style.width = pct + "%";
+
+      const prevBtn = document.getElementById("prevStepBtn");
+      const nextBtn = document.getElementById("nextStepBtn");
+      const holder = document.querySelector('.form-step[data-step="' + currentStep + '"] > div');
+      const navRow = document.getElementById("stepNavButtons");
+      if (holder && navRow) holder.appendChild(navRow);
+      prevBtn.style.display = currentStep === 1 ? "none" : "block";
+      nextBtn.style.display = currentStep === totalSteps ? "none" : "block";
+    }
+
+    function buildProfileObject() {
+      const gender = document.getElementById("genderInput").value;
+      const maritalStatus = document.getElementById("maritalStatusInput").value;
+      const polyNote = (gender === "ذكر" && maritalStatus === "متزوج يريد التعدد")
+        ? ` [التعدد: ${document.getElementById("polyWifeAwareInput").value} — ${document.getElementById("polyFairnessPlanInput").value || "وفق الضوابط"}]`
+        : "";
+
+      const code = lastSubmittedProfile && lastSubmittedProfile.code
+        ? lastSubmittedProfile.code
+        : "DZ-" + Math.floor(1000 + Math.random() * 9000);
+
+      return {
+        code,
+        gender,
+        age: Number(document.getElementById("ageInput").value) || 28,
+        height: Number(document.getElementById("heightInput").value) || 170,
+        weight: Number(document.getElementById("weightInput").value) || 70,
+        bodyType: document.getElementById("bodyTypeInput").value,
+        skinTone: document.getElementById("skinToneInput").value,
+        currentWilaya: document.getElementById("currentWilayaInput").value,
+        originWilaya: document.getElementById("originWilayaInput").value,
+        maritalStatus,
+        hasChildren: document.getElementById("hasChildrenInput").value,
+        relocation: document.getElementById("relocationInput").value,
+        education: document.getElementById("educationInput").value,
+        profession: document.getElementById("professionInput").value.trim(),
+        housingType: document.getElementById("housingTypeInput").value,
+        workStance: document.getElementById("workStanceInput").value,
+        religiosity: document.getElementById("religiosityInput").value,
+        values: [...selectedValues],
+        bioAbout: document.getElementById("bioAboutInput").value.trim() + polyNote,
+        bioVision: document.getElementById("bioVisionInput").value.trim(),
+        bioPartner: document.getElementById("bioPartnerInput").value.trim(),
+        prefMinAge: Number(document.getElementById("prefMinAgeInput").value) || 20,
+        prefMaxAge: Number(document.getElementById("prefMaxAgeInput").value) || 40,
+        prefMarital: document.getElementById("prefMaritalInput").value,
+        status: "قيد المراجعة",
+        paymentRef: "بانتظار التأكيد",
+        createdAt: new Date().toISOString()
+      };
+    }
+
+    function formatProfileMessage(p) {
+      return [
+        "🌿 *ملف تسجيل — العفة للزواج الشرعي في الجزائر*",
+        `• *الرمز التعريفي:* ${p.code}`,
+        `• *الجنس والعمر:* ${p.gender} — ${p.age} سنة`,
+        `• *الولاية:* ${p.currentWilaya} (الأصل: ${p.originWilaya})`,
+        `• *الحالة الاجتماعية:* ${p.maritalStatus} | ${p.hasChildren}`,
+        `• *الدراسة والمهنة:* ${p.education} — ${p.profession}`,
+        `• *السكن والعمل:* ${p.housingType} | ${p.workStance}`,
+        `• *الانتقال:* ${p.relocation}`,
+        `• *النبذة:* ${p.bioAbout || "—"}`,
+        `• *التصوّر:* ${p.bioVision || "—"}`,
+        `• *الطرف الآخر:* ${p.prefMarital} (${p.prefMinAge} - ${p.prefMaxAge} سنة)`
+      ].join("\n");
+    }
+
+    async function submitFormFinal() {
+      if (!validateStep(1) || !validateStep(3)) return;
+      const profile = buildProfileObject();
+      lastSubmittedProfile = profile;
+      localStorage.setItem("iffa_dz_my_profile", JSON.stringify(profile));
+
+      const profiles = getProfiles();
+      const idx = profiles.findIndex(x => x.code === profile.code);
+      if (idx >= 0) profiles[idx] = profile;
+      else profiles.unshift(profile);
+      saveProfiles(profiles);
+
+      document.getElementById("generatedCodeBox").textContent = `تم حفظ ملفك بنجاح — رمزك التعريفي: ${profile.code}`;
+      document.getElementById("postSubmitActions").classList.remove("hidden");
+      updateUserStatusBanner();
+      renderMyProfile();
+      renderMatches();
+
+      const msg = formatProfileMessage(profile);
+      await sendToCloud("profile", { ...profile, telegramMessage: msg });
+
+      if (document.getElementById("sendTelegramCheck").checked) {
+        openTelegramShare(msg);
+      } else if (document.getElementById("sendWhatsAppCheck").checked) {
+        openWhatsAppShare(msg);
+      } else {
+        showToast("تم حفظ ملفك وإرساله للمراجعة بنجاح");
+      }
+    }
+
+    function sendCurrentProfileToTelegram() {
+      const p = lastSubmittedProfile || JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null") || buildProfileObject();
+      openTelegramShare(formatProfileMessage(p));
+    }
+
+    function sendCurrentProfileToWhatsApp() {
+      const p = lastSubmittedProfile || JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null") || buildProfileObject();
+      openWhatsAppShare(formatProfileMessage(p));
+    }
+
+    function openTelegramShare(text) {
+      const s = getSettings();
+      const user = (s.telegramUsername || "al3iffadz").replace(/^@/, "");
+      const url = `https://t.me/${encodeURIComponent(user)}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function openWhatsAppShare(text) {
+      const s = getSettings();
+      const phone = (s.whatsappPhone || "213699391789").replace(/\D/g, "");
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    async function sendToCloud(type, data) {
+      const s = getSettings();
+      if (!s.scriptUrl) return;
+      try {
+        await fetch(s.scriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            token: "IFFA_DZ_SECRET_2026",
+            type,
+            timestamp: new Date().toISOString(),
+            data
+          })
+        });
+      } catch (e) {}
+    }
+
+    async function syncFromCloud(notify = false) {
+      const s = getSettings();
+      if (!s.scriptUrl) {
+        if (notify) showToast("تم تحديث القائمة المحلية");
+        renderMatches();
+        return;
+      }
+      try {
+        const res = await fetch(`${s.scriptUrl}?action=list&token=IFFA_DZ_SECRET_2026`);
+        const json = await res.json();
+        if (json && json.ok && Array.isArray(json.profiles) && json.profiles.length > 0) {
+          saveProfiles(json.profiles);
+          renderMatches();
+          if (notify) showToast("تمت مزامنة الملفات من الجدول");
+        } else if (notify) {
+          showToast("تم التحديث");
+        }
+      } catch (e) {
+        if (notify) showToast("تعذّر الاتصال المباشر، تم عرض البيانات المتاحة");
+      }
+    }
+
+    function renderMatches() {
+      const listEl = document.getElementById("matchesList");
+      if (!listEl) return;
+      const wFilter = document.getElementById("filterWilaya").value;
+      const mFilter = document.getElementById("filterMarital").value;
+      const cFilter = document.getElementById("filterChildren").value;
+      const hFilter = document.getElementById("filterHousing").value;
+
+      const profiles = getProfiles().filter(p => {
+        if (p.status === "مؤرشف") return false;
+        if (wFilter && p.currentWilaya !== wFilter) return false;
+        if (mFilter && !String(p.maritalStatus || "").includes(mFilter)) return false;
+        if (cFilter === "لا يوجد أطفال" && !String(p.hasChildren || "").includes("لا يوجد")) return false;
+        if (cFilter === "يوجد أطفال" && String(p.hasChildren || "").includes("لا يوجد")) return false;
+        if (hFilter === "مستقل" && !String(p.housingType || "").includes("مستقل")) return false;
+        if (hFilter === "عائلي" && String(p.housingType || "").includes("مستقل")) return false;
+        return true;
+      });
+
+      if (profiles.length === 0) {
+        listEl.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-inkMuted border border-sandSoft">لا توجد ملفات مطابقة للفلاتر الحالية.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = profiles.map(p => `
+        <article class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-xl bg-emeraldDeep text-white text-xs font-extrabold">${p.code}</span>
+            <span class="text-xs font-bold text-sandGold">${p.status || "معتمد"}</span>
+          </div>
+          <div class="text-xs font-bold text-inkDark">
+            ${p.gender} • ${p.age} سنة • ${p.currentWilaya}
+          </div>
+          <div class="text-[11px] text-inkMuted space-y-1">
+            <p><strong class="text-inkDark">الحالة:</strong> ${p.maritalStatus} (${p.hasChildren || "—"})</p>
+            <p><strong class="text-inkDark">الدراسة والمهنة:</strong> ${p.education} — ${p.profession}</p>
+            <p><strong class="text-inkDark">السكن والعمل:</strong> ${p.housingType} | ${p.workStance}</p>
+          </div>
+          ${p.bioAbout ? `<p class="text-xs text-inkDark bg-ivoryBg p-2.5 rounded-xl border border-sandSoft/70">${p.bioAbout}</p>` : ""}
+          <button type="button" onclick="openContactModal('${p.code}')" class="w-full py-2.5 px-3 rounded-xl bg-emeraldDeep text-white font-bold text-xs hover:bg-emeraldLight transition">
+            طلب تواصل شرعي عبر الولي
+          </button>
+        </article>
+      `).join("");
+    }
+
+    function openContactModal(targetCode) {
+      const s = getSettings();
+      const myP = JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null");
+      openModal(`طلب تواصل شرعي — الملف ${targetCode}`, `
+        <p class="text-xs text-inkMuted leading-relaxed">يتم التنسيق حصراً عبر الولي والضوابط الشرعية. رسوم الوساطة والتنسيق: <strong>${s.mediationFee} دج</strong>.</p>
+        <div>
+          <label class="block text-xs font-bold mb-1">رمز ملفك التعريفي (اختياري)</label>
+          <input type="text" id="reqMyCode" value="${myP ? myP.code : ""}" placeholder="مثال: DZ-1234" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">تعريف موجز وجاد بك</label>
+          <textarea id="reqIntro" rows="2" placeholder="العمر، الولاية، المهنة، وجدّية الطلب..." class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">مرجع الدفع / ملاحظة (اختياري)</label>
+          <input type="text" id="reqPayRef" placeholder="رقم العملية أو تاريخ التحويل" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
+        </div>
+        <button type="button" onclick="submitContactRequest('${targetCode}')" class="w-full py-2.5 px-4 rounded-xl bg-emeraldDeep text-white font-bold text-xs">
+          إرسال طلب التواصل
+        </button>
+      `);
+    }
+
+    async function submitContactRequest(targetCode) {
+      const reqId = "REQ-" + Math.floor(1000 + Math.random() * 9000);
+      const myCode = document.getElementById("reqMyCode").value.trim() || "غير محدد";
+      const intro = document.getElementById("reqIntro").value.trim() || "طلب تواصل شرعي جاد عبر الولي";
+      const payRef = document.getElementById("reqPayRef").value.trim() || "غير مضاف";
+
+      const item = {
+        id: reqId,
+        targetCode,
+        requesterCode: myCode,
+        introMessage: intro,
+        paymentRef: payRef,
+        status: "جديد",
+        createdAt: new Date().toISOString()
+      };
+
+      const list = getRequests();
+      list.unshift(item);
+      saveRequests(list);
+
+      const tgMsg = [
+        "🤝 *طلب تواصل شرعي عبر الولي — العفة*",
+        `• *رقم الطلب:* ${reqId}`,
+        `• *الملف المطلوب:* ${targetCode}`,
+        `• *مقدم الطلب:* ${myCode}`,
+        `• *مرجع الدفع:* ${payRef}`,
+        `• *الرسالة:* ${intro}`
+      ].join("\n");
+
+      await sendToCloud("contact_request", { ...item, telegramMessage: tgMsg });
+      closeModal();
+      showToast("تم تسجيل طلب التواصل وإرساله للإدارة");
+    }
+
+    function updateFeeNotices() {
+      const s = getSettings();
+      const gender = document.getElementById("genderInput").value;
+      const fee = gender === "ذكر" ? s.maleFee : s.femaleFee;
+      const noticeEl = document.getElementById("formFeeNotice");
+      if (noticeEl) {
+        noticeEl.innerHTML = fee > 0
+          ? `<strong>رسوم مراجعة واعتماد الملف (${gender}):</strong> ${fee} دج، ورسوم الوساطة والتنسيق مع الولي: <strong>${s.mediationFee} دج</strong>. تعبئة الاستمارة وتصفح التوافق مجانيان.`
+          : `<strong>اعتماد ملف المرأة:</strong> ${fee === 0 ? "مجاني" : fee + " دج"}. رسوم الوساطة والتنسيق مع الولي عند الطلب: <strong>${s.mediationFee} دج</strong>.`;
+      }
+
+      const breakdown = document.getElementById("feesBreakdownBox");
+      if (breakdown) {
+        breakdown.innerHTML = `
+          <div class="flex justify-between p-2.5 rounded-xl bg-ivoryBg"><span>تعبئة الاستمارة وتصفح التوافق</span><strong class="text-emeraldDeep">مجاني</strong></div>
+          <div class="flex justify-between p-2.5 rounded-xl bg-ivoryBg"><span>مراجعة واعتماد ملف رجل</span><strong>${s.maleFee} دج</strong></div>
+          <div class="flex justify-between p-2.5 rounded-xl bg-ivoryBg"><span>مراجعة واعتماد ملف امرأة</span><strong>${s.femaleFee === 0 ? "مجاني" : s.femaleFee + " دج"}</strong></div>
+          <div class="flex justify-between p-2.5 rounded-xl bg-ivoryBg"><span>الوساطة والتنسيق الشرعي مع الولي</span><strong>${s.mediationFee} دج</strong></div>
+        `;
+      }
+
+      document.getElementById("displayRipText").textContent = s.ripNumber;
+      document.getElementById("displayAccountName").textContent = s.accountName;
+    }
+
+    function openFeesModal() {
+      updateFeeNotices();
+      const s = getSettings();
+      openModal("الرسوم وآلية الدفع", `
+        <div id="modalFeesContent">${document.getElementById("feesBreakdownBox").innerHTML}</div>
+        <div class="p-3 rounded-xl bg-ivoryBg border border-sandSoft text-xs space-y-1">
+          <p><strong>RIP / CCP:</strong> <span class="select-all">${s.ripNumber}</span></p>
+          <p><strong>الحساب:</strong> ${s.accountName}</p>
+        </div>
+      `);
+    }
+
+    function renderMyProfile() {
+      const card = document.getElementById("myProfileCard");
+      const myP = JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null");
+      if (!myP) {
+        card.innerHTML = `
+          <h3 class="text-sm font-extrabold text-emeraldDeep">ملفي الشخصي</h3>
+          <p class="text-xs text-inkMuted">لم تقم بحفظ ملف بعد على هذا الجهاز.</p>
+          <button type="button" onclick="switchTab('form')" class="py-2.5 px-4 rounded-xl bg-emeraldDeep text-white font-bold text-xs">
+            تعبئة الاستمارة الآن
+          </button>
+        `;
+        return;
+      }
+      card.innerHTML = `
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-emeraldDeep">ملفي (${myP.code})</h3>
+          <span class="px-2.5 py-1 rounded-xl bg-sageSoft text-emeraldDeep text-xs font-bold">${myP.status || "قيد المراجعة"}</span>
+        </div>
+        <div class="text-xs text-inkDark space-y-1">
+          <p><strong>البيانات:</strong> ${myP.gender} — ${myP.age} سنة — ${myP.currentWilaya}</p>
+          <p><strong>الحالة:</strong> ${myP.maritalStatus} | ${myP.profession}</p>
+        </div>
+      `;
+    }
+
+    function updateUserStatusBanner() {
+      const banner = document.getElementById("userStatusBanner");
+      const text = document.getElementById("userStatusText");
+      const myP = JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null");
+      if (!myP) {
+        banner.classList.add("hidden");
+        return;
+      }
+      text.textContent = `ملفك (${myP.code}) بحالة: ${myP.status || "قيد المراجعة"}`;
+      banner.classList.remove("hidden");
+    }
+
+    function updateAdminBadge() {
+      const badge = document.getElementById("adminReqBadge");
+      const newCount = getRequests().filter(r => r.status === "جديد").length;
+      if (badge) badge.classList.toggle("hidden", newCount === 0);
+    }
+
+    function loginAdmin() {
+      const pass = document.getElementById("adminPassInput").value.trim();
+      const msg = document.getElementById("adminLoginMsg");
+      if (!pass) {
+        msg.textContent = "يرجى إدخال كلمة المرور";
+        msg.classList.remove("hidden");
+        return;
+      }
+      isAdminLoggedIn = true;
+      msg.classList.add("hidden");
+      document.getElementById("adminLoginBox").classList.add("hidden");
+      document.getElementById("adminDashboardBox").classList.remove("hidden");
+      loadSettingsToInputs();
+      renderAdminDashboard();
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("adminDashboardBox").classList.add("hidden");
+      document.getElementById("adminLoginBox").classList.remove("hidden");
+    }
+
+    function openRecoveryModal() {
+      openModal("استعادة كلمة المرور الإدارية", `
+        <p class="text-xs text-inkMuted leading-relaxed">لأسباب أمنية، يتم تسجيل طلب الاسترجاع في سجل الإدارة أو التواصل مع المشرف عبر القنوات المعتمدة.</p>
+        <button type="button" onclick="sendToCloud('password_recovery_otp', { requestedAt: new Date().toISOString() }); showToast('تم تسجيل طلب الاسترجاع'); closeModal();" class="w-full py-2.5 px-4 rounded-xl bg-emeraldDeep text-white font-bold text-xs">
+          تسجيل طلب استرجاع
+        </button>
+      `);
+    }
+
+    function switchAdminSubtab(name) {
+      document.querySelectorAll(".admin-subtab").forEach(btn => {
+        const active = btn.id === "subtab-" + name;
+        btn.className = `admin-subtab py-2 rounded-xl text-xs font-bold ${active ? "bg-white text-emeraldDeep shadow-xs" : "text-inkMuted"}`;
+      });
+      document.querySelectorAll(".admin-subpanel").forEach(panel => {
+        panel.classList.toggle("hidden", panel.id !== "adminSubtab-" + name);
+      });
+    }
+
+    function renderAdminDashboard() {
+      const profiles = getProfiles();
+      const requests = getRequests();
+      document.getElementById("adminStatsText").textContent = `الملفات: ${profiles.length} • طلبات التواصل: ${requests.length}`;
+
+      document.getElementById("adminSubtab-profiles").innerHTML = profiles.map((p, i) => `
+        <div class="bg-white rounded-2xl p-3.5 shadow-card border border-sandSoft flex items-center justify-between gap-2 text-xs">
+          <div>
+            <div class="font-extrabold text-emeraldDeep">${p.code} — ${p.gender} (${p.age} سنة)</div>
+            <div class="text-inkMuted">${p.currentWilaya} • ${p.maritalStatus}</div>
+          </div>
+          <select onchange="updateProfileStatus(${i}, this.value)" class="px-2 py-1.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold">
+            <option value="قيد المراجعة" ${p.status === "قيد المراجعة" ? "selected" : ""}>قيد المراجعة</option>
+            <option value="معتمد" ${p.status === "معتمد" ? "selected" : ""}>معتمد</option>
+            <option value="مؤرشف" ${p.status === "مؤرشف" ? "selected" : ""}>مؤرشف</option>
+          </select>
+        </div>
+      `).join("");
+
+      document.getElementById("adminSubtab-requests").innerHTML = requests.length === 0
+        ? `<div class="bg-white rounded-2xl p-4 text-center text-xs text-inkMuted border border-sandSoft">لا توجد طلبات تواصل حالياً.</div>`
+        : requests.map((r, idx) => `
+          <div class="bg-white rounded-2xl p-3.5 shadow-card border border-sandSoft text-xs space-y-1.5">
+            <div class="flex justify-between font-extrabold text-emeraldDeep">
+              <span>${r.id} → ${r.targetCode}</span>
+              <span>${r.status}</span>
+            </div>
+            <p><strong>المتقدم:</strong> ${r.requesterCode} | <strong>الدفع:</strong> ${r.paymentRef}</p>
+            <p class="text-inkMuted">${r.introMessage}</p>
+            <button type="button" onclick="markRequestDone(${idx})" class="px-3 py-1 rounded-xl bg-sageSoft text-emeraldDeep font-bold text-[11px]">
+              تحديد كمنسّق
+            </button>
+          </div>
+        `).join("");
+    }
+
+    function updateProfileStatus(index, newStatus) {
+      const list = getProfiles();
+      if (!list[index]) return;
+      list[index].status = newStatus;
+      saveProfiles(list);
+      renderMatches();
+      showToast(`تم تحديث حالة الملف إلى: ${newStatus}`);
+    }
+
+    function markRequestDone(index) {
+      const list = getRequests();
+      if (!list[index]) return;
+      list[index].status = "منسّق";
+      saveRequests(list);
+      renderAdminDashboard();
+      showToast("تم تحديث حالة الطلب");
+    }
+
+    function loadSettingsToInputs() {
+      const s = getSettings();
+      document.getElementById("cfgScriptUrl").value = s.scriptUrl || "";
+      document.getElementById("cfgTelegramUser").value = s.telegramUsername || "al3iffadz";
+      document.getElementById("cfgWhatsAppPhone").value = s.whatsappPhone || "213699391789";
+      document.getElementById("cfgMaleFee").value = s.maleFee ?? 1000;
+      document.getElementById("cfgFemaleFee").value = s.femaleFee ?? 0;
+      document.getElementById("cfgMediationFee").value = s.mediationFee ?? 1500;
+      document.getElementById("cfgRipNumber").value = s.ripNumber || "";
+      document.getElementById("cfgAccountName").value = s.accountName || "";
+    }
+
+    function saveAdminSettings() {
+      const next = {
+        scriptUrl: document.getElementById("cfgScriptUrl").value.trim(),
+        telegramUsername: (document.getElementById("cfgTelegramUser").value.trim() || "al3iffadz").replace(/^@/, ""),
+        whatsappPhone: (document.getElementById("cfgWhatsAppPhone").value.trim() || "213699391789").replace(/\D/g, ""),
+        maleFee: Number(document.getElementById("cfgMaleFee").value) || 0,
+        femaleFee: Number(document.getElementById("cfgFemaleFee").value) || 0,
+        mediationFee: Number(document.getElementById("cfgMediationFee").value) || 0,
+        ripNumber: document.getElementById("cfgRipNumber").value.trim(),
+        accountName: document.getElementById("cfgAccountName").value.trim()
+      };
+      localStorage.setItem("iffa_dz_settings", JSON.stringify(next));
+      updateFeeNotices();
+      showToast("تم حفظ الإعدادات بنجاح");
+    }
+
+    function sharePlatform() {
+      const text = `منصة العفة للزواج الشرعي في الجزائر — وفق الضوابط الشرعية واحترام الأسرة:\n${window.location.href}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("تم نسخ رابط المنصة للمشاركة")).catch(() => showToast(window.location.href));
+      } else {
+        showToast(window.location.href);
+      }
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("hidden", panel.id !== "tab-" + tabName);
+      });
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const active = btn.id === "nav-" + tabName;
+        btn.className = `nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition ${active ? "text-emeraldDeep bg-ivoryBg font-bold" : "text-inkMuted hover:text-emeraldDeep font-medium"}`;
+      });
+      document.getElementById("stepProgressBox").classList.toggle("hidden", tabName !== "form");
+      if (tabName === "matches") renderMatches();
+      if (tabName === "profile") {
+        renderMyProfile();
+        updateFeeNotices();
+      }
+      if (tabName === "admin") updateAdminBadge();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // تهيئة التطبيق عند التحميل
+    document.addEventListener("DOMContentLoaded", () => {
+      populateWilayas();
+      renderValuesChips();
+      syncMaritalByGender();
+      updateStepUI();
+      updateFeeNotices();
+      renderMatches();
+      renderMyProfile();
+      updateUserStatusBanner();
+      updateAdminBadge();
+      syncFromCloud(false);
+    });
+  </script>
+</body>
+</html>
