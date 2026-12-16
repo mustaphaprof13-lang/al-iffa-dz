@@ -1,13 +1,13 @@
-
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>العفة للزواج الشرعي في الجزائر</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>العفة — منصة الزواج الشرعي في الجزائر</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -15,20 +15,21 @@
         extend: {
           colors: {
             emeraldDeep: '#0F3D3E',
-            emeraldLight: '#175456',
+            emeraldLight: '#195456',
             sandGold: '#C59B48',
-            sandSoft: '#EFE6D5',
+            sandGoldLight: '#E5CFA0',
             ivoryBg: '#FAF7F2',
+            sandSoft: '#EFE8DA',
             inkDark: '#1E2929',
-            inkMuted: '#5C6B6B'
+            inkMuted: '#5C6B6B',
+            sageSoft: '#EAF2EF'
           },
           fontFamily: {
-            sans: ['Cairo', 'sans-serif'],
-            serif: ['Amiri', 'serif']
+            cairo: ['Cairo', 'sans-serif']
           },
           boxShadow: {
-            soft: '0 8px 28px -6px rgba(15, 61, 62, 0.08)',
-            card: '0 4px 16px -2px rgba(15, 61, 62, 0.06)'
+            soft: '0 10px 30px -10px rgba(15, 61, 62, 0.12)',
+            card: '0 4px 18px -4px rgba(15, 61, 62, 0.08)'
           }
         }
       }
@@ -41,6 +42,7 @@
       color: #1E2929;
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
+      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
     }
     .zellige-pattern {
       background-image: radial-gradient(rgba(197, 155, 72, 0.16) 1px, transparent 1px),
@@ -52,8 +54,16 @@
       animation: fadeIn 0.22s ease-out forwards;
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .bottom-nav-fixed {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
     }
     ::-webkit-scrollbar {
       width: 5px;
@@ -65,249 +75,269 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-start pb-24">
+<body class="min-h-screen flex flex-col items-center justify-start">
 
-  <div class="w-full max-w-md sm:max-w-lg min-h-screen bg-ivoryBg shadow-soft flex flex-col relative border-x border-sandSoft/80">
+  <div class="w-full max-w-md sm:max-w-lg min-h-screen bg-ivoryBg shadow-soft flex flex-col relative border-x border-sandSoft/80 pb-28">
 
-    <header class="zellige-pattern bg-emeraldDeep text-white pt-5 pb-6 px-4 sm:px-5 rounded-b-3xl shadow-md relative overflow-hidden">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-11 h-11 shrink-0 rounded-2xl bg-white/10 border border-sandGold/40 flex items-center justify-center">
-            <svg class="w-6 h-6 text-sandGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.4 4.8L19.5 9l-3.7 3.6.9 5.2L12 15.3l-4.7 2.5.9-5.2L4.5 9l5.1-1.2L12 3z" />
-              <circle cx="12" cy="11.5" r="2.2" />
-            </svg>
+    <!-- الرأس العلوي -->
+    <header class="zellige-pattern text-white px-4 pt-4 pb-5 rounded-b-3xl shadow-md relative overflow-hidden">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-sandGold/20 border border-sandGold/60 flex items-center justify-center text-sandGoldLight font-extrabold text-lg">
+            ع
           </div>
-          <div class="min-w-0">
-            <h1 class="font-serif text-2xl tracking-wide text-white leading-none truncate">العفة</h1>
-            <p class="text-xs text-sandSoft/90 mt-1 truncate">للزواج الشرعي في الجزائر</p>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">
+              العفة <span class="text-sandGoldLight font-semibold text-xs sm:text-sm">— زواج شرعي</span>
+            </h1>
+            <p class="text-[11px] text-sandGoldLight/90">وفق الضوابط الشرعية والاحترام الأسري في الجزائر</p>
           </div>
         </div>
-        <button type="button" onclick="openPaymentModal()" class="shrink-0 text-[11px] font-bold bg-sandGold/20 hover:bg-sandGold/30 text-sandGold border border-sandGold/40 px-3 py-1.5 rounded-full transition">
-          الرسوم والدفع
-        </button>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="openFeesModal()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-sandGold/40 text-[11px] font-bold text-sandGoldLight transition">
+            الرسوم والدفع
+          </button>
+          <button type="button" onclick="sharePlatform()" title="مشاركة المنصة" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- شريط التقدم داخل الاستمارة -->
+      <div id="stepProgressBox" class="bg-black/20 rounded-2xl p-2.5 border border-white/10">
+        <div class="flex items-center justify-between text-[11px] text-sandGoldLight mb-1.5">
+          <span id="stepTitleLabel" class="font-bold">الخطوة 1 من 5: الميثاق والبيانات الأساسية</span>
+          <span id="stepPercentLabel">20%</span>
+        </div>
+        <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+          <div id="stepProgressBar" class="h-full bg-sandGold rounded-full transition-all duration-300" style="width: 20%"></div>
+        </div>
       </div>
     </header>
 
-    <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm pointer-events-none transition-all duration-300 opacity-0 -translate-y-4">
-      <div id="toastBox" class="bg-emeraldDeep text-white border border-sandGold/50 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm">
-        <span class="text-sandGold text-lg shrink-0">✦</span>
-        <p id="toastMessage" class="leading-snug font-medium"></p>
-      </div>
+    <!-- تنبيه حالة الملف الحالي للمستخدم -->
+    <div id="userStatusBanner" class="hidden mx-3.5 sm:mx-5 mt-3 p-3 rounded-2xl bg-sageSoft border border-emeraldDeep/20 text-xs text-emeraldDeep flex items-center justify-between gap-2">
+      <div id="userStatusText" class="font-semibold leading-relaxed"></div>
+      <button type="button" onclick="switchTab('profile')" class="shrink-0 px-2.5 py-1 rounded-xl bg-emeraldDeep text-white text-[11px] font-bold">
+        ملفي
+      </button>
     </div>
 
-    <main class="flex-1 px-3.5 sm:px-5 pt-4 pb-6">
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-1 px-3.5 sm:px-5 pt-4 pb-12">
 
       <!-- 1. استمارة التوافق التفاعلية -->
-      <section id="view-form" class="fade-in space-y-4">
-        <div class="bg-white p-4 rounded-2xl shadow-card border border-sandSoft">
-          <div class="flex items-center justify-between text-xs font-bold text-inkMuted mb-2 gap-2">
-            <span id="stepTitleLabel" class="text-emeraldDeep text-xs sm:text-sm">الخطوة 1: الجنس والمعلومات الأساسية</span>
-            <span id="stepCounterLabel" class="shrink-0 bg-ivoryBg text-emeraldDeep px-2.5 py-0.5 rounded-full border border-sandSoft">1 / 5</span>
-          </div>
-          <div class="w-full bg-sandSoft/60 h-2 rounded-full overflow-hidden">
-            <div id="stepProgressBar" class="bg-gradient-to-l from-emeraldDeep to-sandGold h-full rounded-full transition-all duration-300" style="width: 20%;"></div>
-          </div>
-          <div class="grid grid-cols-5 gap-1.5 mt-3">
-            <button type="button" onclick="goToStep(1)" class="step-dot h-2 rounded-full bg-emeraldDeep transition-all"></button>
-            <button type="button" onclick="goToStep(2)" class="step-dot h-2 rounded-full bg-sandSoft transition-all"></button>
-            <button type="button" onclick="goToStep(3)" class="step-dot h-2 rounded-full bg-sandSoft transition-all"></button>
-            <button type="button" onclick="goToStep(4)" class="step-dot h-2 rounded-full bg-sandSoft transition-all"></button>
-            <button type="button" onclick="goToStep(5)" class="step-dot h-2 rounded-full bg-sandSoft transition-all"></button>
-          </div>
-        </div>
+      <section id="tab-form" class="tab-panel fade-in space-y-4">
+        <form id="marriageForm" onsubmit="event.preventDefault(); submitFormFinal();" class="space-y-4">
 
-        <form id="marriageForm" onsubmit="return false;" class="space-y-4">
+          <!-- الخطوة 1: الميثاق والبيانات الأساسية -->
+          <div class="form-step space-y-3.5" data-step="1">
+            <div class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3">
+              <div class="flex items-center gap-2 text-emeraldDeep font-extrabold text-sm">
+                <span class="w-6 h-6 rounded-full bg-emeraldDeep text-white text-xs flex items-center justify-center">1</span>
+                <h2>الميثاق الشرعي والبيانات الأساسية</h2>
+              </div>
 
-          <div id="step-1" class="step-panel bg-white p-4 sm:p-5 rounded-2xl shadow-card border border-sandSoft space-y-4 fade-in">
-            <div class="bg-ivoryBg border-r-4 border-sandGold p-3.5 rounded-xl space-y-1.5">
-              <h2 class="font-bold text-emeraldDeep text-sm">ميثاق الجدّية والوقار وحصرية الولي قبل العقد الشرعي</h2>
-              <p class="text-xs text-inkMuted leading-relaxed">
-                منصة «العفة للزواج الشرعي في الجزائر» مخصصة للزواج الشرعي الجاد وصون كرامة الأسرة. <strong>لا يوجد أي تواصل أو مراسلة أو لقاء مباشر بين الطرفين قبل عقد الزواج الشرعي</strong>؛ بل يقتصر كل استفسار وتواصل ولقاء شرعي على الطرف المهتم ووليّ المرأة الشرعي وبعلم الأسرة وضوابطها حصراً.
-              </p>
-            </div>
+              <div class="p-3 rounded-xl bg-ivoryBg border border-sandGold/40 text-xs text-inkDark leading-relaxed space-y-1.5">
+                <p class="font-bold text-emeraldDeep">ضوابط المنصة:</p>
+                <p>• التسجيل مخصص لنية <strong>الزواج الشرعي الجاد</strong> فقط، ولا يوجد أي تواصل مباشر بين الطرفين قبل عقد الزواج الشرعي.</p>
+                <p>• يتم كل تواصل أو استفسار أو لقاء شرعي عبر <strong>ولي المرأة الشرعي</strong> وبعلم الأسرة وضوابطها.</p>
+                <p>• تُحفظ البيانات بسرية وأمانة، ويُكتفى بالرمز التعريفي في الواجهة العامة.</p>
+              </div>
 
-            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-sandGold/50 bg-sandSoft/20 cursor-pointer select-none">
-              <input type="checkbox" id="pledgeAccepted" class="mt-1 w-5 h-5 shrink-0 accent-emeraldDeep rounded cursor-pointer" />
-              <span class="text-xs sm:text-sm font-medium text-inkDark leading-relaxed">
-                أقرّ بأن تسجيلي بنية <strong class="text-emeraldDeep">الزواج الشرعي الجاد</strong>، وألتزم التزاماً تاماً بأنه لا يوجد أي تواصل مباشر بين الطرفين قبل عقد الزواج الشرعي، وأن كل استفسار أو تواصل أو لقاء شرعي يكون حصراً بين المهتم ووليّ المرأة الشرعي وبعلم الأسرة وضوابطها.
-              </span>
-            </label>
+              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-sageSoft/60 border border-emeraldDeep/20 cursor-pointer">
+                <input type="checkbox" id="pledgeCheckbox" required class="mt-1 w-4 h-4 accent-emeraldDeep rounded" />
+                <span class="text-xs text-inkDark leading-relaxed">
+                  أقرّ بأن تسجيلي بنية <strong>الزواج الشرعي الجاد</strong>، وألتزم التزاماً تاماً بأنه لا يوجد أي تواصل مباشر بين الطرفين قبل عقد الزواج الشرعي، وأن كل استفسار أو تواصل أو لقاء شرعي يكون حصراً بين المهتم ووليّ المرأة الشرعي وبعلم الأسرة وضوابطها.
+                </span>
+              </label>
 
-            <div class="space-y-2">
-              <label class="block text-sm font-bold text-emeraldDeep">الجنس</label>
-              <div class="grid grid-cols-2 gap-3">
-                <label class="flex items-center justify-center gap-2 p-3 rounded-xl border border-sandSoft cursor-pointer has-[:checked]:bg-emeraldDeep has-[:checked]:text-white has-[:checked]:border-emeraldDeep transition">
-                  <input type="radio" name="gender" value="ذكر" class="hidden" onchange="onGenderChange()" checked />
-                  <span class="text-sm font-bold">رجل (ذكر)</span>
-                </label>
-                <label class="flex items-center justify-center gap-2 p-3 rounded-xl border border-sandSoft cursor-pointer has-[:checked]:bg-emeraldDeep has-[:checked]:text-white has-[:checked]:border-emeraldDeep transition">
-                  <input type="radio" name="gender" value="أنثى" class="hidden" onchange="onGenderChange()" />
-                  <span class="text-sm font-bold">امرأة (أنثى)</span>
-                </label>
+              <div>
+                <label class="block text-xs font-bold text-inkDark mb-1.5">الجنس</label>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" data-gender="ذكر" onclick="selectGender('ذكر')" id="btnGenderMale"
+                    class="gender-btn py-2.5 px-3 rounded-xl border-2 border-emeraldDeep bg-emeraldDeep text-white font-bold text-xs transition">
+                    رجل (ذكر)
+                  </button>
+                  <button type="button" data-gender="أنثى" onclick="selectGender('أنثى')" id="btnGenderFemale"
+                    class="gender-btn py-2.5 px-3 rounded-xl border border-sandSoft bg-white text-inkDark font-bold text-xs hover:border-emeraldDeep/40 transition">
+                    امرأة (أنثى)
+                  </button>
+                </div>
+                <input type="hidden" id="genderInput" value="ذكر" />
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5">
+                <div>
+                  <label for="ageInput" class="block text-xs font-bold text-inkDark mb-1">العمر (سنة)</label>
+                  <input type="number" id="ageInput" min="18" max="80" value="29" required
+                    class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-sm font-bold focus:outline-none focus:border-emeraldDeep" />
+                </div>
+                <div>
+                  <label for="heightInput" class="block text-xs font-bold text-inkDark mb-1">الطول (سم)</label>
+                  <input type="number" id="heightInput" min="130" max="220" value="175"
+                    class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-sm font-bold focus:outline-none focus:border-emeraldDeep" />
+                </div>
+                <div>
+                  <label for="weightInput" class="block text-xs font-bold text-inkDark mb-1">الوزن (كغ)</label>
+                  <input type="number" id="weightInput" min="35" max="180" value="75"
+                    class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-sm font-bold focus:outline-none focus:border-emeraldDeep" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="bodyTypeInput" class="block text-xs font-bold text-inkDark mb-1">البنية الجسدية</label>
+                  <select id="bodyTypeInput" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold focus:outline-none focus:border-emeraldDeep">
+                    <option value="نحيف / رشيق">نحيف / رشيق</option>
+                    <option value="متوسط البنية" selected>متوسط البنية</option>
+                    <option value="رياضي / متناسق">رياضي / متناسق</option>
+                    <option value="ممتلئ قليلاً">ممتلئ قليلاً</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="skinToneInput" class="block text-xs font-bold text-inkDark mb-1">لون البشرة</label>
+                  <select id="skinToneInput" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold focus:outline-none focus:border-emeraldDeep">
+                    <option value="أبيض / فاتح">أبيض / فاتح</option>
+                    <option value="قمحي / حنطي" selected>قمحي / حنطي</option>
+                    <option value="أسمر / معتدل">أسمر / معتدل</option>
+                    <option value="داكن">داكن</option>
+                  </select>
+                </div>
               </div>
             </div>
+          </div>
 
-            <div class="grid grid-cols-3 gap-2.5">
-              <div>
-                <label class="block text-xs font-bold text-emeraldDeep mb-1.5">العمر (سنة)</label>
-                <input type="number" id="age" min="18" max="75" value="29" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-sm font-bold focus:outline-none focus:border-emeraldDeep" />
+          <!-- الخطوة 2: الموقع والحالة الاجتماعية -->
+          <div class="form-step hidden space-y-3.5" data-step="2">
+            <div class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3">
+              <div class="flex items-center gap-2 text-emeraldDeep font-extrabold text-sm">
+                <span class="w-6 h-6 rounded-full bg-emeraldDeep text-white text-xs flex items-center justify-center">2</span>
+                <h2>الموقع والحالة الاجتماعية</h2>
               </div>
-              <div>
-                <label class="block text-xs font-bold text-emeraldDeep mb-1.5">الطول (سم)</label>
-                <input type="number" id="height" min="140" max="210" value="175" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-sm font-bold focus:outline-none focus:border-emeraldDeep" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-emeraldDeep mb-1.5">الوزن (كغ)</label>
-                <input type="number" id="weight" min="40" max="160" value="75" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-sm font-bold focus:outline-none focus:border-emeraldDeep" />
-              </div>
-            </div>
 
-            <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-bold text-emeraldDeep mb-1.5">البنية الجسدية</label>
-                <select id="bodyType" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-xs sm:text-sm font-medium focus:outline-none focus:border-emeraldDeep">
-                  <option value="متوسط البنية">متوسط البنية</option>
-                  <option value="نحيف / رشيق">نحيف / رشيق</option>
-                  <option value="ممتلئ باعتدال">ممتلئ باعتدال</option>
+                <label for="currentWilayaInput" class="block text-xs font-bold text-inkDark mb-1">ولاية الإقامة الحالية</label>
+                <select id="currentWilayaInput" class="wilaya-select w-full px-3 py-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold focus:outline-none focus:border-emeraldDeep"></select>
+              </div>
+
+              <div>
+                <label for="originWilayaInput" class="block text-xs font-bold text-inkDark mb-1">الولاية الأصلية / الجذور</label>
+                <select id="originWilayaInput" class="wilaya-select w-full px-3 py-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold focus:outline-none focus:border-emeraldDeep"></select>
+              </div>
+
+              <div>
+                <label for="maritalStatusInput" class="block text-xs font-bold text-inkDark mb-1">الحالة الاجتماعية</label>
+                <select id="maritalStatusInput" onchange="togglePolyDetails()" class="w-full px-3 py-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold focus:outline-none focus:border-emeraldDeep">
+                  <option value="أعزب / عزباء (لم يسبق له الزواج)">أعزب / عزباء (لم يسبق له الزواج)</option>
+                  <option value="مطلق / مطلقة">مطلق / مطلقة</option>
+                  <option value="أرمل / أرملة">أرمل / أرملة</option>
+                  <option value="متزوج يريد التعدد" data-male-only="true">متزوج يريد التعدد</option>
                 </select>
               </div>
+
+              <div id="polyDetailsBox" class="hidden p-3 rounded-xl bg-sandGold/10 border border-sandGold/40 space-y-2.5">
+                <p class="text-xs font-bold text-emeraldDeep">تفاصيل التعدد والشفافية الشرعية</p>
+                <div>
+                  <label for="polyWifeAwareInput" class="block text-xs font-semibold text-inkDark mb-1">موقف الأسرة / الزوجة الأولى</label>
+                  <select id="polyWifeAwareInput" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-white text-xs font-semibold">
+                    <option value="على علم وموافقة">على علم وموافقة</option>
+                    <option value="على علم وسيتم التفاهم بهدوء">على علم وسيتم التفاهم بهدوء</option>
+                    <option value="سيُصارح في الوقت المناسب وفق الضوابط">سيُصارح في الوقت المناسب وفق الضوابط</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="polyFairnessPlanInput" class="block text-xs font-semibold text-inkDark mb-1">القدرة والسكن والعدل المتوقع</label>
+                  <input type="text" id="polyFairnessPlanInput" placeholder="مثال: سكن مستقل مهيأ وقدرة مالية مستقرة وعدل بإذن الله"
+                    class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-white text-xs" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="hasChildrenInput" class="block text-xs font-bold text-inkDark mb-1">الأطفال</label>
+                  <select id="hasChildrenInput" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+                    <option value="لا يوجد أطفال">لا يوجد أطفال</option>
+                    <option value="يوجد أطفال يقيمون معي">يوجد أطفال يقيمون معي</option>
+                    <option value="يوجد أطفال لا يقيمون معي">يوجد أطفال لا يقيمون معي</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="relocationInput" class="block text-xs font-bold text-inkDark mb-1">الانتقال بعد الزواج</label>
+                  <select id="relocationInput" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+                    <option value="أفضّل البقاء في ولايتي">أفضّل البقاء في ولايتي</option>
+                    <option value="أقبل الانتقال لولاية أخرى مناسبة">أقبل الانتقال لولاية أخرى مناسبة</option>
+                    <option value="مرن حسب التوافق والظروف">مرن حسب التوافق والظروف</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- الخطوة 3: الدراسة والعمل والسكن والالتزام -->
+          <div class="form-step hidden space-y-3.5" data-step="3">
+            <div class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3">
+              <div class="flex items-center gap-2 text-emeraldDeep font-extrabold text-sm">
+                <span class="w-6 h-6 rounded-full bg-emeraldDeep text-white text-xs flex items-center justify-center">3</span>
+                <h2>الدراسة والعمل والسكن والالتزام</h2>
+              </div>
+
               <div>
-                <label class="block text-xs font-bold text-emeraldDeep mb-1.5">لون البشرة</label>
-                <select id="skinTone" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-xs sm:text-sm font-medium focus:outline-none focus:border-emeraldDeep">
-                  <option value="قمحي / حنطي">قمحي / حنطي</option>
-                  <option value="أبيض">أبيض</option>
-                  <option value="أسمر">أسمر</option>
+                <label for="educationInput" class="block text-xs font-bold text-inkDark mb-1">المستوى الدراسي</label>
+                <select id="educationInput" class="w-full px-3 py-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+                  <option value="ثانوي أو تكوين مهني">ثانوي أو تكوين مهني</option>
+                  <option value="جامعي (ليسانس / ماستر / مهندس)" selected>جامعي (ليسانس / ماستر / مهندس)</option>
+                  <option value="دراسات عليا (ماجستير / دكتوراه)">دراسات عليا (ماجستير / دكتوراه)</option>
+                  <option value="علوم شرعية / حفظ القرآن">علوم شرعية / حفظ القرآن</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="professionInput" class="block text-xs font-bold text-inkDark mb-1">المهنة / المجال الوظيفي</label>
+                <input type="text" id="professionInput" required placeholder="مثال: أستاذ، مهندس، طبيب، موظف، تاجر، حرفي..."
+                  class="w-full px-3 py-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold focus:outline-none focus:border-emeraldDeep" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="housingTypeInput" class="block text-xs font-bold text-inkDark mb-1">وضع السكن</label>
+                  <select id="housingTypeInput" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+                    <option value="سكن مستقل ملك">سكن مستقل ملك</option>
+                    <option value="سكن مستقل كراء">سكن مستقل كراء</option>
+                    <option value="سكن عائلي مع إمكانية الاستقلال">سكن عائلي مع إمكانية الاستقلال</option>
+                    <option value="مع الأسرة">مع الأسرة</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="workStanceInput" class="block text-xs font-bold text-inkDark mb-1">العمل بعد الزواج</label>
+                  <select id="workStanceInput" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+                    <option value="عمل في بيئة محترمة ومناسبة">عمل في بيئة محترمة ومناسبة</option>
+                    <option value="تفرغ للبيت والأسرة">تفرغ للبيت والأسرة</option>
+                    <option value="مشروع خاص أو عمل عن بُعد">مشروع خاص أو عمل عن بُعد</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="religiosityInput" class="block text-xs font-bold text-inkDark mb-1">الالتزام الديني والخلقي</label>
+                <select id="religiosityInput" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+                  <option value="محافظ على الفرائض وأسعى للتحسن المستمر">محافظ على الفرائض وأسعى للتحسن المستمر</option>
+                  <option value="ملتزم ومهتم بالعلم والصحبة الصالحة">ملتزم ومهتم بالعلم والصحبة الصالحة</option>
+                  <option value="معتدل وهادئ الطباع">معتدل وهادئ الطباع</option>
                 </select>
               </div>
             </div>
           </div>
 
-          <div id="step-2" class="step-panel hidden bg-white p-4 sm:p-5 rounded-2xl shadow-card border border-sandSoft space-y-4 fade-in">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- الخطوة 4: النبذة الشخصية والقيم -->
+          <div class="form-step hidden space-y-3.5" data-step="4">
+            <div class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3">
+              <div class="flex items-center gap-2 text-emeraldDeep font-extrabold text-sm">
+                <span class="w-6 h-6 rounded-full bg-emeraldDeep text-white text-xs flex items-center justify-center">4</span>
+                <h2>النبذة الشخصية والقيم</h2>
+              </div>
+
               <div>
-                <label class="block text-xs font-bold text-emeraldDeep mb-1.5">ولاية الإقامة الحالية</label>
-                <select id="currentWilaya" class="wilaya-select w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-sm font-medium focus:outline-none focus:border-emeraldDeep"></select>
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-emeraldDeep mb-1.5">الولاية الأصلية</label>
-                <select id="originWilaya" class="wilaya-select w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-sm font-medium focus:outline-none focus:border-emeraldDeep"></select>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-emeraldDeep mb-1.5">الحالة الاجتماعية</label>
-              <select id="maritalStatus" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-sm font-medium focus:outline-none focus:border-emeraldDeep">
-                <option value="أعزب / عزباء (لم يسبق له الزواج)">أعزب / عزباء (لم يسبق له الزواج)</option>
-                <option value="متزوج يريد التعدد">متزوج يريد التعدد</option>
-                <option value="مطلق(ة) بدون أطفال">مطلق(ة) بدون أطفال</option>
-                <option value="مطلق(ة) مع أطفال">مطلق(ة) مع أطفال</option>
-                <option value="أرمل(ة) بدون أطفال">أرمل(ة) بدون أطفال</option>
-                <option value="أرمل(ة) مع أطفال">أرمل(ة) مع أطفال</option>
-              </select>
-            </div>
-
-            <div class="grid grid-cols-1 gap-3">
-              <div>
-                <label class="block text-xs font-bold text-emeraldDeep mb-1.5">المستوى الدراسي</label>
-                <select id="education" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-sm font-medium focus:outline-none focus:border-emeraldDeep">
-                  <option value="جامعي (ليسانس / ماستر / مهندس)">جامعي (ليسانس / ماستر / مهندس)</option>
-                  <option value="دراسات عليا (دكتوراه / طبيب مختص)">دراسات عليا (دكتوراه / طبيب مختص)</option>
-                  <option value="تكوين مهني متخصص">تكوين مهني متخصص</option>
-                  <option value="مستوى ثانوي">مستوى ثانوي</option>
-                  <option value="مستوى متوسط">مستوى متوسط</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-emeraldDeep mb-1.5">الوضع المهني</label>
-                <select id="profession" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-sm font-medium focus:outline-none focus:border-emeraldDeep">
-                  <option value="موظف(ة) في القطاع العام">موظف(ة) في القطاع العام</option>
-                  <option value="موظف(ة) في القطاع الخاص">موظف(ة) في القطاع الخاص</option>
-                  <option value="عمل حر / تجارة / مقاول">عمل حر / تجارة / مقاول</option>
-                  <option value="طالب(ة) جامعي(ة)">طالب(ة) جامعي(ة)</option>
-                  <option value="ماكثة بالبيت">ماكثة بالبيت</option>
-                  <option value="باحث(ة) عن عمل">باحث(ة) عن عمل</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-emeraldDeep mb-1.5">طبيعة السكن المتوقعة بعد الزواج</label>
-              <select id="housingType" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-sm font-medium focus:outline-none focus:border-emeraldDeep">
-                <option value="سكن مستقل (ملك أو كراء) من البداية">سكن مستقل (ملك أو كراء) من البداية</option>
-                <option value="سكن مع العائلة مؤقتاً مع خطة للاستقلال">سكن مع العائلة مؤقتاً مع خطة للاستقلال</option>
-                <option value="سكن مع العائلة في جناح أو طابق مستقل">سكن مع العائلة في جناح أو طابق مستقل</option>
-                <option value="مرن(ة) حسب الظروف والاتفاق">مرن(ة) حسب الظروف والاتفاق</option>
-              </select>
-            </div>
-          </div>
-
-          <div id="step-3" class="step-panel hidden bg-white p-4 sm:p-5 rounded-2xl shadow-card border border-sandSoft space-y-4 fade-in">
-            <div>
-              <label class="block text-xs font-bold text-emeraldDeep mb-1.5">الالتزام بالعبادات والمظهر الشرعي</label>
-              <select id="religiousLevel" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-sm font-medium focus:outline-none focus:border-emeraldDeep">
-                <option value="محافظ(ة) على الصلوات في وقتها وأسعى للالتزام التام">محافظ(ة) على الصلوات في وقتها وأسعى للالتزام التام</option>
-                <option value="محافظ(ة) على الفرائض وأسعى لتطوير نفسي دينياً">محافظ(ة) على الفرائض وأسعى لتطوير نفسي دينياً</option>
-                <option value="ملتزم(ة) عموماً مع السعي المستمر للتحسن">ملتزم(ة) عموماً مع السعي المستمر للتحسن</option>
-              </select>
-            </div>
-
-            <div>
-              <label id="attireLabel" class="block text-xs font-bold text-emeraldDeep mb-1.5">المظهر والالتزام الشرعي</label>
-              <select id="attireStyle" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-sm font-medium focus:outline-none focus:border-emeraldDeep"></select>
-            </div>
-
-            <div>
-              <label id="workStanceLabel" class="block text-xs font-bold text-emeraldDeep mb-1.5">الموقف من عمل الزوجة</label>
-              <select id="workStance" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-sm font-medium focus:outline-none focus:border-emeraldDeep"></select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-emeraldDeep mb-1.5">الاستعداد للانتقال إلى ولاية أخرى</label>
-              <select id="relocation" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-sm font-medium focus:outline-none focus:border-emeraldDeep">
-                <option value="أفضّل البقاء في ولايتي الحالية">أفضّل البقاء في ولايتي الحالية</option>
-                <option value="مستعد(ة) للانتقال إلى الولايات المجاورة">مستعد(ة) للانتقال إلى الولايات المجاورة</option>
-                <option value="مستعد(ة) للانتقال إلى أي ولاية داخل الوطن">مستعد(ة) للانتقال إلى أي ولاية داخل الوطن</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-emeraldDeep mb-1.5">الجدول الزمني المتوقع للزواج</label>
-              <select id="timeline" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-sm font-medium focus:outline-none focus:border-emeraldDeep">
-                <option value="مستعد(ة) للزواج خلال أقل من 6 أشهر">مستعد(ة) للزواج خلال أقل من 6 أشهر</option>
-                <option value="خلال 6 أشهر إلى سنة">خلال 6 أشهر إلى سنة</option>
-                <option value="أبحث بتأنٍ وتروٍّ دون استعجال">أبحث بتأنٍ وتروٍّ دون استعجال</option>
-              </select>
-            </div>
-          </div>
-
-          <div id="step-4" class="step-panel hidden bg-white p-4 sm:p-5 rounded-2xl shadow-card border border-sandSoft space-y-4 fade-in">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <label class="text-xs font-bold text-emeraldDeep">أهم 3 قيم لا تتنازل عنها</label>
-                <span id="valuesCounter" class="text-[11px] font-bold text-sandGold bg-ivoryBg px-2 py-0.5 rounded-full border border-sandSoft">0 / 3</span>
-              </div>
-              <div id="valuesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-emeraldDeep mb-1.5">صفة مقدم الطلب وآلية التواصل عبر الولي</label>
-              <select id="applicantRole" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-sm font-medium focus:outline-none focus:border-emeraldDeep">
-                <option value="صاحب(ة) الطلب (التواصل حصراً عبر الولي قبل العقد الشرعي)">صاحب(ة) الطلب (التواصل حصراً عبر الولي قبل العقد الشرعي)</option>
-                <option value="وليّ أمر أو قريب مباشر">وليّ أمر أو قريب مباشر</option>
-              </select>
-              <p class="text-[11px] text-inkMuted mt-1.5 leading-relaxed bg-ivoryBg p-2.5 rounded-xl border border-sandSoft/80">
-                تنبيه شرعي صارم: <strong>لا يوجد تواصل مباشر بين الطرفين قبل العقد الشرعي</strong>؛ بل يكون التواصل والاستفسار واللقاء الشرعي حصراً بين المهتم ووليّ المرأة الشرعي وبعلم الأسرة وضوابطها.
-              </p>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-emeraldDeep mb-1.5">ضابط العلاقة مع الولي والأسرة قبل العقد الشرعي</label>
-              <select id="familyRelation" class="w-full p-3 rounded-xl border border-sandSoft bg-ivoryBg/50 text-sm font-medium focus:outline-none focus:border-emeraldDeep">
-                <option value="تواصل حصري بين المهتم ووليّ المرأة قبل العقد الشرعي">تواصل حصري بين المهتم ووليّ المرأة قبل العقد الشرعي</option>
-                <option value="لقاء شرعي منضبط بحضور الولي والأسرة وفق الضوابط الشرعية">لقاء شرعي منضبط بحضور الولي والأسرة وفق الضوابط الشرعية</option>
-              </select>
-            </div>
-
-            <div class="pt-2 border-t border-sandSoft space-y-3">
-              <h3 class="text-xs font
+             
