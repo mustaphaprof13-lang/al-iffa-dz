@@ -67,6 +67,7 @@
       padding: 6px 8px;
       box-sizing: border-box;
     }
+    .wali-mode nav.bottom-nav-fixed, .wali-mode #stepProgressBox, .wali-mode #userStatusBanner, .wali-mode #feesHeaderBtn { display: none !important; }
     .step-nav-row { display: flex !important; gap: 12px; margin: 12px 0 0; width: 100%; }
     .step-nav-btn {
       display: block; flex: 1; padding: 14px 16px; border-radius: 16px;
@@ -532,12 +533,15 @@
       <section id="tab-profile" class="tab-panel hidden fade-in space-y-3.5">
         <div id="myProfileCard" class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3"></div>
 
+        <div id="myRequestsCard" class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3"></div>
+
         <div class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3">
           <h3 class="text-sm font-extrabold text-emeraldDeep">باقات ورسوم الاعتماد والوساطة الشرعية</h3>
           <div id="feesBreakdownBox" class="space-y-2 text-xs text-inkDark"></div>
           <div class="p-3 rounded-xl bg-ivoryBg border border-sandSoft text-xs space-y-1">
             <p class="font-bold text-emeraldDeep">بيانات الدفع (BaridiMob / CCP):</p>
-            <p>رقم الحساب / RIP: <strong id="displayRipText" class="select-all">00799999002418976315</strong></p>
+            <p>رقم الحساب / RIP: <strong id="displayRipText" class="select-all">00799999000845446968</strong></p>
+            <p>الحساب الجاري (CCP): <strong id="displayCcpText" class="select-all" dir="ltr">08454469/68</strong></p>
             <p>الاسم: <strong id="displayAccountName">مصطفى — منصة العفة</strong></p>
           </div>
 
@@ -552,13 +556,25 @@
         </div>
       </section>
 
+      <!-- صفحة الولي (تظهر فقط عند فتح الرابط الخاص) -->
+      <section id="tab-wali" class="tab-panel hidden fade-in space-y-3.5">
+        <div class="zellige-pattern text-white rounded-2xl p-4 space-y-1">
+          <h2 class="text-base font-extrabold">صفحة الولي</h2>
+          <p class="text-[11px] text-sandGoldLight leading-relaxed">هذه الصفحة خاصة بوليّ المرأة. تصلك هنا الطلبات التي راجعتها الإدارة وأحالتها إليك، ولك القبول أو الاعتذار. لا تشارك هذا الرابط مع أحد.</p>
+        </div>
+        <div id="waliBody" class="space-y-3"></div>
+      </section>
+
       <!-- 4. لوحة الإدارة -->
       <section id="tab-admin" class="tab-panel hidden fade-in space-y-3.5">
         <div id="adminLoginBox" class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3">
           <h2 class="text-sm font-extrabold text-emeraldDeep">دخول لوحة الإدارة</h2>
           <p class="text-xs text-inkMuted">مخصصة للإدارة المعتمدة لمراجعة الملفات وطلبات التواصل وضبط الربط.</p>
-          <input type="password" id="adminPassInput" placeholder="أدخل كلمة المرور الإدارية"
+          <input type="email" id="adminEmailInput" dir="ltr" autocomplete="username" placeholder="البريد الإلكتروني"
             class="w-full px-3 py-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold" />
+          <input type="password" id="adminPassInput" dir="ltr" autocomplete="current-password" placeholder="كلمة المرور"
+            class="w-full px-3 py-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold" />
+          <p id="adminModeNote" class="text-[11px] font-semibold"></p>
           <p id="adminLoginMsg" class="text-xs text-red-600 font-semibold hidden"></p>
           <div class="flex items-center justify-between gap-2">
             <button type="button" onclick="loginAdmin()" class="flex-1 py-2.5 px-4 rounded-xl bg-emeraldDeep text-white font-bold text-xs">
@@ -633,13 +649,24 @@
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="block text-[11px] font-bold mb-1">رقم RIP / CCP</label>
+                <label class="block text-[11px] font-bold mb-1">رقم RIP</label>
                 <input type="text" id="cfgRipNumber" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold mb-1">الحساب الجاري CCP</label>
+                <input type="text" id="cfgCcpNumber" dir="ltr" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
               </div>
               <div>
                 <label class="block text-[11px] font-bold mb-1">اسم صاحب الحساب</label>
                 <input type="text" id="cfgAccountName" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
               </div>
+            </div>
+            <div class="p-3 rounded-xl bg-sandGold/10 border border-sandGold/40 space-y-2">
+              <p class="text-[11px] font-extrabold text-emeraldDeep">تغيير بيانات الدخول</p>
+              <input type="password" id="credCurrentPass" dir="ltr" placeholder="كلمة المرور الحالية" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-white text-xs" />
+              <input type="email" id="credNewEmail" dir="ltr" placeholder="البريد الجديد" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-white text-xs" />
+              <input type="password" id="credNewPass" dir="ltr" placeholder="كلمة المرور الجديدة (8 أحرف فأكثر)" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-white text-xs" />
+              <button type="button" onclick="changeAdminCredentials()" class="w-full py-2 px-4 rounded-xl bg-emeraldDeep text-white font-bold text-xs">تحديث بيانات الدخول</button>
             </div>
             <button type="button" onclick="saveAdminSettings()" class="w-full py-2.5 px-4 rounded-xl bg-emeraldDeep text-white font-bold text-xs">
               حفظ الإعدادات
@@ -690,6 +717,11 @@
       "الجدّية والالتزام", "التعاون الأسري", "الستر والحياء", "القناعة"
     ];
 
+    // ألصق هنا رابط Google Apps Script Web App بعد النشر (ينتهي بـ /exec)
+    const APPS_SCRIPT_URL = "";
+    const CLOUD_TOKEN = "IFFA_DZ_SECRET_2026";
+    let adminSession = null;
+
     const DEFAULT_SETTINGS = {
       scriptUrl: "",
       telegramUsername: "al3iffadz",
@@ -697,7 +729,8 @@
       maleFee: 1000,
       femaleFee: 0,
       mediationFee: 1500,
-      ripNumber: "00799999002418976315",
+      ripNumber: "00799999000845446968",
+      ccpNumber: "08454469/68",
       accountName: "مصطفى — منصة العفة"
     };
 
@@ -776,6 +809,7 @@
     function getSettings() {
       try {
         const saved = JSON.parse(localStorage.getItem("iffa_dz_settings") || "{}");
+        if (saved.ripNumber === "00799999002418976315") { delete saved.ripNumber; }
         return { ...DEFAULT_SETTINGS, ...saved };
       } catch (e) {
         return { ...DEFAULT_SETTINGS };
@@ -977,12 +1011,16 @@
         ? ` [التعدد: ${document.getElementById("polyWifeAwareInput").value} — ${document.getElementById("polyFairnessPlanInput").value || "وفق الضوابط"}]`
         : "";
 
-      const code = lastSubmittedProfile && lastSubmittedProfile.code
-        ? lastSubmittedProfile.code
-        : "DZ-" + Math.floor(1000 + Math.random() * 9000);
+      let prev = lastSubmittedProfile;
+      if (!prev) { try { prev = JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null"); } catch (e) {} }
+      const code = prev && prev.code ? prev.code : "DZ-" + Math.floor(1000 + Math.random() * 9000);
+      const guardianKey = (prev && prev.guardianKey) || randomKey();
+      const ownerKey = (prev && prev.ownerKey) || (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, "") : (Math.random().toString(36).slice(2) + Date.now().toString(36) + Math.random().toString(36).slice(2)).padEnd(24, "x"));
 
       return {
         code,
+        ownerKey,
+        guardianKey,
         gender,
         age: Number(document.getElementById("ageInput").value) || 28,
         height: Number(document.getElementById("heightInput").value) || 170,
@@ -1028,32 +1066,49 @@
       ].join("\n");
     }
 
+    function storeProfileLocally(profile) {
+      localStorage.setItem("iffa_dz_my_profile", JSON.stringify(profile));
+      const profiles = getProfiles();
+      const idx = profiles.findIndex(x => x.code === profile.code);
+      if (idx >= 0) profiles[idx] = profile; else profiles.unshift(profile);
+      saveProfiles(profiles);
+    }
+
+    function refreshAfterProfile() {
+      updateUserStatusBanner();
+      renderMyProfile();
+      renderMatches();
+    }
+
     async function submitFormFinal() {
       if (!validateStep(1) || !validateStep(3)) return;
       const profile = buildProfileObject();
       lastSubmittedProfile = profile;
-      localStorage.setItem("iffa_dz_my_profile", JSON.stringify(profile));
+      storeProfileLocally(profile);
 
-      const profiles = getProfiles();
-      const idx = profiles.findIndex(x => x.code === profile.code);
-      if (idx >= 0) profiles[idx] = profile;
-      else profiles.unshift(profile);
-      saveProfiles(profiles);
-
-      document.getElementById("generatedCodeBox").textContent = `تم حفظ ملفك بنجاح — رمزك التعريفي: ${profile.code}`;
+      const box = document.getElementById("generatedCodeBox");
+      box.textContent = `تم حفظ ملفك بنجاح — رمزك التعريفي: ${profile.code}`;
       document.getElementById("postSubmitActions").classList.remove("hidden");
-      updateUserStatusBanner();
-      renderMyProfile();
-      renderMatches();
+      refreshAfterProfile();
 
-      const msg = formatProfileMessage(profile);
-      await sendToCloud("profile", { ...profile, telegramMessage: msg });
+      let msg = formatProfileMessage(profile);
+      const r = await sendToCloud("profile", { ...profile, telegramMessage: msg });
+      if (r && r.ok && r.code && r.code !== profile.code) {
+        saveProfiles(getProfiles().filter(x => x.code !== profile.code));
+        profile.code = r.code;
+        storeProfileLocally(profile);
+        box.textContent = `تم حفظ ملفك بنجاح — رمزك التعريفي: ${profile.code}`;
+        refreshAfterProfile();
+        msg = formatProfileMessage(profile);
+      } else if (getScriptUrl() && !(r && r.ok)) {
+        showToast("تعذّر إرسال الملف للخادم، تحقق من الاتصال وأعد المحاولة");
+      }
 
       if (document.getElementById("sendTelegramCheck").checked) {
         openTelegramShare(msg);
       } else if (document.getElementById("sendWhatsAppCheck").checked) {
         openWhatsAppShare(msg);
-      } else {
+      } else if (!getScriptUrl() || (r && r.ok)) {
         showToast("تم حفظ ملفك وإرساله للمراجعة بنجاح");
       }
     }
@@ -1082,44 +1137,150 @@
       window.open(url, "_blank", "noopener,noreferrer");
     }
 
-    async function sendToCloud(type, data) {
-      const s = getSettings();
-      if (!s.scriptUrl) return;
+    function getScriptUrl() {
+      return (getSettings().scriptUrl || APPS_SCRIPT_URL || "").trim();
+    }
+
+    async function apiCall(payload) {
+      const url = getScriptUrl();
+      if (!url) return null;
       try {
-        await fetch(s.scriptUrl, {
+        const res = await fetch(url, {
           method: "POST",
-          mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            token: "IFFA_DZ_SECRET_2026",
-            type,
-            timestamp: new Date().toISOString(),
-            data
-          })
+          body: JSON.stringify({ token: CLOUD_TOKEN, ...payload })
         });
+        return await res.json();
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function sendToCloud(type, data) {
+      return apiCall({ type, data });
+    }
+
+    function mergePublicSettings(remote) {
+      if (!remote || typeof remote !== "object") return;
+      try {
+        const saved = JSON.parse(localStorage.getItem("iffa_dz_settings") || "{}");
+        localStorage.setItem("iffa_dz_settings", JSON.stringify({ ...saved, ...remote }));
       } catch (e) {}
+      updateFeeNotices();
     }
 
     async function syncFromCloud(notify = false) {
-      const s = getSettings();
-      if (!s.scriptUrl) {
+      const url = getScriptUrl();
+      if (!url) {
         if (notify) showToast("تم تحديث القائمة المحلية");
         renderMatches();
         return;
       }
       try {
-        const res = await fetch(`${s.scriptUrl}?action=list&token=IFFA_DZ_SECRET_2026`);
+        if (adminSession) {
+          const ok = await loadAdminFromServer();
+          if (notify) showToast(ok ? "تمت المزامنة مع الخادم" : "تعذّرت المزامنة");
+          return;
+        }
+        const res = await fetch(`${url}?action=list&token=${CLOUD_TOKEN}`);
         const json = await res.json();
-        if (json && json.ok && Array.isArray(json.profiles) && json.profiles.length > 0) {
-          saveProfiles(json.profiles);
+        if (json && json.ok) {
+          mergePublicSettings(json.settings);
+          if (Array.isArray(json.profiles) && json.profiles.length > 0) saveProfiles(json.profiles);
           renderMatches();
-          if (notify) showToast("تمت مزامنة الملفات من الجدول");
-        } else if (notify) {
-          showToast("تم التحديث");
+          if (notify) showToast("تم التحديث");
         }
       } catch (e) {
-        if (notify) showToast("تعذّر الاتصال المباشر، تم عرض البيانات المتاحة");
+        if (notify) showToast("تعذّر الاتصال، تم عرض البيانات المتاحة");
       }
+    }
+
+    async function loadAdminFromServer() {
+      const r = await apiCall({ type: "admin_list", session: adminSession });
+      if (!r || !r.ok) {
+        if (r && r.error === "unauthorized") { adminSession = null; isAdminLoggedIn = false; logoutAdmin(true); showToast("انتهت الجلسة، سجّل الدخول من جديد"); }
+        return false;
+      }
+      saveProfiles(r.profiles || []);
+      saveRequests(r.requests || []);
+      mergePublicSettings(r.settings);
+      renderAdminDashboard();
+      renderMatches();
+      return true;
+    }
+
+    function esc(v) {
+      return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    const EDU_RANK = {
+      "ثانوي أو تكوين مهني": 0,
+      "جامعي (ليسانس / ماستر / مهندس)": 1,
+      "دراسات عليا (ماجستير / دكتوراه)": 2,
+      "علوم شرعية / حفظ القرآن": 1
+    };
+
+    function maritalPrefOk(pref, status) {
+      if (!pref || pref === "أي حالة مناسبة") return true;
+      if (pref.indexOf("غير متزوج حالياً") === 0) return status !== "متزوج يريد التعدد";
+      return status === pref;
+    }
+
+    function ageFit(age, min, max) {
+      if (!min || !max) return 0.7;
+      if (age >= min && age <= max) return 1;
+      const diff = age < min ? min - age : age - max;
+      return Math.max(0, 1 - diff / 8);
+    }
+
+    // نسبة التوافق من 100: العمر 25 + الموقع 20 + الحالة 15 + القيم 15 + الالتزام 10 + الدراسة 5 + العمل 5 + الأطفال 5
+    function computeMatch(me, p) {
+      const parts = [], notes = [], warns = [];
+      const add = (label, got, max) => parts.push({ label, got: Math.round(got * 10) / 10, max });
+
+      const a1 = ageFit(Number(p.age), me.prefMinAge, me.prefMaxAge);
+      const a2 = ageFit(Number(me.age), p.prefMinAge, p.prefMaxAge);
+      add("العمر", 12.5 * a1 + 12.5 * a2, 25);
+      if (a1 === 1 && a2 === 1 && p.prefMinAge) notes.push("عمر مناسب للطرفين");
+      else if (a1 === 1 && !p.prefMinAge) notes.push("عمره ضمن الفئة التي حددتها");
+      if (me.prefMinAge && me.prefMaxAge && a1 < 1) warns.push("عمره خارج الفئة التي حددتها");
+      if (p.prefMinAge && p.prefMaxAge && a2 < 1) warns.push("عمرك خارج الفئة التي حددها");
+
+      const flex = x => x && x.relocation && x.relocation.indexOf("أفضّل البقاء") !== 0;
+      let loc;
+      if (me.currentWilaya === p.currentWilaya) { loc = 1; notes.push("نفس ولاية الإقامة"); }
+      else if (me.originWilaya && (me.originWilaya === p.originWilaya || me.originWilaya === p.currentWilaya || me.currentWilaya === p.originWilaya)) { loc = 0.65; notes.push("جذور أو ولاية مشتركة"); }
+      else loc = (flex(me) && flex(p)) ? 0.5 : (flex(me) || flex(p)) ? 0.3 : 0.1;
+      add("الموقع", 20 * loc, 20);
+      if (loc <= 0.1) warns.push("ولايتان مختلفتان وكلاكما يفضّل البقاء");
+
+      const m1 = maritalPrefOk(me.prefMarital, p.maritalStatus);
+      const m2 = maritalPrefOk(p.prefMarital, me.maritalStatus);
+      add("الحالة الاجتماعية", (m1 ? 7.5 : 0) + (m2 ? 7.5 : 0), 15);
+      if (m1 && m2) notes.push("حالة اجتماعية مقبولة للطرفين");
+      if (!m1) warns.push("حالته لا توافق تفضيلك");
+      if (!m2) warns.push("حالتك لا توافق تفضيله");
+
+      const mv = me.values || [], pv = p.values || [];
+      const shared = mv.filter(v => pv.includes(v));
+      const vs = (mv.length && pv.length) ? Math.min(1, shared.length / Math.min(mv.length, pv.length)) : 0.5;
+      add("القيم", 15 * vs, 15);
+      if (shared.length) notes.push("قيم مشتركة: " + shared.slice(0, 2).join("، "));
+
+      const rs = me.religiosity === p.religiosity ? 1 : 0.6;
+      add("الالتزام", 10 * rs, 10);
+
+      const ed = Math.abs((EDU_RANK[me.education] ?? 1) - (EDU_RANK[p.education] ?? 1));
+      add("الدراسة", 5 * (ed === 0 ? 1 : ed === 1 ? 0.6 : 0.2), 5);
+
+      add("العمل بعد الزواج", 5 * (me.workStance === p.workStance ? 1 : 0.6), 5);
+
+      const mk = !String(me.hasChildren || "").includes("لا يوجد");
+      const pk = !String(p.hasChildren || "").includes("لا يوجد");
+      add("الأطفال", 5 * ((mk === pk) ? (mk ? 0.8 : 1) : 0.6), 5);
+
+      const score = Math.max(0, Math.min(100, Math.round(parts.reduce((t, x) => t + x.got, 0))));
+      return { score, parts, notes: notes.slice(0, 3), warns };
     }
 
     function renderMatches() {
@@ -1130,8 +1291,12 @@
       const cFilter = document.getElementById("filterChildren").value;
       const hFilter = document.getElementById("filterHousing").value;
 
-      const profiles = getProfiles().filter(p => {
-        if (p.status === "مؤرشف") return false;
+      let me = null;
+      try { me = JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null"); } catch (e) {}
+
+      let profiles = getProfiles().filter(p => {
+        if (p.status !== "معتمد") return false;
+        if (me && (p.code === me.code || p.gender === me.gender)) return false;
         if (wFilter && p.currentWilaya !== wFilter) return false;
         if (mFilter && !String(p.maritalStatus || "").includes(mFilter)) return false;
         if (cFilter === "لا يوجد أطفال" && !String(p.hasChildren || "").includes("لا يوجد")) return false;
@@ -1141,31 +1306,65 @@
         return true;
       });
 
+      let banner = "";
+      if (me) {
+        profiles = profiles.map(p => ({ p, m: computeMatch(me, p) })).sort((a, b) => b.m.score - a.m.score);
+        banner = `<div class="p-2.5 rounded-xl bg-sageSoft border border-emeraldDeep/20 text-[11px] text-emeraldDeep font-semibold">الملفات مرتّبة حسب نسبة توافقها مع ملفك (${esc(me.code)}) وتفضيلاتك.</div>`;
+      } else {
+        profiles = profiles.map(p => ({ p, m: null }));
+        banner = `<div class="p-3 rounded-xl bg-sandGold/10 border border-sandGold/40 text-xs text-inkDark flex items-center justify-between gap-2">
+          <span>املأ الاستمارة لتظهر لك <strong>نسبة التوافق</strong> مع كل ملف.</span>
+          <button type="button" onclick="switchTab('form')" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-emeraldDeep text-white text-[11px] font-bold">املأ الاستمارة</button>
+        </div>`;
+      }
+
       if (profiles.length === 0) {
-        listEl.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-inkMuted border border-sandSoft">لا توجد ملفات مطابقة للفلاتر الحالية.</div>`;
+        listEl.innerHTML = banner + `<div class="bg-white rounded-2xl p-6 text-center text-xs text-inkMuted border border-sandSoft">لا توجد ملفات مطابقة حالياً.</div>`;
         return;
       }
 
-      listEl.innerHTML = profiles.map(p => `
+      listEl.innerHTML = banner + profiles.map(({ p, m }) => {
+        let scoreHtml = "";
+        if (m) {
+          const tone = m.score >= 80 ? "#0F3D3E" : m.score >= 60 ? "#C59B48" : "#8A9696";
+          const label = m.score >= 80 ? "توافق عالٍ" : m.score >= 60 ? "توافق جيد" : "توافق محدود";
+          scoreHtml = `
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-extrabold">
+                <span style="color:${tone}">${m.score}% — ${label}</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-sandSoft overflow-hidden"><div style="width:${m.score}%;background:${tone};height:100%;border-radius:9999px"></div></div>
+              ${m.notes.length ? `<div class="flex flex-wrap gap-1">${m.notes.map(n => `<span class="px-2 py-0.5 rounded-lg bg-sageSoft text-emeraldDeep text-[10px] font-bold">${esc(n)}</span>`).join("")}</div>` : ""}
+              ${m.warns.length ? `<div class="flex flex-wrap gap-1">${m.warns.map(n => `<span class="px-2 py-0.5 rounded-lg bg-red-50 text-red-700 text-[10px] font-bold">${esc(n)}</span>`).join("")}</div>` : ""}
+              <details class="text-[11px] text-inkMuted">
+                <summary class="cursor-pointer font-bold text-emeraldDeep">تفاصيل التوافق</summary>
+                <div class="mt-1.5 space-y-1">
+                  ${m.parts.map(x => `<div class="flex items-center gap-2"><span class="w-24 shrink-0">${x.label}</span><div class="flex-1 h-1.5 rounded-full bg-sandSoft overflow-hidden"><div style="width:${Math.round(x.got / x.max * 100)}%;background:#195456;height:100%"></div></div><span class="w-10 text-left" dir="ltr">${x.got}/${x.max}</span></div>`).join("")}
+                </div>
+              </details>
+            </div>`;
+        }
+        return `
         <article class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="px-2.5 py-1 rounded-xl bg-emeraldDeep text-white text-xs font-extrabold">${p.code}</span>
-            <span class="text-xs font-bold text-sandGold">${p.status || "معتمد"}</span>
+            <span class="px-2.5 py-1 rounded-xl bg-emeraldDeep text-white text-xs font-extrabold">${esc(p.code)}</span>
+            <span class="text-xs font-bold text-sandGold">${esc(p.status || "معتمد")}</span>
           </div>
+          ${scoreHtml}
           <div class="text-xs font-bold text-inkDark">
-            ${p.gender} • ${p.age} سنة • ${p.currentWilaya}
+            ${esc(p.gender)} • ${esc(p.age)} سنة • ${esc(p.currentWilaya)}
           </div>
           <div class="text-[11px] text-inkMuted space-y-1">
-            <p><strong class="text-inkDark">الحالة:</strong> ${p.maritalStatus} (${p.hasChildren || "—"})</p>
-            <p><strong class="text-inkDark">الدراسة والمهنة:</strong> ${p.education} — ${p.profession}</p>
-            <p><strong class="text-inkDark">السكن والعمل:</strong> ${p.housingType} | ${p.workStance}</p>
+            <p><strong class="text-inkDark">الحالة:</strong> ${esc(p.maritalStatus)} (${esc(p.hasChildren || "—")})</p>
+            <p><strong class="text-inkDark">الدراسة والمهنة:</strong> ${esc(p.education)} — ${esc(p.profession)}</p>
+            <p><strong class="text-inkDark">السكن والعمل:</strong> ${esc(p.housingType)} | ${esc(p.workStance)}</p>
           </div>
-          ${p.bioAbout ? `<p class="text-xs text-inkDark bg-ivoryBg p-2.5 rounded-xl border border-sandSoft/70">${p.bioAbout}</p>` : ""}
-          <button type="button" onclick="openContactModal('${p.code}')" class="w-full py-2.5 px-3 rounded-xl bg-emeraldDeep text-white font-bold text-xs hover:bg-emeraldLight transition">
+          ${p.bioAbout ? `<p class="text-xs text-inkDark bg-ivoryBg p-2.5 rounded-xl border border-sandSoft/70">${esc(p.bioAbout)}</p>` : ""}
+          <button type="button" onclick="openContactModal('${esc(p.code)}')" class="w-full py-2.5 px-3 rounded-xl bg-emeraldDeep text-white font-bold text-xs hover:bg-emeraldLight transition">
             طلب تواصل شرعي عبر الولي
           </button>
-        </article>
-      `).join("");
+        </article>`;
+      }).join("");
     }
 
     function openContactModal(targetCode) {
@@ -1175,7 +1374,7 @@
         <p class="text-xs text-inkMuted leading-relaxed">يتم التنسيق حصراً عبر الولي والضوابط الشرعية. رسوم الوساطة والتنسيق: <strong>${s.mediationFee} دج</strong>.</p>
         <div>
           <label class="block text-xs font-bold mb-1">رمز ملفك التعريفي (اختياري)</label>
-          <input type="text" id="reqMyCode" value="${myP ? myP.code : ""}" placeholder="مثال: DZ-1234" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold" />
+          <input type="text" id="reqMyCode" value="${myP ? esc(myP.code) : ""}" placeholder="مثال: DZ-1234" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold" />
         </div>
         <div>
           <label class="block text-xs font-bold mb-1">تعريف موجز وجاد بك</label>
@@ -1191,11 +1390,25 @@
       `);
     }
 
+    function randomKey() {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID().replace(/-/g, "");
+      return (Math.random().toString(36).slice(2) + Date.now().toString(36) + Math.random().toString(36).slice(2)).padEnd(24, "x");
+    }
+
+    function getMyRequests() {
+      try { return JSON.parse(localStorage.getItem("iffa_dz_my_requests") || "[]"); } catch (e) { return []; }
+    }
+    function saveMyRequests(list) {
+      localStorage.setItem("iffa_dz_my_requests", JSON.stringify(list));
+    }
+
     async function submitContactRequest(targetCode) {
-      const reqId = "REQ-" + Math.floor(1000 + Math.random() * 9000);
+      const reqId = "REQ-" + Math.floor(100000 + Math.random() * 900000);
+      const trackKey = randomKey();
       const myCode = document.getElementById("reqMyCode").value.trim() || "غير محدد";
       const intro = document.getElementById("reqIntro").value.trim() || "طلب تواصل شرعي جاد عبر الولي";
       const payRef = document.getElementById("reqPayRef").value.trim() || "غير مضاف";
+      const now = new Date().toISOString();
 
       const item = {
         id: reqId,
@@ -1204,12 +1417,18 @@
         introMessage: intro,
         paymentRef: payRef,
         status: "جديد",
-        createdAt: new Date().toISOString()
+        note: "",
+        createdAt: now,
+        updatedAt: now
       };
 
       const list = getRequests();
       list.unshift(item);
       saveRequests(list);
+
+      const mine = getMyRequests();
+      mine.unshift({ id: reqId, targetCode, trackKey, status: "جديد", note: "", createdAt: now, updatedAt: now });
+      saveMyRequests(mine);
 
       const tgMsg = [
         "🤝 *طلب تواصل شرعي عبر الولي — العفة*",
@@ -1220,9 +1439,79 @@
         `• *الرسالة:* ${intro}`
       ].join("\n");
 
-      await sendToCloud("contact_request", { ...item, telegramMessage: tgMsg });
       closeModal();
-      showToast("تم تسجيل طلب التواصل وإرساله للإدارة");
+      const r = await sendToCloud("contact_request", { ...item, trackKey, telegramMessage: tgMsg });
+      if (getScriptUrl() && !(r && r.ok)) showToast("حُفظ الطلب على جهازك، لكن تعذّر إرساله للخادم. حاول لاحقاً");
+      else showToast(`تم إرسال طلبك — رقمه ${reqId}. تابعه من «ملفي والدفع»`);
+      renderMyRequests();
+    }
+
+    const REQ_STEPS = [["جديد", "أُرسل الطلب"], ["قيد التنسيق", "عند الولي"], ["تم", "تمّت الموافقة"]];
+    const REQ_HINTS = {
+      "جديد": "وصل طلبك للإدارة وهو بانتظار المراجعة.",
+      "قيد التنسيق": "راجعته الإدارة وأحالته إلى وليّ المرأة، وبانتظار ردّه.",
+      "تم": "تمّت الموافقة، وستتواصل معك الإدارة لترتيب اللقاء الشرعي.",
+      "مغلق": "أُغلق هذا الطلب."
+    };
+    function normReqStatus(st) { return st === "منسّق" ? "تم" : (st || "جديد"); }
+
+    function renderMyRequests() {
+      const card = document.getElementById("myRequestsCard");
+      if (!card) return;
+      const list = getMyRequests();
+      const head = `<div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-emeraldDeep">متابعة طلباتي</h3>
+          <button type="button" onclick="refreshMyRequests(true)" class="text-xs font-bold text-sandGold">تحديث الحالة</button>
+        </div>`;
+      if (list.length === 0) {
+        card.innerHTML = head + `<p class="text-xs text-inkMuted">لا توجد طلبات تواصل بعد. اطلب التواصل من تبويب «التوافق» وستتابع مراحله هنا.</p>`;
+        return;
+      }
+      card.innerHTML = head + list.map(r => {
+        const st = normReqStatus(r.status);
+        const cur = st === "تم" ? 2 : st === "قيد التنسيق" ? 1 : 0;
+        let steps;
+        if (st === "مغلق") {
+          steps = `<div class="px-2.5 py-1.5 rounded-xl bg-red-50 text-red-700 text-[11px] font-bold">أُغلق الطلب</div>`;
+        } else {
+          steps = `<div class="w-full h-1.5 rounded-full bg-sandSoft overflow-hidden"><div style="width:${Math.round((cur + 1) / 3 * 100)}%;background:#0F3D3E;height:100%;border-radius:9999px"></div></div>
+            <div class="grid grid-cols-3 gap-1 text-center">${REQ_STEPS.map((x, i) => `<span class="text-[10px] ${i <= cur ? "text-emeraldDeep font-extrabold" : "text-inkMuted"}">${i <= cur ? "✓ " : ""}${x[1]}</span>`).join("")}</div>`;
+        }
+        return `<div class="p-3 rounded-xl bg-ivoryBg border border-sandSoft space-y-2 text-xs">
+          <div class="flex items-center justify-between font-extrabold text-emeraldDeep">
+            <span>${esc(r.id)} → ${esc(r.targetCode)}</span>
+            <span class="px-2 py-0.5 rounded-lg ${st === "مغلق" ? "bg-red-50 text-red-700" : "bg-sageSoft"} text-[10px]">${esc(st)}</span>
+          </div>
+          ${steps}
+          <p class="text-inkMuted">${esc(REQ_HINTS[st] || "")}</p>
+          ${r.note ? `<p class="p-2 rounded-lg bg-sandGold/10 border border-sandGold/30 text-inkDark"><strong>ملاحظة الإدارة:</strong> ${esc(r.note)}</p>` : ""}
+          <p class="text-[10px] text-inkMuted">آخر تحديث: ${esc(new Date(r.updatedAt || r.createdAt).toLocaleDateString("ar-DZ"))}</p>
+        </div>`;
+      }).join("");
+    }
+
+    async function refreshMyRequests(notify = false) {
+      const mine = getMyRequests();
+      if (mine.length === 0) { renderMyRequests(); return; }
+      let updates = [];
+      if (getScriptUrl()) {
+        const r = await apiCall({ type: "request_status", data: { items: mine.map(x => ({ id: x.id, key: x.trackKey })) } });
+        if (!r || !r.ok) { if (notify) showToast("تعذّر الاتصال بالخادم"); renderMyRequests(); return; }
+        updates = r.items || [];
+      } else {
+        updates = getRequests().filter(x => mine.some(m => m.id === x.id));
+      }
+      let changed = 0;
+      mine.forEach(m => {
+        const u = updates.find(x => x.id === m.id);
+        if (!u) return;
+        if (normReqStatus(u.status) !== normReqStatus(m.status) || (u.note || "") !== (m.note || "")) changed++;
+        m.status = u.status; m.note = u.note || ""; m.updatedAt = u.updatedAt || m.updatedAt;
+      });
+      saveMyRequests(mine);
+      renderMyRequests();
+      if (changed) showToast("يوجد تحديث جديد على طلباتك");
+      else if (notify) showToast("لا تغيّر في حالة طلباتك");
     }
 
     function updateFeeNotices() {
@@ -1247,6 +1536,8 @@
       }
 
       document.getElementById("displayRipText").textContent = s.ripNumber;
+      const ccpEl = document.getElementById("displayCcpText");
+      if (ccpEl) ccpEl.textContent = s.ccpNumber;
       document.getElementById("displayAccountName").textContent = s.accountName;
     }
 
@@ -1256,10 +1547,117 @@
       openModal("الرسوم وآلية الدفع", `
         <div id="modalFeesContent">${document.getElementById("feesBreakdownBox").innerHTML}</div>
         <div class="p-3 rounded-xl bg-ivoryBg border border-sandSoft text-xs space-y-1">
-          <p><strong>RIP / CCP:</strong> <span class="select-all">${s.ripNumber}</span></p>
+          <p><strong>RIP:</strong> <span class="select-all">${s.ripNumber}</span></p>
+          <p><strong>الحساب الجاري (CCP):</strong> <span class="select-all" dir="ltr">${s.ccpNumber}</span></p>
           <p><strong>الحساب:</strong> ${s.accountName}</p>
         </div>
       `);
+    }
+
+
+    /* ===== صفحة الولي ===== */
+    let waliCreds = null;
+
+    function initWaliFromHash() {
+      const m = /^#wali=(DZ-\d{4})\.([A-Za-z0-9]{16,64})$/.exec(location.hash);
+      if (!m) {
+        if (waliCreds) { waliCreds = null; document.body.classList.remove("wali-mode"); switchTab("form"); }
+        return false;
+      }
+      waliCreds = { code: m[1], key: m[2] };
+      document.body.classList.add("wali-mode");
+      switchTab("wali");
+      loadWali();
+      return true;
+    }
+
+    function waliSummary(r) {
+      if (!r) return `<p class="text-inkMuted">لم يُرفق ملف تعريفي بهذا الطلب.</p>`;
+      const poly = r.maritalStatus === "متزوج يريد التعدد";
+      return `
+        <div class="p-2.5 rounded-xl bg-ivoryBg border border-sandSoft space-y-1">
+          <p class="font-extrabold text-emeraldDeep">${esc(r.code)} — ${esc(r.gender)} • ${esc(r.age)} سنة • ${esc(r.currentWilaya)}
+            ${poly ? `<span class="px-1.5 py-0.5 rounded-lg bg-red-50 text-red-700 text-[10px] font-bold">متزوج يريد التعدد</span>` : ""}</p>
+          <p><strong>الحالة:</strong> ${esc(r.maritalStatus)} (${esc(r.hasChildren || "—")})</p>
+          <p><strong>الأصل:</strong> ${esc(r.originWilaya || "—")}</p>
+          <p><strong>الدراسة والمهنة:</strong> ${esc(r.education)} — ${esc(r.profession)}</p>
+          <p><strong>السكن والعمل:</strong> ${esc(r.housingType)} | ${esc(r.workStance)}</p>
+          <p><strong>الالتزام:</strong> ${esc(r.religiosity)}</p>
+          ${(r.values || []).length ? `<p><strong>القيم:</strong> ${esc((r.values || []).join("، "))}</p>` : ""}
+          ${r.bioAbout ? `<p><strong>نبذة:</strong> ${esc(r.bioAbout)}</p>` : ""}
+          ${r.bioVision ? `<p><strong>تصوّره للأسرة:</strong> ${esc(r.bioVision)}</p>` : ""}
+        </div>`;
+    }
+
+    function renderWali(data) {
+      const body = document.getElementById("waliBody");
+      const list = data.requests || [];
+      const pending = list.filter(x => x.status === "قيد التنسيق");
+      const done = list.filter(x => x.status !== "قيد التنسيق");
+      const card = (x, actionable) => `
+        <div class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-2.5 text-xs">
+          <div class="flex items-center justify-between font-extrabold text-emeraldDeep">
+            <span>طلب ${esc(x.id)}</span>
+            <span class="px-2 py-0.5 rounded-lg text-[10px] ${x.guardian === "approved" ? "bg-sageSoft" : x.guardian === "declined" ? "bg-red-50 text-red-700" : "bg-sandGold/20"}">${x.guardian === "approved" ? "وافقتَ" : x.guardian === "declined" ? "اعتذرتَ" : "بانتظار قرارك"}</span>
+          </div>
+          ${waliSummary(x.requester)}
+          <p class="p-2 rounded-lg bg-sandGold/10 border border-sandGold/30"><strong>رسالة مقدّم الطلب:</strong> ${esc(x.introMessage)}</p>
+          ${actionable ? `<div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="waliAsk('${esc(x.id)}','approve')" class="py-2.5 rounded-xl bg-emeraldDeep text-white font-bold">أوافق</button>
+            <button type="button" onclick="waliAsk('${esc(x.id)}','decline')" class="py-2.5 rounded-xl border border-red-300 text-red-700 font-bold bg-white">أعتذر</button>
+          </div>` : ""}
+        </div>`;
+      body.innerHTML = `
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-extrabold text-emeraldDeep">الملف: ${esc(data.code)}</span>
+          <button type="button" onclick="loadWali()" class="font-bold text-sandGold">تحديث</button>
+        </div>
+        ${pending.length ? `<h3 class="text-sm font-extrabold text-emeraldDeep">بانتظار قرارك (${pending.length})</h3>` + pending.map(x => card(x, true)).join("") :
+          `<div class="bg-white rounded-2xl p-5 text-center text-xs text-inkMuted border border-sandSoft">لا توجد طلبات بانتظار قرارك حالياً. ستظهر هنا حين تحيلها الإدارة إليك.</div>`}
+        ${done.length ? `<h3 class="text-sm font-extrabold text-emeraldDeep pt-1">السجل</h3>` + done.map(x => card(x, false)).join("") : ""}`;
+    }
+
+    async function loadWali() {
+      const body = document.getElementById("waliBody");
+      if (!getScriptUrl()) { body.innerHTML = `<div class="bg-white rounded-2xl p-5 text-xs text-red-700 border border-sandSoft">هذه الميزة تحتاج ربط الموقع بالخادم (APPS_SCRIPT_URL).</div>`; return; }
+      body.innerHTML = `<div class="bg-white rounded-2xl p-5 text-center text-xs text-inkMuted border border-sandSoft">جارٍ التحميل...</div>`;
+      const r = await apiCall({ type: "guardian_list", data: waliCreds });
+      if (!r) { body.innerHTML = `<div class="bg-white rounded-2xl p-5 text-xs text-red-700 border border-sandSoft">تعذّر الاتصال بالخادم، حاول لاحقاً.</div>`; return; }
+      if (!r.ok) { body.innerHTML = `<div class="bg-white rounded-2xl p-5 text-xs text-red-700 border border-sandSoft">الرابط غير صحيح أو لم يعد صالحاً. اطلب من صاحبة الملف رابطاً جديداً.</div>`; return; }
+      renderWali(r);
+    }
+
+    function waliAsk(id, decision) {
+      const approve = decision === "approve";
+      openModal(approve ? "تأكيد الموافقة" : "تأكيد الاعتذار", `
+        <p class="text-xs text-inkMuted leading-relaxed">${approve ? "ستُبلَّغ الإدارة بموافقتك لترتيب اللقاء الشرعي بحضورك وضوابطه." : "سيُبلَّغ مقدّم الطلب بأنك اعتذرت دون ذكر سبب."}</p>
+        <textarea id="waliNote" rows="2" maxlength="300" placeholder="ملاحظة للإدارة فقط (اختياري)" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs"></textarea>
+        <button type="button" onclick="waliSubmit('${esc(id)}','${decision}')" class="w-full py-2.5 px-4 rounded-xl ${approve ? "bg-emeraldDeep text-white" : "bg-red-700 text-white"} font-bold text-xs">${approve ? "تأكيد الموافقة" : "تأكيد الاعتذار"}</button>`);
+    }
+
+    async function waliSubmit(id, decision) {
+      const note = (document.getElementById("waliNote") || {}).value || "";
+      const r = await apiCall({ type: "guardian_decide", data: { ...waliCreds, id, decision, note: note.trim() } });
+      closeModal();
+      if (r && r.ok) showToast("تم تسجيل قرارك");
+      else showToast(r && r.error === "not_pending" ? "سبق اتخاذ قرار في هذا الطلب" : "تعذّر تسجيل القرار");
+      loadWali();
+    }
+
+    function guardianLinkFor(myP) {
+      return location.href.split("#")[0] + "#wali=" + myP.code + "." + myP.guardianKey;
+    }
+
+    async function copyText(t) {
+      try { await navigator.clipboard.writeText(t); showToast("تم النسخ"); }
+      catch (e) { showToast("انسخ الرابط يدوياً من الحقل"); }
+    }
+
+    function shareGuardianLink() {
+      const myP = JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null");
+      if (!myP || !myP.guardianKey) return;
+      const text = "السلام عليكم ورحمة الله، هذا رابط خاص بك لمتابعة طلبات الزواج الواردة على ملفي في منصة العفة، ولك فيها القبول أو الاعتذار. الرجاء عدم مشاركته مع أحد:\n" + guardianLinkFor(myP);
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
     }
 
     function renderMyProfile() {
@@ -1284,6 +1682,16 @@
           <p><strong>البيانات:</strong> ${myP.gender} — ${myP.age} سنة — ${myP.currentWilaya}</p>
           <p><strong>الحالة:</strong> ${myP.maritalStatus} | ${myP.profession}</p>
         </div>
+        ${myP.gender === "أنثى" && myP.guardianKey ? `
+        <div class="p-3 rounded-xl bg-sandGold/10 border border-sandGold/40 space-y-2">
+          <p class="text-xs font-extrabold text-emeraldDeep">رابط وليّي الخاص</p>
+          <p class="text-[11px] text-inkDark leading-relaxed">أرسله إلى وليّك وحده ليتلقى الطلبات التي تحيلها الإدارة إليه ويقرّر فيها. لا تنشره في مكان عام.</p>
+          <input type="text" readonly dir="ltr" value="${esc(guardianLinkFor(myP))}" onclick="this.select()" class="w-full px-2.5 py-2 rounded-xl border border-sandSoft bg-white text-[10px]" />
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="copyText(guardianLinkFor(JSON.parse(localStorage.getItem('iffa_dz_my_profile'))))" class="py-2 rounded-xl bg-white border border-emeraldDeep/30 text-emeraldDeep font-bold text-xs">نسخ الرابط</button>
+            <button type="button" onclick="shareGuardianLink()" class="py-2 rounded-xl bg-[#128C7E] text-white font-bold text-xs">إرسال لوليّي</button>
+          </div>
+        </div>` : ""}
       `;
     }
 
@@ -1305,27 +1713,143 @@
       if (badge) badge.classList.toggle("hidden", newCount === 0);
     }
 
-    function loginAdmin() {
-      const pass = document.getElementById("adminPassInput").value.trim();
+    const ADMIN_SALT = "iffa-dz-admin-v1";
+    const DEFAULT_ADMIN_EMAIL = "mustaphaprof13@gmail.com";
+    const DEFAULT_ADMIN_HASH = "3ad2916fcff37e07a04f2301969d798edc4881f63b71970e275d4f90305303ff";
+    let adminFails = 0, adminLockUntil = 0;
+
+    function sha256Hex(str) {
+      const b = new TextEncoder().encode(str);
+      const rr = (x, n) => (x >>> n) | (x << (32 - n));
+      const K = [], H = [];
+      let pr = 2, c = 0;
+      while (c < 64) {
+        let ok = true;
+        for (let i = 2; i * i <= pr; i++) if (pr % i === 0) { ok = false; break; }
+        if (ok) {
+          if (c < 8) H[c] = (Math.pow(pr, 0.5) % 1 * 4294967296) | 0;
+          K[c] = (Math.pow(pr, 1 / 3) % 1 * 4294967296) | 0;
+          c++;
+        }
+        pr++;
+      }
+      const l = b.length, n = ((l + 9 + 63) >> 6) << 4;
+      const w = new Array(n).fill(0);
+      for (let i = 0; i < l; i++) w[i >> 2] |= b[i] << (24 - (i % 4) * 8);
+      w[l >> 2] |= 0x80 << (24 - (l % 4) * 8);
+      w[n - 1] = l * 8;
+      for (let o = 0; o < n; o += 16) {
+        const x = new Array(64);
+        for (let i = 0; i < 16; i++) x[i] = w[o + i];
+        for (let i = 16; i < 64; i++) {
+          const s0 = rr(x[i - 15], 7) ^ rr(x[i - 15], 18) ^ (x[i - 15] >>> 3);
+          const s1 = rr(x[i - 2], 17) ^ rr(x[i - 2], 19) ^ (x[i - 2] >>> 10);
+          x[i] = (x[i - 16] + s0 + x[i - 7] + s1) | 0;
+        }
+        let [a, b2, c2, d, e, f, g, h] = H;
+        for (let i = 0; i < 64; i++) {
+          const S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);
+          const ch = (e & f) ^ (~e & g);
+          const t1 = (h + S1 + ch + K[i] + x[i]) | 0;
+          const S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);
+          const mj = (a & b2) ^ (a & c2) ^ (b2 & c2);
+          const t2 = (S0 + mj) | 0;
+          h = g; g = f; f = e; e = (d + t1) | 0; d = c2; c2 = b2; b2 = a; a = (t1 + t2) | 0;
+        }
+        const add = [a, b2, c2, d, e, f, g, h];
+        for (let i = 0; i < 8; i++) H[i] = (H[i] + add[i]) | 0;
+      }
+      return H.map(v => (v >>> 0).toString(16).padStart(8, "0")).join("");
+    }
+
+    function adminHash(email, pass) {
+      return sha256Hex(email.trim().toLowerCase() + "|" + pass + "|" + ADMIN_SALT);
+    }
+
+    function getAdminCred() {
+      try {
+        const c = JSON.parse(localStorage.getItem("iffa_dz_admin_cred") || "null");
+        if (c && c.email && c.hash) return c;
+      } catch (e) {}
+      return { email: DEFAULT_ADMIN_EMAIL, hash: DEFAULT_ADMIN_HASH };
+    }
+
+    async function loginAdmin() {
+      const email = document.getElementById("adminEmailInput").value.trim().toLowerCase();
+      const pass = document.getElementById("adminPassInput").value;
       const msg = document.getElementById("adminLoginMsg");
-      if (!pass) {
-        msg.textContent = "يرجى إدخال كلمة المرور";
-        msg.classList.remove("hidden");
+      const fail = (t) => { msg.textContent = t; msg.classList.remove("hidden"); };
+
+      if (Date.now() < adminLockUntil) {
+        fail("محاولات كثيرة، أعد المحاولة بعد " + Math.ceil((adminLockUntil - Date.now()) / 1000) + " ثانية");
         return;
       }
-      isAdminLoggedIn = true;
+      if (!email || !pass) { fail("يرجى إدخال البريد الإلكتروني وكلمة المرور"); return; }
+
+      if (getScriptUrl()) {
+        // تحقق من الخادم
+        msg.textContent = "جارٍ التحقق..."; msg.classList.remove("hidden");
+        const r = await apiCall({ type: "admin_login", email, password: pass });
+        if (!r) { fail("تعذّر الاتصال بالخادم، تحقق من الإنترنت"); return; }
+        if (!r.ok) {
+          if (r.error === "locked") fail("تم قفل الدخول مؤقتاً بسبب محاولات خاطئة، أعد المحاولة بعد 10 دقائق");
+          else if (r.error === "not_configured") fail("لم يتم إعداد حساب الإدارة على الخادم (شغّل setupAdmin)");
+          else fail("البريد الإلكتروني أو كلمة المرور غير صحيحة");
+          return;
+        }
+        adminSession = r.session;
+        isAdminLoggedIn = true;
+        await loadAdminFromServer();
+      } else {
+        // وضع محلي (غير آمن) عند عدم ربط الخادم
+        const cred = getAdminCred();
+        if (email !== cred.email.toLowerCase() || adminHash(email, pass) !== cred.hash) {
+          adminFails++;
+          if (adminFails >= 5) { adminLockUntil = Date.now() + 60000; adminFails = 0; fail("تم إيقاف المحاولات لمدة دقيقة"); }
+          else fail("البريد الإلكتروني أو كلمة المرور غير صحيحة");
+          return;
+        }
+        adminFails = 0;
+        isAdminLoggedIn = true;
+      }
+
       msg.classList.add("hidden");
+      document.getElementById("adminPassInput").value = "";
       document.getElementById("adminLoginBox").classList.add("hidden");
       document.getElementById("adminDashboardBox").classList.remove("hidden");
       loadSettingsToInputs();
       renderAdminDashboard();
     }
 
-    function logoutAdmin() {
+    async function changeAdminCredentials() {
+      if (!isAdminLoggedIn) return;
+      const cur = document.getElementById("credCurrentPass").value;
+      const email = document.getElementById("credNewEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("credNewPass").value;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast("أدخل بريداً إلكترونياً صحيحاً"); return; }
+      if (pass.length < 8) { showToast("كلمة المرور 8 أحرف على الأقل"); return; }
+
+      if (adminSession) {
+        const r = await apiCall({ type: "admin_change_credentials", session: adminSession, currentPassword: cur, newEmail: email, newPassword: pass });
+        if (!r || !r.ok) { showToast(r && r.error === "invalid" ? "كلمة المرور الحالية غير صحيحة" : "تعذّر تحديث بيانات الدخول"); return; }
+        showToast("تم تحديث بيانات الدخول على الخادم");
+      } else {
+        const cred = getAdminCred();
+        if (adminHash(cred.email, cur) !== cred.hash) { showToast("كلمة المرور الحالية غير صحيحة"); return; }
+        localStorage.setItem("iffa_dz_admin_cred", JSON.stringify({ email, hash: adminHash(email, pass) }));
+        showToast("تم تحديث بيانات الدخول على هذا الجهاز");
+      }
+      ["credCurrentPass", "credNewEmail", "credNewPass"].forEach(id => document.getElementById(id).value = "");
+    }
+
+    function logoutAdmin(silent) {
+      if (adminSession) { apiCall({ type: "admin_logout", session: adminSession }); }
+      adminSession = null;
       isAdminLoggedIn = false;
       document.getElementById("adminPassInput").value = "";
       document.getElementById("adminDashboardBox").classList.add("hidden");
       document.getElementById("adminLoginBox").classList.remove("hidden");
+      if (getScriptUrl()) syncFromCloud(false); // إعادة القائمة العامة (المعتمدة فقط)
     }
 
     function openRecoveryModal() {
@@ -1355,8 +1879,8 @@
       document.getElementById("adminSubtab-profiles").innerHTML = profiles.map((p, i) => `
         <div class="bg-white rounded-2xl p-3.5 shadow-card border border-sandSoft flex items-center justify-between gap-2 text-xs">
           <div>
-            <div class="font-extrabold text-emeraldDeep">${p.code} — ${p.gender} (${p.age} سنة)</div>
-            <div class="text-inkMuted">${p.currentWilaya} • ${p.maritalStatus}</div>
+            <div class="font-extrabold text-emeraldDeep">${esc(p.code)} — ${esc(p.gender)} (${esc(p.age)} سنة)</div>
+            <div class="text-inkMuted">${esc(p.currentWilaya)} • ${esc(p.maritalStatus)}</div>
           </div>
           <select onchange="updateProfileStatus(${i}, this.value)" class="px-2 py-1.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold">
             <option value="قيد المراجعة" ${p.status === "قيد المراجعة" ? "selected" : ""}>قيد المراجعة</option>
@@ -1368,37 +1892,58 @@
 
       document.getElementById("adminSubtab-requests").innerHTML = requests.length === 0
         ? `<div class="bg-white rounded-2xl p-4 text-center text-xs text-inkMuted border border-sandSoft">لا توجد طلبات تواصل حالياً.</div>`
-        : requests.map((r, idx) => `
+        : requests.map((r, idx) => {
+          const st = normReqStatus(r.status);
+          const opts = ["جديد", "قيد التنسيق", "تم", "مغلق"].map(o => `<option value="${o}" ${o === st ? "selected" : ""}>${o}</option>`).join("");
+          return `
           <div class="bg-white rounded-2xl p-3.5 shadow-card border border-sandSoft text-xs space-y-1.5">
             <div class="flex justify-between font-extrabold text-emeraldDeep">
-              <span>${r.id} → ${r.targetCode}</span>
-              <span>${r.status}</span>
+              <span>${esc(r.id)} → ${esc(r.targetCode)}</span>
+              <span>${esc(st)}</span>
             </div>
-            <p><strong>المتقدم:</strong> ${r.requesterCode} | <strong>الدفع:</strong> ${r.paymentRef}</p>
-            <p class="text-inkMuted">${r.introMessage}</p>
-            <button type="button" onclick="markRequestDone(${idx})" class="px-3 py-1 rounded-xl bg-sageSoft text-emeraldDeep font-bold text-[11px]">
-              تحديد كمنسّق
+            <p><strong>المتقدم:</strong> ${esc(r.requesterCode)} | <strong>الدفع:</strong> ${esc(r.paymentRef)}</p>
+            <p class="text-inkMuted">${esc(r.introMessage)}</p>
+            ${r.guardian ? `<p class="p-2 rounded-lg ${r.guardian === "approved" ? "bg-sageSoft" : "bg-red-50"}"><strong>قرار الولي:</strong> ${r.guardian === "approved" ? "وافق" : "اعتذر"}${r.guardianNote ? " — " + esc(r.guardianNote) : ""}</p>` : ""}
+            <p class="text-[10px] text-inkMuted">«قيد التنسيق» تُظهر الطلب لوليّ المرأة ليقرّر فيه.</p>
+            <select id="reqStatus-${idx}" class="w-full px-2 py-1.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold">${opts}</select>
+            <input type="text" id="reqNote-${idx}" value="${esc(r.note || "")}" maxlength="300" placeholder="ملاحظة تظهر لصاحب الطلب (اختياري)" class="w-full px-2.5 py-1.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
+            <button type="button" onclick="updateRequestStatus(${idx})" class="w-full px-3 py-1.5 rounded-xl bg-emeraldDeep text-white font-bold text-[11px]">
+              حفظ الحالة
             </button>
-          </div>
-        `).join("");
+          </div>`;
+        }).join("");
     }
 
-    function updateProfileStatus(index, newStatus) {
+    async function updateProfileStatus(index, newStatus) {
       const list = getProfiles();
       if (!list[index]) return;
+      const code = list[index].code;
       list[index].status = newStatus;
       saveProfiles(list);
       renderMatches();
-      showToast(`تم تحديث حالة الملف إلى: ${newStatus}`);
+      if (adminSession) {
+        const r = await apiCall({ type: "admin_set_status", session: adminSession, code, status: newStatus });
+        showToast(r && r.ok ? `تم تحديث حالة الملف إلى: ${newStatus}` : "تعذّر حفظ الحالة على الخادم");
+      } else {
+        showToast(`تم تحديث حالة الملف إلى: ${newStatus}`);
+      }
     }
 
-    function markRequestDone(index) {
+    async function updateRequestStatus(idx) {
       const list = getRequests();
-      if (!list[index]) return;
-      list[index].status = "منسّق";
+      const r = list[idx];
+      if (!r) return;
+      const status = document.getElementById("reqStatus-" + idx).value;
+      const note = document.getElementById("reqNote-" + idx).value.trim();
+      r.status = status; r.note = note; r.updatedAt = new Date().toISOString();
       saveRequests(list);
+      if (adminSession) {
+        const res = await apiCall({ type: "admin_set_request_status", session: adminSession, id: r.id, status, note });
+        showToast(res && res.ok ? "تم تحديث الطلب وسيراه صاحبه" : "تعذّر حفظ الحالة على الخادم");
+      } else {
+        showToast("تم تحديث حالة الطلب");
+      }
       renderAdminDashboard();
-      showToast("تم تحديث حالة الطلب");
     }
 
     function loadSettingsToInputs() {
@@ -1410,10 +1955,11 @@
       document.getElementById("cfgFemaleFee").value = s.femaleFee ?? 0;
       document.getElementById("cfgMediationFee").value = s.mediationFee ?? 1500;
       document.getElementById("cfgRipNumber").value = s.ripNumber || "";
+      document.getElementById("cfgCcpNumber").value = s.ccpNumber || "";
       document.getElementById("cfgAccountName").value = s.accountName || "";
     }
 
-    function saveAdminSettings() {
+    async function saveAdminSettings() {
       const next = {
         scriptUrl: document.getElementById("cfgScriptUrl").value.trim(),
         telegramUsername: (document.getElementById("cfgTelegramUser").value.trim() || "al3iffadz").replace(/^@/, ""),
@@ -1422,11 +1968,18 @@
         femaleFee: Number(document.getElementById("cfgFemaleFee").value) || 0,
         mediationFee: Number(document.getElementById("cfgMediationFee").value) || 0,
         ripNumber: document.getElementById("cfgRipNumber").value.trim(),
+        ccpNumber: document.getElementById("cfgCcpNumber").value.trim(),
         accountName: document.getElementById("cfgAccountName").value.trim()
       };
       localStorage.setItem("iffa_dz_settings", JSON.stringify(next));
       updateFeeNotices();
-      showToast("تم حفظ الإعدادات بنجاح");
+      if (adminSession) {
+        const { scriptUrl, ...publicPart } = next;
+        const r = await apiCall({ type: "admin_save_settings", session: adminSession, settings: publicPart });
+        showToast(r && r.ok ? "تم حفظ الإعدادات ونشرها لجميع الزوار" : "حُفظت محلياً فقط، تعذّر الحفظ على الخادم");
+      } else {
+        showToast("تم حفظ الإعدادات على هذا الجهاز");
+      }
     }
 
     function sharePlatform() {
@@ -1451,13 +2004,27 @@
       if (tabName === "profile") {
         renderMyProfile();
         updateFeeNotices();
+        renderMyRequests();
+        refreshMyRequests(false);
       }
-      if (tabName === "admin") updateAdminBadge();
+      if (tabName === "admin") {
+        updateAdminBadge();
+        const note = document.getElementById("adminModeNote");
+        if (note) {
+          const server = !!getScriptUrl();
+          note.textContent = server ? "🔒 التحقق يتم على الخادم" : "⚠️ وضع محلي غير آمن: اربط رابط Apps Script (APPS_SCRIPT_URL) لتفعيل الحماية الحقيقية";
+          note.className = "text-[11px] font-semibold " + (server ? "text-emeraldDeep" : "text-red-600");
+        }
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     // تهيئة التطبيق عند التحميل
+    window.addEventListener("hashchange", initWaliFromHash);
+
     document.addEventListener("DOMContentLoaded", () => {
+      const _pw = document.getElementById("adminPassInput");
+      if (_pw) _pw.addEventListener("keydown", e => { if (e.key === "Enter") loginAdmin(); });
       populateWilayas();
       renderValuesChips();
       syncMaritalByGender();
@@ -1465,9 +2032,11 @@
       updateFeeNotices();
       renderMatches();
       renderMyProfile();
+      renderMyRequests();
       updateUserStatusBanner();
       updateAdminBadge();
       syncFromCloud(false);
+      initWaliFromHash();
     });
   </script>
 </body>
