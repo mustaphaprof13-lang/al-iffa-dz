@@ -429,7 +429,7 @@ class="w-full px-3 py-2.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs 
 </div>
 <div>
 <label for="religiosityInput" id="religiosityLabel" class="block text-xs font-bold text-inkDark mb-1">الالتزام الديني والخلقي</label>
-<select id="religiosityInput" class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs font-semibold">
+<select id="religiosityInput" class="w-full px-3 py-2.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs font-semibold">
 <option value="محافظ على الفرائض وأسعى للتحسن المستمر">محافظ على الفرائض وأسعى للتحسن المستمر</option>
 <option value="ملتزم ومهتم بالعلم والصحبة الصالحة">ملتزم ومهتم بالعلم والصحبة الصالحة</option>
 <option value="معتدل وهادئ الطباع">معتدل وهادئ الطباع</option>
@@ -756,7 +756,7 @@ class="w-full px-3 py-2.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs 
 </div>
 </div>
 </section>
-<p id="buildStamp" class="text-center text-[10px] text-inkMuted pt-2" dir="ltr">build 2026-12-17 · fresh-v3</p>
+<p id="buildStamp" class="text-center text-[10px] text-inkMuted pt-2" dir="ltr">build 2026-12-17 · fresh-v4</p>
 </main>
 <!-- نافذة حوار مخصصة (بديل آمن لـ alert و confirm) -->
 <div id="modalOverlay" class="fixed inset-0 bg-inkDark/60 backdrop-blur-xs z-[10000] hidden items-end sm:items-center justify-center p-3">
@@ -1744,7 +1744,7 @@ mine.forEach(m => {
 const u = updates.find(x => x.id === m.id);
 if (!u) return;
 if (normReqStatus(u.status) !== normReqStatus(m.status) || (u.note || "") !== (m.note || "")) changed++;
-m.status = u.status; m.note = u.note || ""; m.updatedAt = u.updatedAt || m.updatedAt;
+m.status = u.status; m.note = u.note || ""; m.updatedAt = u.updatedAt || u.updatedAt;
 });
 saveMyRequests(mine);
 renderMyRequests();
@@ -2223,6 +2223,16 @@ navigator.clipboard.writeText(text).then(() => showToast("تم نسخ رابط �
 showToast(window.location.href);
 }
 }
+function isAdminRouteActive() {
+const params = new URLSearchParams(location.search);
+return location.hash === "#admin" || params.get("admin") === "1";
+}
+function syncAdminNavVisibility(tabName) {
+const adminBtn = document.getElementById("nav-admin");
+if (!adminBtn) return;
+const shouldShow = (tabName === "admin") || isAdminRouteActive();
+adminBtn.classList.toggle("hidden", !shouldShow);
+}
 function switchTab(tabName) {
 document.querySelectorAll(".tab-panel").forEach(panel => {
 panel.classList.toggle("hidden", panel.id !== "tab-" + tabName);
@@ -2232,6 +2242,7 @@ const active = btn.id === "nav-" + tabName;
 btn.className = `nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition ${active ? "text-emeraldDeep bg-ivoryBg font-bold" : "text-inkMuted hover:text-emeraldDeep font-medium"}`;
 });
 document.getElementById("stepProgressBox").classList.toggle("hidden", tabName !== "form");
+syncAdminNavVisibility(tabName);
 if (tabName === "matches") renderMatches();
 if (tabName === "profile") {
 renderMyProfile();
@@ -2240,8 +2251,6 @@ renderMyRequests();
 refreshMyRequests(false);
 }
 if (tabName === "admin") {
-const adminBtn = document.getElementById("nav-admin");
-if (adminBtn) adminBtn.classList.remove("hidden");
 updateAdminBadge();
 const note = document.getElementById("adminModeNote");
 if (note) {
@@ -2255,13 +2264,9 @@ window.scrollTo({ top: 0, behavior: "smooth" });
 window.addEventListener("error", e => { try { showToast("خطأ في الصفحة: " + (e.message || "غير معروف")); } catch (x) {} });
 window.addEventListener("unhandledrejection", e => { try { showToast("خطأ: " + ((e.reason && e.reason.message) || e.reason || "غير معروف")); } catch (x) {} });
 function revealAdminIfRequested() {
-const params = new URLSearchParams(location.search);
-if (location.hash === "#admin" || params.get("admin") === "1") {
-const adminBtn = document.getElementById("nav-admin");
-if (adminBtn) adminBtn.classList.remove("hidden");
+syncAdminNavVisibility(null);
 if (location.hash === "#admin" && typeof switchTab === "function") {
 switchTab("admin");
-}
 }
 }
 const DRAFT_STORAGE_KEY = "iffa_dz_form_draft_v1";
