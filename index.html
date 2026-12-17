@@ -28,6 +28,752 @@
       window.addEventListener("unhandledrejection", function (e) {
         show("Promise: " + ((e.reason && e.reason.message) || e.reason));
       });
+      window.addEventListener("load", function () {
+        if (typeof window.switchTab === "function") return;
+        var html = document.documentElement.outerHTML;
+        show("DIAG: كود الصفحة الرئيسي لم يعمل. scripts=" + document.scripts.length +
+          " | htmlLen=" + html.length +
+          " | hasStamp=" + !!document.getElementById("buildStamp") +
+          " | hasAdmin=" + !!document.getElementById("tab-admin") +
+          " | endsWith=" + html.slice(-40).replace(/\s+/g, " "));
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#0F3D3E',
+            emeraldLight: '#195456',
+            sandGold: '#C59B48',
+            sandGoldLight: '#E5CFA0',
+            ivoryBg: '#FAF7F2',
+            sandSoft: '#EFE8DA',
+            inkDark: '#1E2929',
+            inkMuted: '#5C6B6B',
+            sageSoft: '#EAF2EF'
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(15, 61, 62, 0.12)',
+            card: '0 4px 18px -4px rgba(15, 61, 62, 0.08)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #FAF7F2;
+      color: #1E2929;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+    }
+    /* منع التمرير الأفقي (clip لا يكسر position: sticky بخلاف hidden) */
+    html { overflow-x: clip; width: 100%; }
+    body { overflow-x: clip; width: 100%; max-width: 100vw; }
+    #tab-form, #tab-matches, #tab-profile, #tab-admin, #tab-wali, main { max-width: 100%; min-width: 0; }
+    input, select, textarea, button { max-width: 100%; }
+    .zellige-pattern {
+      background-image: radial-gradient(rgba(197, 155, 72, 0.16) 1px, transparent 1px),
+                        radial-gradient(rgba(197, 155, 72, 0.12) 1px, #0F3D3E 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .bottom-nav-fixed {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 9999;
+      background: #ffffff;
+      border-bottom: 1px solid #EFE8DA;
+      box-shadow: 0 6px 18px rgba(15,61,62,0.10);
+      padding: 6px 8px;
+      box-sizing: border-box;
+    }
+    .wali-mode nav.bottom-nav-fixed, .wali-mode #stepProgressBox, .wali-mode #userStatusBanner, .wali-mode #feesHeaderBtn { display: none !important; }
+    .step-nav-row { display: flex !important; gap: 12px; margin: 12px 0 0; width: 100%; }
+    .step-nav-btn {
+      display: block; flex: 1; padding: 14px 16px; border-radius: 16px;
+      font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 15px;
+      border: 1px solid #0F3D3E; cursor: pointer;
+    }
+    .step-nav-next { background: #0F3D3E; color: #ffffff; }
+    .step-nav-prev { background: #ffffff; color: #0F3D3E; }
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C59B48;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-start">
+
+  <div class="w-full max-w-md sm:max-w-lg bg-ivoryBg shadow-soft flex flex-col min-h-screen relative border-x border-sandSoft/80">
+
+    <!-- الرأس العلوي -->
+    <header class="zellige-pattern text-white px-4 pt-4 pb-5 rounded-b-3xl shadow-md relative overflow-hidden">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-sandGold/20 border border-sandGold/60 flex items-center justify-center text-sandGoldLight font-extrabold text-lg">
+            ع
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">
+              العفة <span class="text-sandGoldLight font-semibold text-xs sm:text-sm">— زواج شرعي</span>
+            </h1>
+            <p class="text-[11px] text-sandGoldLight/90">وفق الضوابط الشرعية والاحترام الأسري في الجزائر</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="openFeesModal()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-sandGold/40 text-[11px] font-bold text-sandGoldLight transition">
+            الرسوم والدفع
+          </button>
+          <button type="button" onclick="sharePlatform()" title="مشاركة المنصة" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- شريط التقدم داخل الاستمارة -->
+      <div id="stepProgressBox" class="bg-black/20 rounded-2xl p-2.5 border border-white/10">
+        <div class="flex items-center justify-between text-[11px] text-sandGoldLight mb-1.5">
+          <span id="stepTitleLabel" class="font-bold">الخطوة 1 من 5: الميثاق والبيانات الأساسية</span>
+          <span id="stepPercentLabel">20%</span>
+        </div>
+        <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+          <div id="stepProgressBar" class="h-full bg-sandGold rounded-full transition-all duration-300" style="width: 20%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- شريط التنقل العلوي -->
+    <nav class="bottom-nav-fixed">
+      <div class="w-full max-w-md sm:max-w-lg mx-auto grid grid-cols-4 gap-1">
+        <button type="button" onclick="switchTab('form')" id="nav-form" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-emeraldDeep bg-ivoryBg font-bold transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span class="text-[11px]">الاستمارة</span>
+        </button>
+
+        <button type="button" onclick="switchTab('matches')" id="nav-matches" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-inkMuted hover:text-emeraldDeep font-medium transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span class="text-[11px]">التوافق</span>
+        </button>
+
+        <button type="button" onclick="switchTab('profile')" id="nav-profile" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-inkMuted hover:text-emeraldDeep font-medium transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          <span class="text-[11px]">ملفي والدفع</span>
+        </button>
+
+        <button type="button" onclick="switchTab('admin')" id="nav-admin" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-inkMuted hover:text-emeraldDeep font-medium transition relative">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span class="text-[11px]">الإدارة</span>
+          <span id="adminReqBadge" class="hidden absolute top-1 left-2 w-2 h-2 rounded-full bg-sandGold"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- تنبيه حالة الملف الحالي للمستخدم -->
+    <div id="userStatusBanner" class="hidden mx-3.5 sm:mx-5 mt-3 p-3 rounded-2xl bg-sageSoft border border-emeraldDeep/20 text-xs text-emeraldDeep flex items-center justify-between gap-2">
+      <div id="userStatusText" class="font-semibold leading-relaxed"></div>
+      <button type="button" onclick="switchTab('profile')" class="shrink-0 px-2.5 py-1 rounded-xl bg-emeraldDeep text-white text-[11px] font-bold">
+        ملفي
+      </button>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-1 px-3.5 sm:px-5 pt-4 pb-6">
+
+      <!-- 1. استمارة التوافق التفاعلية -->
+      <section id="tab-form" class="tab-panel fade-in space-y-4">
+        <form id="marriageForm" onsubmit="event.preventDefault(); submitFormFinal();" class="space-y-4">
+
+          <!-- الخطوة 1: الميثاق والبيانات الأساسية -->
+          <div class="form-step space-y-3.5" data-step="1">
+            <div class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3">
+              <div class="flex items-center gap-2 text-emeraldDeep font-extrabold text-sm">
+                <span class="w-6 h-6 rounded-full bg-emeraldDeep text-white text-xs flex items-center justify-center">1</span>
+                <h2>الميثاق الشرعي والبيانات الأساسية</h2>
+              </div>
+
+              <div class="p-3 rounded-xl bg-ivoryBg border border-sandGold/40 text-xs text-inkDark leading-relaxed space-y-1.5">
+                <p class="font-bold text-emeraldDeep">ضوابط المنصة:</p>
+                <p>• التسجيل مخصص لنية <strong>الزواج الشرعي الجاد</strong> فقط، ولا يوجد أي تواصل مباشر بين الطرفين قبل عقد الزواج الشرعي.</p>
+                <p>• يتم كل تواصل أو استفسار أو لقاء شرعي عبر <strong>ولي المرأة الشرعي</strong> وبعلم الأسرة وضوابطها.</p>
+                <p>• تُحفظ البيانات بسرية وأمانة، ويُكتفى بالرمز التعريفي في الواجهة العامة.</p>
+              </div>
+
+              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-sageSoft/60 border border-emeraldDeep/20 cursor-pointer">
+                <input type="checkbox" id="pledgeCheckbox" required class="mt-1 w-4 h-4 accent-emeraldDeep rounded" />
+                <span class="text-xs text-inkDark leading-relaxed">
+                  أقرّ بأن تسجيلي بنية <strong>الزواج الشرعي الجاد</strong>، وألتزم التزاماً تاماً بأنه لا يوجد أي تواصل مباشر بين الطرفين قبل عقد الزواج الشرعي، وأن كل استفسار أو تواصل أو لقاء شرعي يكون حصراً بين المهتم ووليّ المرأة الشرعي وبعلم الأسرة وضوابطها.
+                </span>
+              </label>
+
+              <div>
+                <label class="block text-xs font-bold text-inkDark mb-1.5">الجنس</label>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" data-gender="ذكر" onclick="selectGender('ذكر')" id="btnGenderMale"
+                    class="gender-btn py-2.5 px-3 rounded-xl border-2 border-emeraldDeep bg-emeraldDeep text-white font-bold text-xs transition">
+                    رجل (ذكر)
+                  </button>
+                  <button type="button" data-gender="أنثى" onclick="selectGender('أنثى')" id="btnGenderFemale"
+                    class="gender-btn py-2.5 px-3 rounded-xl border border-sandSoft bg-white text-inkDark font-bold text-xs hover:border-emeraldDeep/40 transition">
+                    امرأة (أنثى)
+                  </button>
+                </div>
+                <input type="hidden" id="genderInput" value="ذكر" />
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5">
+                <div>
+                  <label for="ageInput" class="block text-xs font-bold text-inkDark mb-1">العمر (سنة)</label>
+                  <input type="number" id="ageInput" min="18" max="80" value="29" required
+                    class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-sm font-bold focus:outline-none focus:border-emeraldDeep" />
+                </div>
+                <div>
+                  <label for="heightInput" class="block text-xs font-bold text-inkDark mb-1">الطول (سم)</label>
+                  <input type="number" id="heightInput" min="130" max="220" value="175"
+                    class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-sm font-bold focus:outline-none focus:border-emeraldDeep" />
+                </div>
+                <div>
+                  <label for="weightInput" class="block text-xs font-bold text-inkDark mb-1">الوزن (كغ)</label>
+                  <input type="number" id="weightInput" min="35" max="180" value="75"
+                    class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-sm font-bold focus:outline-none focus:border-emeraldDeep" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="bodyTypeInput" class="block text-xs font-bold text-inkDark mb-1">البنية الجسدية</label>
+                  <select id="bodyTypeInput" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold focus:outline-none focus:border-emeraldDeep">
+                    <option value="نحيف / رشيق">نحيف / رشيق</option>
+                    <option value="متوسط البنية" selected>متوسط البنية</option>
+                    <option value="رياضي / متناسق">رياضي / متناسق</option>
+                    <option value="ممتلئ قليلاً">ممتلئ قليلاً</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="skinToneInput" class="block text-xs font-bold text-inkDark mb-1">لون البشرة</label>
+                  <select id="skinToneInput" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold focus:outline-none focus:border-emeraldDeep">
+                    <option value="أبيض / فاتح">أبيض / فاتح</option>
+                    <option value="قمحي / حنطي" selected>قمحي / حنطي</option>
+                    <option value="أسمر / معتدل">أسمر / معتدل</option>
+                    <option value="داكن">داكن</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- الخطوة 2: الموقع والحالة الاجتماعية -->
+          <div class="form-step hidden space-y-3.5" data-step="2">
+            <div class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3">
+              <div class="flex items-center gap-2 text-emeraldDeep font-extrabold text-sm">
+                <span class="w-6 h-6 rounded-full bg-emeraldDeep text-white text-xs flex items-center justify-center">2</span>
+                <h2>الموقع والحالة الاجتماعية</h2>
+              </div>
+
+              <div>
+                <label for="currentWilayaInput" class="block text-xs font-bold text-inkDark mb-1">ولاية الإقامة الحالية</label>
+                <select id="currentWilayaInput" class="wilaya-select w-full px-3 py-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold focus:outline-none focus:border-emeraldDeep"></select>
+              </div>
+
+              <div>
+                <label for="originWilayaInput" class="block text-xs font-bold text-inkDark mb-1">الولاية الأصلية / الجذور</label>
+                <select id="originWilayaInput" class="wilaya-select w-full px-3 py-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold focus:outline-none focus:border-emeraldDeep"></select>
+              </div>
+
+              <div>
+                <label for="maritalStatusInput" class="block text-xs font-bold text-inkDark mb-1">الحالة الاجتماعية</label>
+                <select id="maritalStatusInput" onchange="togglePolyDetails()" class="w-full px-3 py-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold focus:outline-none focus:border-emeraldDeep">
+                  <option value="أعزب / عزباء (لم يسبق له الزواج)">أعزب / عزباء (لم يسبق له الزواج)</option>
+                  <option value="مطلق / مطلقة">مطلق / مطلقة</option>
+                  <option value="أرمل / أرملة">أرمل / أرملة</option>
+                  <option value="متزوج يريد التعدد" data-male-only="true">متزوج يريد التعدد</option>
+                </select>
+              </div>
+
+              <div id="polyDetailsBox" class="hidden p-3 rounded-xl bg-sandGold/10 border border-sandGold/40 space-y-2.5">
+                <p class="text-xs font-bold text-emeraldDeep">تفاصيل التعدد والشفافية الشرعية</p>
+                <div>
+                  <label for="polyWifeAwareInput" class="block text-xs font-semibold text-inkDark mb-1">موقف الأسرة / الزوجة الأولى</label>
+                  <select id="polyWifeAwareInput" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-white text-xs font-semibold">
+                    <option value="على علم وموافقة">على علم وموافقة</option>
+                    <option value="على علم وسيتم التفاهم بهدوء">على علم وسيتم التفاهم بهدوء</option>
+                    <option value="سيُصارح في الوقت المناسب وفق الضوابط">سيُصارح في الوقت المناسب وفق الضوابط</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="polyFairnessPlanInput" class="block text-xs font-semibold text-inkDark mb-1">القدرة والسكن والعدل المتوقع</label>
+                  <input type="text" id="polyFairnessPlanInput" placeholder="مثال: سكن مستقل مهيأ وقدرة مالية مستقرة وعدل بإذن الله"
+                    class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-white text-xs" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="hasChildrenInput" class="block text-xs font-bold text-inkDark mb-1">الأطفال</label>
+                  <select id="hasChildrenInput" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+                    <option value="لا يوجد أطفال">لا يوجد أطفال</option>
+                    <option value="يوجد أطفال يقيمون معي">يوجد أطفال يقيمون معي</option>
+                    <option value="يوجد أطفال لا يقيمون معي">يوجد أطفال لا يقيمون معي</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="relocationInput" class="block text-xs font-bold text-inkDark mb-1">الانتقال بعد الزواج</label>
+                  <select id="relocationInput" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+                    <option value="أفضّل البقاء في ولايتي">أفضّل البقاء في ولايتي</option>
+                    <option value="أقبل الانتقال لولاية أخرى مناسبة">أقبل الانتقال لولاية أخرى مناسبة</option>
+                    <option value="مرن حسب التوافق والظروف">مرن حسب التوافق والظروف</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- الخطوة 3: الدراسة والعمل والسكن والالتزام -->
+          <div class="form-step hidden space-y-3.5" data-step="3">
+            <div class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3">
+              <div class="flex items-center gap-2 text-emeraldDeep font-extrabold text-sm">
+                <span class="w-6 h-6 rounded-full bg-emeraldDeep text-white text-xs flex items-center justify-center">3</span>
+                <h2>الدراسة والعمل والسكن والالتزام</h2>
+              </div>
+
+              <div>
+                <label for="educationInput" class="block text-xs font-bold text-inkDark mb-1">المستوى الدراسي</label>
+                <select id="educationInput" class="w-full px-3 py-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+                  <option value="ثانوي أو تكوين مهني">ثانوي أو تكوين مهني</option>
+                  <option value="جامعي (ليسانس / ماستر / مهندس)" selected>جامعي (ليسانس / ماستر / مهندس)</option>
+                  <option value="دراسات عليا (ماجستير / دكتوراه)">دراسات عليا (ماجستير / دكتوراه)</option>
+                  <option value="علوم شرعية / حفظ القرآن">علوم شرعية / حفظ القرآن</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="professionInput" class="block text-xs font-bold text-inkDark mb-1">المهنة / المجال الوظيفي</label>
+                <input type="text" id="professionInput" required placeholder="مثال: أستاذ، مهندس، طبيب، موظف، تاجر، حرفي..."
+                  class="w-full px-3 py-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold focus:outline-none focus:border-emeraldDeep" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="housingTypeInput" class="block text-xs font-bold text-inkDark mb-1">وضع السكن</label>
+                  <select id="housingTypeInput" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+                    <option value="سكن مستقل ملك">سكن مستقل ملك</option>
+                    <option value="سكن مستقل كراء">سكن مستقل كراء</option>
+                    <option value="سكن عائلي مع إمكانية الاستقلال">سكن عائلي مع إمكانية الاستقلال</option>
+                    <option value="مع الأسرة">مع الأسرة</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="workStanceInput" class="block text-xs font-bold text-inkDark mb-1">العمل بعد الزواج</label>
+                  <select id="workStanceInput" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+                    <option value="عمل في بيئة محترمة ومناسبة">عمل في بيئة محترمة ومناسبة</option>
+                    <option value="تفرغ للبيت والأسرة">تفرغ للبيت والأسرة</option>
+                    <option value="مشروع خاص أو عمل عن بُعد">مشروع خاص أو عمل عن بُعد</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="religiosityInput" class="block text-xs font-bold text-inkDark mb-1">الالتزام الديني والخلقي</label>
+                <select id="religiosityInput" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+                  <option value="محافظ على الفرائض وأسعى للتحسن المستمر">محافظ على الفرائض وأسعى للتحسن المستمر</option>
+                  <option value="ملتزم ومهتم بالعلم والصحبة الصالحة">ملتزم ومهتم بالعلم والصحبة الصالحة</option>
+                  <option value="معتدل وهادئ الطباع">معتدل وهادئ الطباع</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- الخطوة 4: النبذة الشخصية والقيم -->
+          <div class="form-step hidden space-y-3.5" data-step="4">
+            <div class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3">
+              <div class="flex items-center gap-2 text-emeraldDeep font-extrabold text-sm">
+                <span class="w-6 h-6 rounded-full bg-emeraldDeep text-white text-xs flex items-center justify-center">4</span>
+                <h2>النبذة الشخصية والقيم</h2>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-inkDark mb-1.5">أبرز القيم والأولويات (اختر ما يعبّر عنك)</label>
+                <div id="valuesChipsContainer" class="flex flex-wrap gap-1.5"></div>
+              </div>
+
+              <div>
+                <label for="bioAboutInput" class="block text-xs font-bold text-inkDark mb-1">نبذة مختصرة عن شخصيتك وطباعك</label>
+                <textarea id="bioAboutInput" rows="2" placeholder="مثال: هادئ، صادق، أقدّر الحوار الأسري والسكينة..."
+                  class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs focus:outline-none focus:border-emeraldDeep"></textarea>
+              </div>
+
+              <div>
+                <label for="bioVisionInput" class="block text-xs font-bold text-inkDark mb-1">تصوّرك للحياة الزوجية والأسرة</label>
+                <textarea id="bioVisionInput" rows="2" placeholder="مثال: بناء بيت قائم على المودة والرحمة والتفاهم..."
+                  class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs focus:outline-none focus:border-emeraldDeep"></textarea>
+              </div>
+
+              <div>
+                <label for="bioPartnerInput" class="block text-xs font-bold text-inkDark mb-1">الصفات الأساسية التي ترجوها في الشريك</label>
+                <textarea id="bioPartnerInput" rows="2" placeholder="مثال: حسن الخلق، الجدّية، احترام الأسرة..."
+                  class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs focus:outline-none focus:border-emeraldDeep"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- الخطوة 5: معايير الطرف الآخر والإرسال -->
+          <div class="form-step hidden space-y-3.5" data-step="5">
+            <div class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3">
+              <div class="flex items-center gap-2 text-emeraldDeep font-extrabold text-sm">
+                <span class="w-6 h-6 rounded-full bg-emeraldDeep text-white text-xs flex items-center justify-center">5</span>
+                <h2>معايير الطرف الآخر والإرسال</h2>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="prefMinAgeInput" class="block text-xs font-bold text-inkDark mb-1">أدنى عمر مرغوب</label>
+                  <input type="number" id="prefMinAgeInput" min="18" max="80" value="22"
+                    class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold" />
+                </div>
+                <div>
+                  <label for="prefMaxAgeInput" class="block text-xs font-bold text-inkDark mb-1">أقصى عمر مرغوب</label>
+                  <input type="number" id="prefMaxAgeInput" min="18" max="85" value="38"
+                    class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold" />
+                </div>
+              </div>
+
+              <div>
+                <label for="prefMaritalInput" class="block text-xs font-bold text-inkDark mb-1">الحالة الاجتماعية المفضلة للطرف الآخر</label>
+                <select id="prefMaritalInput" class="w-full px-3 py-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+                  <option value="أي حالة مناسبة">أي حالة مناسبة</option>
+                  <option value="غير متزوج حالياً (أعزب / مطلق / أرمل)">غير متزوج حالياً (أعزب / مطلق / أرمل)</option>
+                  <option value="أعزب / عزباء (لم يسبق له الزواج)">أعزب / عزباء (لم يسبق له الزواج)</option>
+                  <option value="مطلق / مطلقة">مطلق / مطلقة</option>
+                  <option value="أرمل / أرملة">أرمل / أرملة</option>
+                </select>
+              </div>
+
+              <div id="formFeeNotice" class="p-3 rounded-xl bg-ivoryBg border border-sandGold/40 text-xs text-inkDark leading-relaxed"></div>
+
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold cursor-pointer">
+                  <input type="checkbox" id="sendTelegramCheck" checked class="w-4 h-4 accent-emeraldDeep" />
+                  <span>إرسال لتيليغرام</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold cursor-pointer">
+                  <input type="checkbox" id="sendWhatsAppCheck" class="w-4 h-4 accent-emeraldDeep" />
+                  <span>فتح واتساب أعمال</span>
+                </label>
+              </div>
+
+              <button type="submit" id="submitFormBtn" class="w-full py-3.5 px-4 rounded-2xl bg-emeraldDeep text-white font-extrabold text-sm shadow-md hover:bg-emeraldLight transition">
+                حفظ الملف وإرساله للمراجعة
+              </button>
+
+              <div id="postSubmitActions" class="hidden pt-2 space-y-2 border-t border-sandSoft">
+                <p id="generatedCodeBox" class="text-xs font-bold text-emeraldDeep bg-sageSoft p-2.5 rounded-xl text-center"></p>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="sendCurrentProfileToTelegram()" class="py-2.5 px-3 rounded-xl bg-[#0088cc] text-white font-bold text-xs hover:opacity-95 transition">
+                    إرسال عبر تيليغرام
+                  </button>
+                  <button type="button" onclick="sendCurrentProfileToWhatsApp()" class="py-2.5 px-3 rounded-xl bg-[#128C7E] text-white font-bold text-xs hover:opacity-95 transition">
+                    إرسال لواتساب أعمال
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- أزرار التنقل بين الخطوات -->
+          <div id="stepNavButtons" class="step-nav-row">
+            <button type="button" id="prevStepBtn" onclick="changeStep(-1)" class="step-nav-btn step-nav-prev" style="display:none">
+              السابق
+            </button>
+            <button type="button" id="nextStepBtn" onclick="changeStep(1)" class="step-nav-btn step-nav-next">
+              التالي
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 2. التوافق والملفات المقترحة -->
+      <section id="tab-matches" class="tab-panel hidden fade-in space-y-3.5">
+        <div class="bg-white rounded-2xl p-3.5 shadow-card border border-sandSoft space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-emeraldDeep">الملفات والتوافق الشرعي</h2>
+            <button type="button" onclick="syncFromCloud(true)" class="text-xs font-bold text-sandGold hover:underline">
+              تحديث القائمة
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <select id="filterWilaya" onchange="renderMatches()" class="px-2.5 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+              <option value="">كل الولايات</option>
+            </select>
+            <select id="filterMarital" onchange="renderMatches()" class="px-2.5 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+              <option value="">كل الحالات الاجتماعية</option>
+              <option value="أعزب / عزباء">أعزب / عزباء</option>
+              <option value="مطلق / مطلقة">مطلق / مطلقة</option>
+              <option value="أرمل / أرملة">أرمل / أرملة</option>
+              <option value="متزوج يريد التعدد">متزوج يريد التعدد</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <select id="filterChildren" onchange="renderMatches()" class="px-2.5 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+              <option value="">الأطفال (الكل)</option>
+              <option value="لا يوجد أطفال">لا يوجد أطفال</option>
+              <option value="يوجد أطفال">يوجد أطفال</option>
+            </select>
+            <select id="filterHousing" onchange="renderMatches()" class="px-2.5 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-semibold">
+              <option value="">السكن (الكل)</option>
+              <option value="مستقل">سكن مستقل</option>
+              <option value="عائلي">سكن عائلي</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-2.5 rounded-xl bg-sandGold/10 border border-sandGold/30 text-[11px] text-inkDark leading-relaxed">
+          <strong>ميثاق الأمانة والسرية:</strong> الملفات المعروضة أمانة شرعية ولا يجوز تصويرها أو نشرها خارج إطار الجدية. التواصل يكون عبر الولي حصراً.
+        </div>
+
+        <div id="matchesList" class="space-y-3"></div>
+      </section>
+
+      <!-- 3. ملفي والرسوم والدفع -->
+      <section id="tab-profile" class="tab-panel hidden fade-in space-y-3.5">
+        <div id="myProfileCard" class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3"></div>
+
+        <div id="myRequestsCard" class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3"></div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3">
+          <h3 class="text-sm font-extrabold text-emeraldDeep">باقات ورسوم الاعتماد والوساطة الشرعية</h3>
+          <div id="feesBreakdownBox" class="space-y-2 text-xs text-inkDark"></div>
+          <div class="p-3 rounded-xl bg-ivoryBg border border-sandSoft text-xs space-y-1">
+            <p class="font-bold text-emeraldDeep">بيانات الدفع (BaridiMob / CCP):</p>
+            <p>رقم الحساب / RIP: <strong id="displayRipText" class="select-all">00799999000845446968</strong></p>
+            <p>الحساب الجاري (CCP): <strong id="displayCcpText" class="select-all" dir="ltr">08454469/68</strong></p>
+            <p>الاسم: <strong id="displayAccountName">مصطفى — منصة العفة</strong></p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="sendCurrentProfileToTelegram()" class="py-2.5 px-3 rounded-xl bg-[#0088cc] text-white font-bold text-xs">
+              إرسال ملفي لتيليغرام
+            </button>
+            <button type="button" onclick="sendCurrentProfileToWhatsApp()" class="py-2.5 px-3 rounded-xl bg-[#128C7E] text-white font-bold text-xs">
+              إرسال لواتساب أعمال
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- صفحة الولي (تظهر فقط عند فتح الرابط الخاص) -->
+      <section id="tab-wali" class="tab-panel hidden fade-in space-y-3.5">
+        <div class="zellige-pattern text-white rounded-2xl p-4 space-y-1">
+          <h2 class="text-base font-extrabold">صفحة الولي</h2>
+          <p class="text-[11px] text-sandGoldLight leading-relaxed">هذه الصفحة خاصة بوليّ المرأة. تصلك هنا الطلبات التي راجعتها الإدارة وأحالتها إليك، ولك القبول أو الاعتذار. لا تشارك هذا الرابط مع أحد.</p>
+        </div>
+        <div id="waliBody" class="space-y-3"></div>
+      </section>
+
+      <!-- 4. لوحة الإدارة -->
+      <section id="tab-admin" class="tab-panel hidden fade-in space-y-3.5">
+        <div id="adminLoginBox" class="bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3">
+          <h2 class="text-sm font-extrabold text-emeraldDeep">دخول لوحة الإدارة</h2>
+          <p class="text-xs text-inkMuted">مخصصة للإدارة المعتمدة لمراجعة الملفات وطلبات التواصل وضبط الربط.</p>
+          <input type="email" id="adminEmailInput" dir="ltr" autocomplete="username" placeholder="البريد الإلكتروني"
+            class="w-full px-3 py-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold" />
+          <input type="password" id="adminPassInput" dir="ltr" autocomplete="current-password" placeholder="كلمة المرور"
+            class="w-full px-3 py-2.5 rounded-xl border border-sandSoft bg-ivoryBg text-xs font-bold" />
+          <p id="adminModeNote" class="text-[11px] font-semibold"></p>
+          <button type="button" onclick="testServer()" class="text-[11px] font-bold text-sandGold underline text-right">اختبار الاتصال بالخادم</button>
+          <p id="serverTestMsg" class="text-[11px] font-semibold text-inkMuted"></p>
+          <p id="adminLoginMsg" class="text-xs text-red-600 font-semibold hidden"></p>
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" onclick="loginAdmin()" class="flex-1 py-2.5 px-4 rounded-xl bg-emeraldDeep text-white font-bold text-xs">
+              دخول
+            </button>
+            <button type="button" onclick="openRecoveryModal()" class="py-2.5 px-3 rounded-xl border border-sandSoft text-xs font-bold text-emeraldDeep">
+              نسيت كلمة المرور؟
+            </button>
+          </div>
+        </div>
+
+        <div id="adminDashboardBox" class="hidden space-y-3.5">
+          <div class="bg-white rounded-2xl p-3.5 shadow-card border border-sandSoft flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold text-emeraldDeep">لوحة المتابعة والإدارة</h2>
+              <p id="adminStatsText" class="text-[11px] text-inkMuted"></p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="syncFromCloud(true)" class="px-2.5 py-1.5 rounded-xl bg-sageSoft text-emeraldDeep text-xs font-bold">
+                مزامنة
+              </button>
+              <button type="button" onclick="logoutAdmin()" class="px-2.5 py-1.5 rounded-xl bg-red-50 text-red-700 text-xs font-bold">
+                خروج
+              </button>
+            </div>
+          </div>
+
+          <!-- تبويبات فرعية داخل الإدارة -->
+          <div class="grid grid-cols-3 gap-1.5 bg-sandSoft/60 p-1 rounded-2xl text-xs font-bold">
+            <button type="button" onclick="switchAdminSubtab('profiles')" id="subtab-profiles" class="admin-subtab py-2 rounded-xl bg-white text-emeraldDeep shadow-xs">
+              الملفات
+            </button>
+            <button type="button" onclick="switchAdminSubtab('requests')" id="subtab-requests" class="admin-subtab py-2 rounded-xl text-inkMuted">
+              الطلبات
+            </button>
+            <button type="button" onclick="switchAdminSubtab('settings')" id="subtab-settings" class="admin-subtab py-2 rounded-xl text-inkMuted">
+              الربط والنسخ
+            </button>
+          </div>
+
+          <div id="adminSubtab-profiles" class="admin-subpanel space-y-2.5"></div>
+          <div id="adminSubtab-requests" class="admin-subpanel hidden space-y-2.5"></div>
+          <div id="adminSubtab-settings" class="admin-subpanel hidden bg-white rounded-2xl p-4 shadow-card border border-sandSoft space-y-3">
+            <h3 class="text-xs font-extrabold text-emeraldDeep">إعدادات Google Sheets وتيليغرام وواتساب أعمال</h3>
+            <div>
+              <label class="block text-[11px] font-bold mb-1">رابط Google Apps Script Web App</label>
+              <input type="url" id="cfgScriptUrl" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold mb-1">معرّف تيليغرام (@username)</label>
+                <input type="text" id="cfgTelegramUser" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold mb-1">رقم واتساب أعمال</label>
+                <input type="text" id="cfgWhatsAppPhone" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold mb-1">رسوم اعتماد ملف رجل (دج)</label>
+                <input type="number" id="cfgMaleFee" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold mb-1">رسوم اعتماد ملف امرأة (دج)</label>
+                <input type="number" id="cfgFemaleFee" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold mb-1">رسوم الوساطة والتنسيق مع الولي (دج)</label>
+              <input type="number" id="cfgMediationFee" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold mb-1">رقم RIP</label>
+                <input type="text" id="cfgRipNumber" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold mb-1">الحساب الجاري CCP</label>
+                <input type="text" id="cfgCcpNumber" dir="ltr" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold mb-1">اسم صاحب الحساب</label>
+                <input type="text" id="cfgAccountName" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-ivoryBg text-xs" />
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-sandGold/10 border border-sandGold/40 space-y-2">
+              <p class="text-[11px] font-extrabold text-emeraldDeep">تغيير بيانات الدخول</p>
+              <input type="password" id="credCurrentPass" dir="ltr" placeholder="كلمة المرور الحالية" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-white text-xs" />
+              <input type="email" id="credNewEmail" dir="ltr" placeholder="البريد الجديد" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-white text-xs" />
+              <input type="password" id="credNewPass" dir="ltr" placeholder="كلمة المرور الجديدة (8 أحرف فأكثر)" class="w-full px-3 py-2 rounded-xl border border-sandSoft bg-white text-xs" />
+              <button type="button" onclick="changeAdminCredentials()" class="w-full py-2 px-4 rounded-xl bg-emeraldDeep text-white font-bold text-xs">تحديث بيانات الدخول</button>
+            </div>
+            <button type="button" onclick="saveAdminSettings()" class="w-full py-2.5 px-4 rounded-xl bg-emeraldDeep text-white font-bold text-xs">
+              حفظ الإعدادات
+            </button>
+          </div>
+        </div>
+      </section>
+
+<p id="buildStamp" class="text-center text-[10px] text-inkMuted pt-2" dir="ltr">build 2026-12-16 · r10</p>
+
+    </main>
+
+
+    <!-- نافذة حوار مخصصة (بديل آمن لـ alert و confirm) -->
+    <div id="modalOverlay" class="fixed inset-0 bg-inkDark/60 backdrop-blur-xs z-[10000] hidden items-end sm:items-center justify-center p-3">
+      <div id="modalCard" class="w-full max-w-md bg-white rounded-3xl p-4 sm:p-5 shadow-xl border border-sandSoft space-y-3 max-h-[85vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-sandSoft pb-2.5">
+          <h3 id="modalTitle" class="text-sm font-extrabold text-emeraldDeep"></h3>
+          <button type="button" onclick="closeModal()" class="text-xs font-bold text-inkMuted hover:text-inkDark px-2 py-1 rounded-lg bg-ivoryBg">
+            إغلاق
+          </button>
+        </div>
+        <div id="modalBody" class="text-xs text-inkDark space-y-2.5"></div>
+      </div>
+    </div>
+
+    <!-- إشعار خفيف (Toast) -->
+    <div id="toastBox" class="fixed top-4 left-1/2 -translate-x-1/2 z-[10001] hidden px-4 py-2.5 rounded-2xl bg-emeraldDeep text-white text-xs font-bold shadow-lg border border-sandGold/50 max-w-xs text-center"></div>
+
+  </div>
+  <script src="app-1.js?v=r10"></script>
+  <script src="app-2.js?v=r10"></script>
+  <script src="app-3.js?v=r10"></script>
+
+</body>
+</html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العفة — منصة الزواج الشرعي في الجزائر</title>
+  <meta http-equiv="Cache-Control" content="no-cache, must-revalidate" />
+    <script>
+    // لافتة أخطاء دائمة: تلتقط أي عطل (حتى أخطاء الصيغة) وتعرضه على الشاشة
+    (function () {
+      function show(msg) {
+        try {
+          var b = document.getElementById("__errBanner");
+          if (!b) {
+            b = document.createElement("div");
+            b.id = "__errBanner";
+            b.setAttribute("style", "position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#7f1d1d;color:#fff;font:12px/1.5 sans-serif;padding:8px 12px;direction:ltr;text-align:left;max-height:35vh;overflow:auto;white-space:pre-wrap");
+            (document.body || document.documentElement).appendChild(b);
+          }
+          b.textContent = (b.textContent ? b.textContent + "\n" : "ERR: ") + msg;
+        } catch (e) {}
+      }
+      window.__showErr = show;
+      window.addEventListener("error", function (e) {
+        if (e && e.message && /tailwind is not defined/i.test(e.message)) return;
+        show((e.message || "error") + (e.lineno ? " (line " + e.lineno + ")" : ""));
+      });
+      window.addEventListener("unhandledrejection", function (e) {
+        show("Promise: " + ((e.reason && e.reason.message) || e.reason));
+      });
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
