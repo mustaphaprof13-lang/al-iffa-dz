@@ -792,9 +792,7 @@ const VALUES_OPTIONS = [
 "الصدق والأمانة", "السكينة والهدوء", "برّ الوالدين", "التفاهم والحوار",
 "الجدّية والالتزام", "التعاون الأسري", "الستر والحياء", "القناعة"
 ];
-
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxB43867Cc4IchSseEWcGufE2u1q-tyoCHC98IGRfx9c4VoxW-z3IrsTRHalMefmOt7/exec"; // رابط Apps Script
-
+const APPS_SCRIPT_URL = ""; // ضع هنا رابط نشر Apps Script بعد إعداد المشروع
 
 let adminSession = null;
 const DEFAULT_SETTINGS = {
@@ -1869,6 +1867,8 @@ return;
 }
 adminSession = r.session;
 isAdminLoggedIn = true;
+const adminNav = document.getElementById("nav-admin");
+if (adminNav) adminNav.classList.remove("hidden");
 const loaded = await loadAdminFromServer();
 if (!loaded) { adminSession = null; isAdminLoggedIn = false; fail("تم التحقق من الدخول لكن تعذّر تحميل بيانات الإدارة"); return; }
 }
@@ -1897,6 +1897,8 @@ function logoutAdmin(silent) {
 if (adminSession) { apiCall({ type: "admin_logout", session: adminSession }); }
 adminSession = null;
 isAdminLoggedIn = false;
+const adminNav = document.getElementById("nav-admin");
+if (adminNav) adminNav.classList.add("hidden");
 document.getElementById("adminPassInput").value = "";
 document.getElementById("adminDashboardBox").classList.add("hidden");
 document.getElementById("adminLoginBox").classList.remove("hidden");
@@ -2057,7 +2059,8 @@ panel.classList.toggle("hidden", panel.id !== "tab-" + tabName);
 });
 document.querySelectorAll(".nav-btn").forEach(btn => {
 const active = btn.id === "nav-" + tabName;
-btn.className = `nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition ${active ? "text-emeraldDeep bg-ivoryBg font-bold" : "text-inkMuted hover:text-emeraldDeep font-medium"}`;
+const isAdminNav = btn.id === "nav-admin";
+btn.className = `nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition ${active ? "text-emeraldDeep bg-ivoryBg font-bold" : "text-inkMuted hover:text-emeraldDeep font-medium"}${isAdminNav && !isAdminLoggedIn ? " hidden" : ""}`;
 });
 document.getElementById("stepProgressBox").classList.toggle("hidden", tabName !== "form");
 if (tabName === "matches") renderMatches();
@@ -2068,8 +2071,6 @@ renderMyRequests();
 refreshMyRequests(false);
 }
 if (tabName === "admin") {
-const adminBtn = document.getElementById("nav-admin");
-if (adminBtn) adminBtn.classList.remove("hidden");
 updateAdminBadge();
 const note = document.getElementById("adminModeNote");
 if (note) {
@@ -2086,7 +2087,6 @@ function revealAdminIfRequested() {
 const params = new URLSearchParams(location.search);
 if (location.hash === "#admin" || params.get("admin") === "1") {
 const adminBtn = document.getElementById("nav-admin");
-if (adminBtn) adminBtn.classList.remove("hidden");
 if (location.hash === "#admin" && typeof switchTab === "function") {
 switchTab("admin");
 }
