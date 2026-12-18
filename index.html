@@ -496,13 +496,14 @@ class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs fo
 </div>
 <div id="formSummaryPreview" class="p-3 rounded-xl bg-sageSoft/60 border border-emeraldDeep/20 text-xs text-inkDark space-y-1"></div>
 <div id="formFeeNotice" class="p-3 rounded-xl bg-ivoryBg border border-[#DCE5E0] text-xs text-inkDark leading-relaxed"></div>
+<p class="text-[10px] leading-relaxed text-inkMuted">اختياري: عند تحديد أحد الخيارين ستُفتح خدمة خارجية برسالة تتضمن بيانات ملفك؛ اتركهما دون تحديد إذا رغبت في إبقاء بياناتك داخل المنصة فقط.</p>
 <div class="grid grid-cols-2 gap-2 pt-1">
 <label class="flex items-center gap-2 p-2.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs font-semibold cursor-pointer">
-<input type="checkbox" id="sendTelegramCheck" checked class="w-4 h-4 accent-emeraldDeep" />
+<input type="checkbox" id="sendTelegramCheck" class="w-4 h-4 accent-emeraldDeep" />
 <span>إرسال لتيليغرام</span>
 </label>
 <label class="flex items-center gap-2 p-2.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs font-semibold cursor-pointer">
-<input type="checkbox" id="sendWhatsAppCheck" checked class="w-4 h-4 accent-emeraldDeep" />
+<input type="checkbox" id="sendWhatsAppCheck" class="w-4 h-4 accent-emeraldDeep" />
 <span>فتح واتساب أعمال</span>
 </label>
 </div>
@@ -791,8 +792,8 @@ const VALUES_OPTIONS = [
 "الصدق والأمانة", "السكينة والهدوء", "برّ الوالدين", "التفاهم والحوار",
 "الجدّية والالتزام", "التعاون الأسري", "الستر والحياء", "القناعة"
 ];
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxB43867Cc4IchSseEWcGufE2u1q-tyoCHC98IGRfx9c4VoxW-z3IrsTRHalMefmOt7/exec";
-const CLOUD_TOKEN = "IFFA_DZ_SECRET_2026";
+const APPS_SCRIPT_URL = ""; // ضع هنا رابط نشر Apps Script بعد إعداد المشروع
+
 let adminSession = null;
 const DEFAULT_SETTINGS = {
 scriptUrl: "",
@@ -805,71 +806,6 @@ ripNumber: "00799999000845446968",
 ccpNumber: "08454469/68",
 accountName: "مصطفى — منصة العفة"
 };
-const SAMPLE_PROFILES = [
-{
-code: "DZ-4102",
-gender: "أنثى",
-age: 26,
-currentWilaya: "16 - الجزائر العاصمة",
-originWilaya: "16 - الجزائر العاصمة",
-maritalStatus: "أعزب / عزباء (لم يسبق له الزواج)",
-hasChildren: "لا يوجد أطفال",
-education: "جامعي (ليسانس / ماستر / مهندس)",
-profession: "محاسبة ومالية",
-housingType: "مع الأسرة",
-workStance: "عمل في بيئة محترمة ومناسبة",
-relocation: "مرن حسب التوافق والظروف",
-religiosity: "محافظ على الفرائض وأسعى للتحسن المستمر",
-bioAbout: "هادئة، متزنة، أحب القراءة وتنظيم الوقت.",
-bioVision: "أسرة يسودها الاحترام والسكينة والتفاهم.",
-bioPartner: "صادق، صاحب خلق ومسؤولية، يقدّر الحياة الأسرية.",
-values: ["الصدق والأمانة", "السكينة والهدوء", "برّ الوالدين"],
-status: "معتمد",
-paymentRef: "مؤكد"
-},
-{
-code: "DZ-5218",
-gender: "ذكر",
-age: 31,
-currentWilaya: "31 - وهران",
-originWilaya: "13 - تلمسان",
-maritalStatus: "أعزب / عزباء (لم يسبق له الزواج)",
-hasChildren: "لا يوجد أطفال",
-education: "جامعي (ليسانس / ماستر / مهندس)",
-profession: "مهندس شبكات",
-housingType: "سكن مستقل كراء",
-workStance: "عمل في بيئة محترمة ومناسبة",
-relocation: "أفضّل البقاء في ولايتي",
-religiosity: "ملتزم ومهتم بالعلم والصحبة الصالحة",
-bioAbout: "عملي، صبور، وأميل للوضوح والهدوء.",
-bioVision: "شراكة قائمة على المودة والاحترام المتبادل.",
-bioPartner: "ذات دين وخلق، تحب الاستقرار وبناء أسرة مطمئنة.",
-values: ["الجدّية والالتزام", "التفاهم والحوار", "الستر والحياء"],
-status: "معتمد",
-paymentRef: "مؤكد"
-},
-{
-code: "DZ-6389",
-gender: "أنثى",
-age: 29,
-currentWilaya: "25 - قسنطينة",
-originWilaya: "19 - سطيف",
-maritalStatus: "مطلق / مطلقة",
-hasChildren: "لا يوجد أطفال",
-education: "دراسات عليا (ماجستير / دكتوراه)",
-profession: "أستاذة تعليم ثانوي",
-housingType: "سكن عائلي مع إمكانية الاستقلال",
-workStance: "عمل في بيئة محترمة ومناسبة",
-relocation: "مرن حسب التوافق والظروف",
-religiosity: "محافظ على الفرائض وأسعى للتحسن المستمر",
-bioAbout: "واضحة، حنونة، أقدّر الكلمة الطيبة والاحترام.",
-bioVision: "بداية جديدة مستقرة على أسس شرعية راسخة.",
-bioPartner: "ناضج عاطفياً وفكرياً، يحترم المرأة والأسرة.",
-values: ["التفاهم والحوار", "القناعة", "الصدق والأمانة"],
-status: "معتمد",
-paymentRef: "مؤكد"
-}
-];
 let currentStep = 1;
 const totalSteps = 5;
 let selectedValues = ["الصدق والأمانة", "التفاهم والحوار"];
@@ -886,14 +822,12 @@ return { ...DEFAULT_SETTINGS };
 }
 function getProfiles() {
 try {
-const saved = JSON.parse(localStorage.getItem("iffa_dz_profiles") || "null");
-if (Array.isArray(saved) && saved.length > 0) return saved;
-} catch (e) {}
-localStorage.setItem("iffa_dz_profiles", JSON.stringify(SAMPLE_PROFILES));
-return [...SAMPLE_PROFILES];
+const saved = JSON.parse(localStorage.getItem("iffa_dz_profiles") || "[]");
+return Array.isArray(saved) ? saved.filter(p => !["DZ-4102", "DZ-5218", "DZ-6389"].includes(String(p && p.code || ""))) : [];
+} catch (e) { return []; }
 }
 function saveProfiles(list) {
-localStorage.setItem("iffa_dz_profiles", JSON.stringify(list));
+localStorage.setItem("iffa_dz_profiles", JSON.stringify(Array.isArray(list) ? list : []));
 }
 function getRequests() {
 try {
@@ -1218,7 +1152,7 @@ const polyNote = (gender === "ذكر" && maritalStatus === "متزوج يريد 
 : "";
 let prev = lastSubmittedProfile;
 if (!prev) { try { prev = JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null"); } catch (e) {} }
-const code = prev && prev.code ? prev.code : "DZ-" + Math.floor(1000 + Math.random() * 9000);
+const code = prev && prev.code ? prev.code : "";
 const guardianKey = (prev && prev.guardianKey) || randomKey();
 const ownerKey = (prev && prev.ownerKey) || (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, "") : (Math.random().toString(36).slice(2) + Date.now().toString(36) + Math.random().toString(36).slice(2)).padEnd(24, "x"));
 const guardianSummary = getGuardianSummaryText(gender);
@@ -1302,43 +1236,42 @@ renderMatches();
 }
 async function submitFormFinal() {
 if (!validateStep(1) || !validateStep(3) || !validateStep(4)) return;
+if (!getScriptUrl()) { showToast("التسجيل متوقف مؤقتاً: يجب ربط المنصة بخادم Google Apps Script أولاً"); return; }
 const cdErr = checkSubmissionCooldown();
 if (cdErr) { showToast(cdErr); return; }
 const profile = buildProfileObject();
 profile.seriousnessIntent = document.getElementById("seriousnessIntentInput") ? document.getElementById("seriousnessIntentInput").value : "";
-initAntiSpamChallenge();
+const box = document.getElementById("generatedCodeBox");
+box.textContent = "جارٍ إرسال ملفك بأمان إلى الخادم...";
+const submitBtn = document.getElementById("submitFormBtn");
+if (submitBtn) submitBtn.disabled = true;
+try {
+const r = await sendToCloud("profile", profile);
+if (!r || !r.ok || !r.code) {
+box.textContent = "لم يتم حفظ الملف. تحقق من الاتصال بالخادم ثم أعد المحاولة.";
+showToast(r && r.error === "duplicate" ? "يوجد ملف سابق بهذا الرمز؛ حدّث الصفحة وحاول مجدداً" : "تعذّر الحفظ على الخادم؛ لم تُحفظ بياناتك محلياً كبديل مضلل");
+return;
+}
+profile.code = r.code;
+profile.status = r.status || "قيد المراجعة";
+profile.paymentRef = "بانتظار التأكيد";
 lastSubmittedProfile = profile;
 storeProfileLocally(profile);
-const box = document.getElementById("generatedCodeBox");
-box.textContent = `تم حفظ ملفك بنجاح — رمزك التعريفي: ${profile.code}`;
+box.textContent = `تم استلام ملفك على الخادم — رمزك التعريفي: ${profile.code}`;
 document.getElementById("postSubmitActions").classList.remove("hidden");
 refreshAfterProfile();
-let msg = formatProfileMessage(profile);
-const r = await sendToCloud("profile", { ...profile, telegramMessage: msg });
-if (r && r.ok && r.code && r.code !== profile.code) {
-saveProfiles(getProfiles().filter(x => x.code !== profile.code));
-profile.code = r.code;
-storeProfileLocally(profile);
-box.textContent = `تم حفظ ملفك بنجاح — رمزك التعريفي: ${profile.code}`;
-refreshAfterProfile();
-msg = formatProfileMessage(profile);
-}
-const wantTg = document.getElementById("sendTelegramCheck").checked;
-const wantWa = document.getElementById("sendWhatsAppCheck").checked;
-if (wantTg && wantWa) {
-openTelegramShare(msg);
-setTimeout(() => openWhatsAppShare(msg), 500);
-} else if (wantTg) {
-openTelegramShare(msg);
-} else if (wantWa) {
-openWhatsAppShare(msg);
-}
-if (getScriptUrl() && !(r && r.ok)) {
-showToast("تم الحفظ محلياً وفتح قنوات الإرسال؛ تعذّرت المزامنة مع الخادم");
-} else {
+const wantTg = document.getElementById("sendTelegramCheck")?.checked;
+const wantWa = document.getElementById("sendWhatsAppCheck")?.checked;
+const shareMessage = formatProfileMessage(profile);
+if (wantTg && wantWa) { openTelegramShare(shareMessage); setTimeout(() => openWhatsAppShare(shareMessage), 500); }
+else if (wantTg) openTelegramShare(shareMessage);
+else if (wantWa) openWhatsAppShare(shareMessage);
 try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (e) {}
-showToast("تم حفظ ملفك وإرساله للمراجعة بنجاح");
-}
+showToast("تم حفظ ملفك على قاعدة البيانات وإرساله للمراجعة");
+} catch (e) {
+box.textContent = "تعذّر الاتصال بالخادم. لم يتم تأكيد التسجيل.";
+showToast("فشل الاتصال؛ أعد المحاولة لاحقاً");
+} finally { if (submitBtn) submitBtn.disabled = false; }
 }
 function sendCurrentProfileToTelegram() {
 const p = lastSubmittedProfile || JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null") || buildProfileObject();
@@ -1373,7 +1306,7 @@ try {
 const res = await fetch(url, {
 method: "POST",
 headers: { "Content-Type": "text/plain;charset=utf-8" },
-body: JSON.stringify({ token: CLOUD_TOKEN, ...payload }),
+body: JSON.stringify(payload),
 signal: ctl ? ctl.signal : undefined
 });
 const txt = await res.text();
@@ -1393,7 +1326,7 @@ out.textContent = "جارٍ اختبار الاتصال...";
 const url = getScriptUrl();
 if (!url) { out.textContent = "لا يوجد رابط خادم في الصفحة."; return; }
 try {
-const res = await fetch(url + "?action=list&token=" + CLOUD_TOKEN);
+const res = await fetch(url + "?action=list");
 const txt = await res.text();
 let j = null; try { j = JSON.parse(txt); } catch (e) {}
 if (j && j.ok) { out.className = "text-[11px] font-semibold text-emeraldDeep"; out.textContent = "✅ الخادم يعمل (قراءة ناجحة)."; }
@@ -1417,7 +1350,7 @@ updateFeeNotices();
 async function syncFromCloud(notify = false) {
 const url = getScriptUrl();
 if (!url) {
-if (notify) showToast("تم تحديث القائمة المحلية");
+if (notify) showToast("اربط الخادم لعرض الملفات المعتمدة");
 renderMatches();
 return;
 }
@@ -1427,11 +1360,11 @@ const ok = await loadAdminFromServer();
 if (notify) showToast(ok ? "تمت المزامنة مع الخادم" : "تعذّرت المزامنة");
 return;
 }
-const res = await fetch(`${url}?action=list&token=${CLOUD_TOKEN}`);
+const res = await fetch(`${url}?action=list`);
 const json = await res.json();
 if (json && json.ok) {
 mergePublicSettings(json.settings);
-if (Array.isArray(json.profiles) && json.profiles.length > 0) saveProfiles(json.profiles);
+if (Array.isArray(json.profiles)) saveProfiles(json.profiles);
 renderMatches();
 if (notify) showToast("تم التحديث");
 }
@@ -1643,47 +1576,19 @@ async function submitContactRequest(targetCode) {
 const myCode = document.getElementById("reqMyCode").value.trim();
 const intro = document.getElementById("reqIntro").value.trim();
 const payRef = document.getElementById("reqPayRef").value.trim();
-if (intro.length < 25 || isGibberishOrLowEffort(intro)) {
-showToast("يرجى كتابة تعريف جاد ومفصّل لا يقل عن 25 حرفاً");
-return;
-}
-if (!payRef || payRef.length < 4) {
-showToast("يرجى إدخال مرجع الدفع أو تفاصيل التحويل لتأكيد الجدية");
-return;
-}
-const reqId = "REQ-" + Math.floor(100000 + Math.random() * 900000);
+if (!getScriptUrl()) { showToast("طلبات التواصل تتطلب ربط الخادم أولاً"); return; }
+if (intro.length < 25 || isGibberishOrLowEffort(intro)) { showToast("يرجى كتابة تعريف جاد ومفصّل لا يقل عن 25 حرفاً"); return; }
+if (!payRef || payRef.length < 4) { showToast("يرجى إدخال مرجع الدفع أو تفاصيل التحويل لتأكيد الجدية"); return; }
+const reqId = "REQ-" + Date.now().toString(36).toUpperCase();
 const trackKey = randomKey();
-const safeMyCode = myCode || "غير محدد";
-const now = new Date().toISOString();
-const item = {
-id: reqId,
-targetCode,
-requesterCode: safeMyCode,
-introMessage: intro,
-paymentRef: payRef,
-status: "جديد",
-note: "",
-createdAt: now,
-updatedAt: now
-};
-const list = getRequests();
-list.unshift(item);
-saveRequests(list);
-const mine = getMyRequests();
-mine.unshift({ id: reqId, targetCode, trackKey, status: "جديد", note: "", createdAt: now, updatedAt: now });
-saveMyRequests(mine);
-const tgMsg = [
-"🤝 *طلب تواصل شرعي عبر الولي — العفة*",
-`• *رقم الطلب:* ${reqId}`,
-`• *الملف المطلوب:* ${targetCode}`,
-`• *مقدم الطلب:* ${safeMyCode}`,
-`• *مرجع الدفع:* ${payRef}`,
-`• *الرسالة:* ${intro}`
-].join("\n");
+const item = { id:reqId, targetCode, requesterCode:myCode || "غير محدد", introMessage:intro, paymentRef:payRef, status:"جديد", note:"", createdAt:new Date().toISOString(), updatedAt:new Date().toISOString() };
+const r = await sendToCloud("contact_request", { ...item, trackKey });
+if (!r || !r.ok) { showToast("لم يُحفظ الطلب على الخادم. يرجى المحاولة لاحقاً."); return; }
 closeModal();
-const r = await sendToCloud("contact_request", { ...item, trackKey, telegramMessage: tgMsg });
-if (getScriptUrl() && !(r && r.ok)) showToast("حُفظ الطلب على جهازك، لكن تعذّر إرساله للخادم. حاول لاحقاً");
-else showToast(`تم إرسال طلبك — رقمه ${reqId}. تابعه من «ملفي والدفع»`);
+const mine = getMyRequests();
+mine.unshift({ id:r.id || reqId, targetCode, trackKey, status:"جديد", note:"", createdAt:item.createdAt, updatedAt:item.updatedAt });
+saveMyRequests(mine);
+showToast(`تم حفظ طلبك — رقمه ${r.id || reqId}. تابعه من «ملفي والدفع»`);
 renderMyRequests();
 }
 const REQ_STEPS = [["جديد", "أُرسل الطلب"], ["قيد التنسيق", "عند الولي"], ["تم", "تمّت الموافقة"]];
@@ -1790,7 +1695,7 @@ openModal("الرسوم وآلية الدفع", `
 /* ===== صفحة الولي ===== */
 let waliCreds = null;
 function initWaliFromHash() {
-const m = /^#wali=(DZ-\d{4})\.([A-Za-z0-9]{16,64})$/.exec(location.hash);
+const m = /^#wali=(DZ-\d{4}(?:-\d{6})?)\.([A-Za-z0-9]{16,64})$/.exec(location.hash);
 if (!m) {
 if (waliCreds) { waliCreds = null; document.body.classList.remove("wali-mode"); switchTab("form"); }
 return false;
@@ -1938,63 +1843,7 @@ const badge = document.getElementById("adminReqBadge");
 const newCount = getRequests().filter(r => r.status === "جديد").length;
 if (badge) badge.classList.toggle("hidden", newCount === 0);
 }
-const ADMIN_SALT = "iffa-dz-admin-v1";
-const DEFAULT_ADMIN_EMAIL = "mustaphaprof13@gmail.com";
-const DEFAULT_ADMIN_HASH = "3ad2916fcff37e07a04f2301969d798edc4881f63b71970e275d4f90305303ff";
 let adminFails = 0, adminLockUntil = 0;
-function sha256Hex(str) {
-const b = new TextEncoder().encode(str);
-const rr = (x, n) => (x >>> n) | (x << (32 - n));
-const K = [], H = [];
-let pr = 2, c = 0;
-while (c < 64) {
-let ok = true;
-for (let i = 2; i * i <= pr; i++) if (pr % i === 0) { ok = false; break; }
-if (ok) {
-if (c < 8) H[c] = (Math.pow(pr, 0.5) % 1 * 4294967296) | 0;
-K[c] = (Math.pow(pr, 1 / 3) % 1 * 4294967296) | 0;
-c++;
-}
-pr++;
-}
-const l = b.length, n = ((l + 9 + 63) >> 6) << 4;
-const w = new Array(n).fill(0);
-for (let i = 0; i < l; i++) w[i >> 2] |= b[i] << (24 - (i % 4) * 8);
-w[l >> 2] |= 0x80 << (24 - (l % 4) * 8);
-w[n - 1] = l * 8;
-for (let o = 0; o < n; o += 16) {
-const x = new Array(64);
-for (let i = 0; i < 16; i++) x[i] = w[o + i];
-for (let i = 16; i < 64; i++) {
-const s0 = rr(x[i - 15], 7) ^ rr(x[i - 15], 18) ^ (x[i - 15] >>> 3);
-const s1 = rr(x[i - 2], 17) ^ rr(x[i - 2], 19) ^ (x[i - 2] >>> 10);
-x[i] = (x[i - 16] + s0 + x[i - 7] + s1) | 0;
-}
-let [a, b2, c2, d, e, f, g, h] = H;
-for (let i = 0; i < 64; i++) {
-const S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);
-const ch = (e & f) ^ (~e & g);
-const t1 = (h + S1 + ch + K[i] + x[i]) | 0;
-const S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);
-const mj = (a & b2) ^ (a & c2) ^ (b2 & c2);
-const t2 = (S0 + mj) | 0;
-h = g; g = f; f = e; e = (d + t1) | 0; d = c2; c2 = b2; b2 = a; a = (t1 + t2) | 0;
-}
-const add = [a, b2, c2, d, e, f, g, h];
-for (let i = 0; i < 8; i++) H[i] = (H[i] + add[i]) | 0;
-}
-return H.map(v => (v >>> 0).toString(16).padStart(8, "0")).join("");
-}
-function adminHash(email, pass) {
-return sha256Hex(email.trim().toLowerCase() + "|" + pass + "|" + ADMIN_SALT);
-}
-function getAdminCred() {
-try {
-const c = JSON.parse(localStorage.getItem("iffa_dz_admin_cred") || "null");
-if (c && c.email && c.hash) return c;
-} catch (e) {}
-return { email: DEFAULT_ADMIN_EMAIL, hash: DEFAULT_ADMIN_HASH };
-}
 async function loginAdmin() {
 const email = document.getElementById("adminEmailInput").value.trim().toLowerCase();
 const pass = document.getElementById("adminPassInput").value;
@@ -2005,7 +1854,8 @@ fail("محاولات كثيرة، أعد المحاولة بعد " + Math.ceil((
 return;
 }
 if (!email || !pass) { fail("يرجى إدخال البريد الإلكتروني وكلمة المرور"); return; }
-if (getScriptUrl()) {
+if (!getScriptUrl()) { fail("لوحة الإدارة غير متاحة قبل ربط خادم Google Apps Script"); return; }
+{
 msg.textContent = "جارٍ التحقق..."; msg.classList.remove("hidden");
 const r = await apiCall({ type: "admin_login", email, password: pass });
 if (!r) { fail("تعذّر الاتصال بالخادم" + (lastApiError ? " — " + lastApiError : "")); return; }
@@ -2017,17 +1867,8 @@ return;
 }
 adminSession = r.session;
 isAdminLoggedIn = true;
-await loadAdminFromServer();
-} else {
-const cred = getAdminCred();
-if (email !== cred.email.toLowerCase() || adminHash(email, pass) !== cred.hash) {
-adminFails++;
-if (adminFails >= 5) { adminLockUntil = Date.now() + 60000; adminFails = 0; fail("تم إيقاف المحاولات لمدة دقيقة"); }
-else fail("البريد الإلكتروني أو كلمة المرور غير صحيحة");
-return;
-}
-adminFails = 0;
-isAdminLoggedIn = true;
+const loaded = await loadAdminFromServer();
+if (!loaded) { adminSession = null; isAdminLoggedIn = false; fail("تم التحقق من الدخول لكن تعذّر تحميل بيانات الإدارة"); return; }
 }
 msg.classList.add("hidden");
 document.getElementById("adminPassInput").value = "";
@@ -2042,17 +1883,12 @@ const cur = document.getElementById("credCurrentPass").value;
 const email = document.getElementById("credNewEmail").value.trim().toLowerCase();
 const pass = document.getElementById("credNewPass").value;
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast("أدخل بريداً إلكترونياً صحيحاً"); return; }
-if (pass.length < 8) { showToast("كلمة المرور 8 أحرف على الأقل"); return; }
+if (pass.length < 12) { showToast("كلمة المرور 12 حرفاً على الأقل"); return; }
 if (adminSession) {
 const r = await apiCall({ type: "admin_change_credentials", session: adminSession, currentPassword: cur, newEmail: email, newPassword: pass });
 if (!r || !r.ok) { showToast(r && r.error === "invalid" ? "كلمة المرور الحالية غير صحيحة" : "تعذّر تحديث بيانات الدخول"); return; }
 showToast("تم تحديث بيانات الدخول على الخادم");
-} else {
-const cred = getAdminCred();
-if (adminHash(cred.email, cur) !== cred.hash) { showToast("كلمة المرور الحالية غير صحيحة"); return; }
-localStorage.setItem("iffa_dz_admin_cred", JSON.stringify({ email, hash: adminHash(email, pass) }));
-showToast("تم تحديث بيانات الدخول على هذا الجهاز");
-}
+} else { showToast("يلزم تسجيل الدخول إلى الخادم"); return; }
 ["credCurrentPass", "credNewEmail", "credNewPass"].forEach(id => document.getElementById(id).value = "");
 }
 function logoutAdmin(silent) {
@@ -2152,34 +1988,26 @@ ${r.guardian ? `<p class="p-2 rounded-lg ${r.guardian === "approved" ? "bg-sageS
 }
 }
 async function updateProfileStatus(index, newStatus) {
+if (!adminSession) { showToast("يلزم تسجيل دخول الإدارة عبر الخادم"); return; }
 const list = getProfiles();
 if (!list[index]) return;
 const code = list[index].code;
+const r = await apiCall({ type:"admin_set_status", session:adminSession, code, status:newStatus });
+if (!r || !r.ok) { showToast("تعذّر تحديث الحالة على الخادم"); return; }
 list[index].status = newStatus;
-saveProfiles(list);
-renderMatches();
-if (adminSession) {
-const r = await apiCall({ type: "admin_set_status", session: adminSession, code, status: newStatus });
-showToast(r && r.ok ? `تم تحديث حالة الملف إلى: ${newStatus}` : "تعذّر حفظ الحالة على الخادم");
-} else {
+saveProfiles(list); renderMatches(); renderAdminDashboard();
 showToast(`تم تحديث حالة الملف إلى: ${newStatus}`);
 }
-}
 async function updateRequestStatus(idx) {
-const list = getRequests();
-const r = list[idx];
-if (!r) return;
+if (!adminSession) { showToast("يلزم تسجيل دخول الإدارة عبر الخادم"); return; }
+const list = getRequests(); const req = list[idx]; if (!req) return;
 const status = document.getElementById("reqStatus-" + idx).value;
 const note = document.getElementById("reqNote-" + idx).value.trim();
-r.status = status; r.note = note; r.updatedAt = new Date().toISOString();
-saveRequests(list);
-if (adminSession) {
-const res = await apiCall({ type: "admin_set_request_status", session: adminSession, id: r.id, status, note });
-showToast(res && res.ok ? "تم تحديث الطلب وسيراه صاحبه" : "تعذّر حفظ الحالة على الخادم");
-} else {
-showToast("تم تحديث حالة الطلب");
-}
-renderAdminDashboard();
+const res = await apiCall({ type:"admin_set_request_status", session:adminSession, id:req.id, status, note });
+if (!res || !res.ok) { showToast("تعذّر حفظ الحالة على الخادم"); return; }
+req.status=status; req.note=note; req.updatedAt=new Date().toISOString();
+saveRequests(list); renderAdminDashboard();
+showToast("تم تحديث الطلب على الخادم");
 }
 function loadSettingsToInputs() {
 const s = getSettings();
@@ -2205,15 +2033,13 @@ ripNumber: document.getElementById("cfgRipNumber").value.trim(),
 ccpNumber: document.getElementById("cfgCcpNumber").value.trim(),
 accountName: document.getElementById("cfgAccountName").value.trim()
 };
-localStorage.setItem("iffa_dz_settings", JSON.stringify(next));
-updateFeeNotices();
-if (adminSession) {
+if (!adminSession) { showToast("انتهت جلسة الإدارة؛ سجّل الدخول مجدداً"); return; }
 const { scriptUrl, ...publicPart } = next;
 const r = await apiCall({ type: "admin_save_settings", session: adminSession, settings: publicPart });
-showToast(r && r.ok ? "تم حفظ الإعدادات ونشرها لجميع الزوار" : "حُفظت محلياً فقط، تعذّر الحفظ على الخادم");
-} else {
-showToast("تم حفظ الإعدادات على هذا الجهاز");
-}
+if (!r || !r.ok) { showToast("تعذّر حفظ الإعدادات على الخادم؛ لم تُطبّق التغييرات"); return; }
+localStorage.setItem("iffa_dz_settings", JSON.stringify({ ...next, scriptUrl: getSettings().scriptUrl }));
+updateFeeNotices();
+showToast("تم حفظ الإعدادات على Google Sheets ونشرها للزوار");
 }
 function sharePlatform() {
 const text = `منصة العفة للزواج الشرعي في الجزائر — وفق الضوابط الشرعية واحترام الأسرة:\n${window.location.href}`;
@@ -2392,29 +2218,23 @@ setTimeout(() => URL.revokeObjectURL(url), 1000);
 showToast("تم تصدير النسخة الاحتياطية JSON");
 }
 
-function importAdminBackup(evt) {
+async function importAdminBackup(evt) {
 const file = evt && evt.target && evt.target.files && evt.target.files[0];
 if (!file) return;
+if (!adminSession) { showToast("سجّل الدخول إلى الإدارة قبل استيراد النسخة الاحتياطية"); evt.target.value = ""; return; }
 const reader = new FileReader();
-reader.onload = function () {
+reader.onload = async function () {
 try {
 const parsed = JSON.parse(String(reader.result || "{}"));
-if (Array.isArray(parsed.profiles)) saveProfiles(parsed.profiles);
-if (Array.isArray(parsed.requests)) saveRequests(parsed.requests);
-if (parsed.settings && typeof parsed.settings === "object") {
-localStorage.setItem("iffa_dz_settings", JSON.stringify({ ...getSettings(), ...parsed.settings }));
-loadSettingsToInputs();
-updateFeeNotices();
-}
-renderAdminDashboard();
-renderMatches();
-showToast("تم استيراد النسخة الاحتياطية بنجاح");
-} catch (e) {
-showToast("تعذّر قراءة ملف النسخة الاحتياطية");
-}
+const r = await apiCall({ type:"admin_import_backup", session:adminSession, data:parsed });
+if (!r || !r.ok) { showToast("تعذّر استيراد النسخة إلى قاعدة البيانات"); return; }
+await loadAdminFromServer();
+loadSettingsToInputs(); updateFeeNotices();
+showToast(`تم استيراد النسخة إلى الخادم: ${r.profilesImported || 0} ملف و${r.requestsImported || 0} طلب`);
+} catch (e) { showToast("تعذّر قراءة ملف النسخة الاحتياطية"); }
+finally { evt.target.value = ""; }
 };
 reader.readAsText(file, "utf-8");
-evt.target.value = "";
 }
 
 function openPromoGeneratorModal() {
