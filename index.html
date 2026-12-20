@@ -276,7 +276,7 @@ class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-sm fo
 </div>
 <div class="grid grid-cols-2 gap-2.5">
 <div>
-<label for="bodyTypeInput" class="block text-xs font-bold text-inkDark mb-1">البنية الجسدية</label>
+<label for="bodyTypeInput" id="bodyTypeLabel" class="block text-xs font-bold text-inkDark mb-1">البنية الجسدية</label>
 <select id="bodyTypeInput" class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs font-semibold focus:outline-none focus:border-emeraldDeep">
 <option value="نحيف / رشيق">نحيف / رشيق</option>
 <option value="متوسط البنية" selected>متوسط البنية</option>
@@ -316,6 +316,11 @@ class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-sm fo
 <label for="guardianCustomInput" class="block text-xs font-semibold text-inkDark mb-1">توضيح صفة الوليّ</label>
 <input type="text" id="guardianCustomInput" placeholder="اذكر صفة الوليّ باختصار"
 class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-white text-xs" />
+</div>
+<div>
+<label for="guardianPhoneInput" id="guardianPhoneLabel" class="block text-xs font-semibold text-inkDark mb-1">رقم هاتف الوليّ الشرعي (إجباري للمرأة — لا يُعرض للعموم)</label>
+<input type="tel" id="guardianPhoneInput" dir="ltr" inputmode="tel" placeholder="مثال: 06XXXXXXXX أو 2136XXXXXXXX"
+class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-white text-xs font-semibold" />
 </div>
 <div>
 <label for="guardianNoteInput" id="guardianNoteLabel" class="block text-xs font-semibold text-inkDark mb-1">موافقة الوليّ أو ملاحظة التنسيق</label>
@@ -757,7 +762,7 @@ class="w-full px-3 py-2.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs 
 </div>
 </div>
 </section>
-<p id="buildStamp" class="text-center text-[10px] text-inkMuted pt-2" dir="ltr">build 2026-12-17 · fresh-v3</p>
+<p id="buildStamp" class="text-center text-[10px] text-inkMuted pt-2" dir="ltr">build 2026-12-20 · fresh-v4</p>
 </main>
 <!-- نافذة حوار مخصصة (بديل آمن لـ alert و confirm) -->
 <div id="modalOverlay" class="fixed inset-0 bg-inkDark/60 backdrop-blur-xs z-[10000] hidden items-end sm:items-center justify-center p-3">
@@ -902,6 +907,7 @@ const isFemale = (gender === "أنثى");
 const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 const setPh = (id, txt) => { const el = document.getElementById(id); if (el) el.placeholder = txt; };
 
+setText("bodyTypeLabel", isFemale ? "بنيتكِ الجسدية" : "البنية الجسدية");
 setText("skinToneLabel", isFemale ? "لون بشرتكِ" : "لون البشرة");
 setText("currentWilayaLabel", isFemale ? "ولاية إقامتكِ الحالية" : "ولاية الإقامة الحالية");
 setText("originWilayaLabel", isFemale ? "ولايتكِ الأصلية / الجذور" : "الولاية الأصلية / الجذور");
@@ -914,13 +920,89 @@ setText("housingTypeLabel", isFemale ? "وضع سكنكِ" : "السكن");
 setText("workStanceLabel", isFemale ? "موقفكِ من عمل المرأة" : "الموقف من عمل المرأة");
 setText("religiosityLabel", isFemale ? "التزامكِ الديني والخلقي" : "الالتزام الديني والخلقي");
 setText("valuesLabel", isFemale ? "أبرز قيمكِ وأولوياتكِ (اختاري ما يعبّر عنكِ)" : "أبرز القيم والأولويات (اختر ما يعبّر عنك)");
-setText("bioAboutLabel", isFemale ? "نبذة مختصرة عن شخصيتكِ وطباعكِ" : "نبذة مختصرة عن شخصيتك وطباعك");
-setText("bioVisionLabel", isFemale ? "تصوّركِ للحياة الزوجية والأسرة" : "تصوّرك للحياة الزوجية والأسرة");
-setText("bioPartnerLabel", isFemale ? "الصفات الأساسية التي ترجينها في الشريك" : "الصفات الأساسية التي ترجوها في الشريك");
+setText("bioAboutLabel", isFemale ? "نبذة مختصرة عن شخصيتكِ وطباعكِ (20 حرفاً فأكثر)" : "نبذة مختصرة عن شخصيتك وطباعك (20 حرفاً فأكثر)");
+setText("bioVisionLabel", isFemale ? "تصوّركِ للحياة الزوجية والأسرة (15 حرفاً فأكثر)" : "تصوّرك للحياة الزوجية والأسرة (15 حرفاً فأكثر)");
+setText("bioPartnerLabel", isFemale ? "الصفات الأساسية التي ترجينها في الشريك (15 حرفاً فأكثر)" : "الصفات الأساسية التي ترجوها في الشريك (15 حرفاً فأكثر)");
 
 setPh("bioAboutInput", isFemale ? "مثال: هادئة، صادقة، أقدّر الحوار الأسري والسكينة..." : "مثال: هادئ، صادق، أقدّر الحوار الأسري والسكينة...");
 setPh("bioVisionInput", isFemale ? "مثال: بناء بيت قائم على المودة والرحمة والتفاهم..." : "مثال: بناء بيت قائم على المودة والرحمة والتفاهم...");
 setPh("bioPartnerInput", isFemale ? "مثال: حسن الخلق، الجدّية، احترام الأسرة..." : "مثال: حسن الخلق، الجدّية، احترام الأسرة...");
+
+const bodySel = document.getElementById("bodyTypeInput");
+if (bodySel) {
+const curBody = bodySel.value;
+const bodyMap = isFemale ? {
+"نحيف / رشيق": "نحيفة / رشيقة",
+"متوسط البنية": "متوسطة البنية",
+"رياضي / متناسق": "رياضية / متناسقة",
+"ممتلئ قليلاً": "ممتلئة قليلاً"
+} : {
+"نحيف / رشيق": "نحيف / رشيق",
+"متوسط البنية": "متوسط البنية",
+"رياضي / متناسق": "رياضي / متناسق",
+"ممتلئ قليلاً": "ممتلئ قليلاً"
+};
+Array.from(bodySel.options).forEach(opt => {
+if (bodyMap[opt.value]) opt.textContent = bodyMap[opt.value];
+});
+if (curBody) bodySel.value = curBody;
+}
+
+const skinSel = document.getElementById("skinToneInput");
+if (skinSel) {
+const curSkin = skinSel.value;
+const skinMap = isFemale ? {
+"أبيض / فاتح": "بيضاء / فاتحة",
+"قمحي / حنطي": "قمحية / حنطية",
+"أسمر / معتدل": "سمراء / معتدلة",
+"داكن": "داكنة"
+} : {
+"أبيض / فاتح": "أبيض / فاتح",
+"قمحي / حنطي": "قمحي / حنطي",
+"أسمر / معتدل": "أسمر / معتدل",
+"داكن": "داكن"
+};
+Array.from(skinSel.options).forEach(opt => {
+if (skinMap[opt.value]) opt.textContent = skinMap[opt.value];
+});
+if (curSkin) skinSel.value = curSkin;
+}
+
+const religSel = document.getElementById("religiosityInput");
+if (religSel) {
+const curRelig = religSel.value;
+const religMap = isFemale ? {
+"محافظ على الفرائض وأسعى للتحسن المستمر": "محافظة على الفرائض وأسعى للتحسن المستمر",
+"ملتزم ومهتم بالعلم والصحبة الصالحة": "ملتزمة ومهتمة بالعلم والصحبة الصالحة",
+"معتدل وهادئ الطباع": "معتدلة وهادئة الطباع"
+} : {
+"محافظ على الفرائض وأسعى للتحسن المستمر": "محافظ على الفرائض وأسعى للتحسن المستمر",
+"ملتزم ومهتم بالعلم والصحبة الصالحة": "ملتزم ومهتم بالعلم والصحبة الصالحة",
+"معتدل وهادئ الطباع": "معتدل وهادئ الطباع"
+};
+Array.from(religSel.options).forEach(opt => {
+if (religMap[opt.value]) opt.textContent = religMap[opt.value];
+});
+if (curRelig) religSel.value = curRelig;
+}
+
+const workSel = document.getElementById("workStanceInput");
+if (workSel) {
+const curWork = workSel.value;
+const workMap = isFemale ? {
+"عمل في بيئة محترمة ومناسبة": "أوافق على عملي في بيئة محترمة ومناسبة",
+"تفرغ للبيت والأسرة": "أفضّل التفرغ للبيت والأسرة",
+"مشروع خاص أو عمل عن بُعد": "مشروع خاص أو عمل عن بُعد"
+} : {
+"عمل في بيئة محترمة ومناسبة": "أفضّل عملها في بيئة محترمة ومناسبة",
+"تفرغ للبيت والأسرة": "أفضّل تفرغها للبيت والأسرة",
+"مشروع خاص أو عمل عن بُعد": "مقبول عملها في مشروع خاص أو عن بُعد"
+};
+Array.from(workSel.options).forEach(opt => {
+if (workMap[opt.value]) opt.textContent = workMap[opt.value];
+});
+if (curWork) workSel.value = curWork;
+}
 
 const childSel = document.getElementById("hasChildrenInput");
 if (childSel) {
@@ -941,6 +1023,28 @@ relocSel.options[0].textContent = isFemale ? "أفضّل البقاء في ول�
 relocSel.options[1].textContent = isFemale ? "أقبل الانتقال إلى ولاية أخرى مناسبة" : "أقبل الانتقال لولاية أخرى مناسبة";
 relocSel.options[2].textContent = isFemale ? "مرنة حسب التوافق والظروف" : "مرن حسب التوافق والظروف";
 if (curReloc) relocSel.value = curReloc;
+}
+
+const prefMarSel = document.getElementById("prefMaritalInput");
+if (prefMarSel) {
+const curPref = prefMarSel.value;
+const prefMap = isFemale ? {
+"أي حالة مناسبة": "أي حالة مناسبة",
+"غير متزوج حالياً (أعزب / مطلق / أرمل)": "غير متزوج حالياً (أعزب / مطلق / أرمل)",
+"أعزب / عزباء (لم يسبق له الزواج)": "أعزب (لم يسبق له الزواج)",
+"مطلق / مطلقة": "مطلق",
+"أرمل / أرملة": "أرمل"
+} : {
+"أي حالة مناسبة": "أي حالة مناسبة",
+"غير متزوج حالياً (أعزب / مطلق / أرمل)": "غير متزوج حالياً (أعزب / مطلق / أرمل)",
+"أعزب / عزباء (لم يسبق له الزواج)": "عزباء (لم يسبق لها الزواج)",
+"مطلق / مطلقة": "مطلقة",
+"أرمل / أرملة": "أرملة"
+};
+Array.from(prefMarSel.options).forEach(opt => {
+if (prefMap[opt.value]) opt.textContent = prefMap[opt.value];
+});
+if (curPref) prefMarSel.value = curPref;
 }
 
 const gBox = document.getElementById("guardianDetailsBox");
@@ -970,6 +1074,13 @@ const note = noteEl ? noteEl.value.trim() : "";
 return note ? `${rel} (${note})` : rel;
 }
 
+function normalizeDzPhone(raw) {
+const digits = String(raw || "").replace(/\D/g, "");
+if (/^(05|06|07)\d{8}$/.test(digits)) return "213" + digits.slice(1);
+if (/^(2135|2136|2137)\d{8}$/.test(digits)) return digits;
+return "";
+}
+
 function selectGender(gender) {
 document.getElementById("genderInput").value = gender;
 const maleBtn = document.getElementById("btnGenderMale");
@@ -977,6 +1088,8 @@ const femaleBtn = document.getElementById("btnGenderFemale");
 if (gender === "ذكر") {
 maleBtn.className = "gender-btn py-2.5 px-3 rounded-xl border-2 border-emeraldDeep bg-emeraldDeep text-white font-bold text-xs transition";
 femaleBtn.className = "gender-btn py-2.5 px-3 rounded-xl border border-[#DCE5E0] bg-white text-inkDark font-bold text-xs hover:border-emeraldDeep/40 transition";
+const gp = document.getElementById("guardianPhoneInput");
+if (gp) gp.value = "";
 } else {
 femaleBtn.className = "gender-btn py-2.5 px-3 rounded-xl border-2 border-emeraldDeep bg-emeraldDeep text-white font-bold text-xs transition";
 maleBtn.className = "gender-btn py-2.5 px-3 rounded-xl border border-[#DCE5E0] bg-white text-inkDark font-bold text-xs hover:border-emeraldDeep/40 transition";
@@ -1071,6 +1184,7 @@ const pledged = document.getElementById("pledgeCheckbox").checked;
 const age = Number(document.getElementById("ageInput").value);
 const intent = document.getElementById("seriousnessIntentInput") ? document.getElementById("seriousnessIntentInput").value : "";
 const spamVal = Number(document.getElementById("antiSpamInput") ? document.getElementById("antiSpamInput").value : NaN);
+const gender = document.getElementById("genderInput")?.value;
 if (!pledged) {
 showToast("يرجى الموافقة على الميثاق الشرعي أولاً");
 return false;
@@ -1090,6 +1204,13 @@ return false;
 if (spamVal !== antiSpamExpected) {
 showToast("يرجى الإجابة الصحيحة على سؤال التحقق لمنع التطفل");
 return false;
+}
+if (gender === "أنثى") {
+const gPhoneRaw = document.getElementById("guardianPhoneInput")?.value || "";
+if (!normalizeDzPhone(gPhoneRaw)) {
+showToast("يرجى إدخال رقم هاتف صحيح للوليّ الشرعي (مثال: 06XXXXXXXX)");
+return false;
+}
 }
 }
 if (step === 3) {
@@ -1156,12 +1277,14 @@ const code = prev && prev.code ? prev.code : "";
 const guardianKey = (prev && prev.guardianKey) || randomKey();
 const ownerKey = (prev && prev.ownerKey) || (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, "") : (Math.random().toString(36).slice(2) + Date.now().toString(36) + Math.random().toString(36).slice(2)).padEnd(24, "x"));
 const guardianSummary = getGuardianSummaryText(gender);
+const guardianPhone = gender === "أنثى" ? normalizeDzPhone(document.getElementById("guardianPhoneInput")?.value || "") : "";
 return {
 code,
 ownerKey,
 guardianKey,
 gender,
 guardianInfo: guardianSummary,
+guardianPhone,
 age: Number(document.getElementById("ageInput").value) || 28,
 height: Number(document.getElementById("heightInput").value) || 170,
 weight: Number(document.getElementById("weightInput").value) || 70,
@@ -1389,10 +1512,15 @@ function esc(v) {
 return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 const EDU_RANK = {
-"ثانوي أو تكوين مهني": 0,
-"جامعي (ليسانس / ماستر / مهندس)": 1,
-"دراسات عليا (ماجستير / دكتوراه)": 2,
-"علوم شرعية / حفظ القرآن": 1
+"ابتدائي": 0,
+"متوسطة": 1,
+"ثانوي": 2,
+"جامعي": 3,
+"دراسات عليا": 4,
+"ثانوي أو تكوين مهني": 2,
+"جامعي (ليسانس / ماستر / مهندس)": 3,
+"دراسات عليا (ماجستير / دكتوراه)": 4,
+"علوم شرعية / حفظ القرآن": 3
 };
 function maritalPrefOk(pref, status) {
 if (!pref || pref === "أي حالة مناسبة") return true;
@@ -1404,6 +1532,10 @@ if (!min || !max) return 0.7;
 if (age >= min && age <= max) return 1;
 const diff = age < min ? min - age : age - max;
 return Math.max(0, 1 - diff / 8);
+}
+function hasNoChildren(val) {
+const s = String(val || "").trim();
+return !s || s.includes("بدون أولاد") || s.includes("لا يوجد");
 }
 function computeMatch(me, p) {
 const parts = [], notes = [], warns = [];
@@ -1435,11 +1567,11 @@ add("القيم", 15 * vs, 15);
 if (shared.length) notes.push("قيم مشتركة: " + shared.slice(0, 2).join("، "));
 const rs = me.religiosity === p.religiosity ? 1 : 0.6;
 add("الالتزام", 10 * rs, 10);
-const ed = Math.abs((EDU_RANK[me.education] ?? 1) - (EDU_RANK[p.education] ?? 1));
+const ed = Math.abs((EDU_RANK[me.education] ?? 2) - (EDU_RANK[p.education] ?? 2));
 add("الدراسة", 5 * (ed === 0 ? 1 : ed === 1 ? 0.6 : 0.2), 5);
 add("الموقف من عمل المرأة", 5 * (me.workStance === p.workStance ? 1 : 0.6), 5);
-const mk = !String(me.hasChildren || "").includes("لا يوجد");
-const pk = !String(p.hasChildren || "").includes("لا يوجد");
+const mk = !hasNoChildren(me.hasChildren);
+const pk = !hasNoChildren(p.hasChildren);
 add("الأطفال", 5 * ((mk === pk) ? (mk ? 0.8 : 1) : 0.6), 5);
 const score = Math.max(0, Math.min(100, Math.round(parts.reduce((t, x) => t + x.got, 0))));
 return { score, parts, notes: notes.slice(0, 3), warns };
@@ -1459,8 +1591,7 @@ if (p.status !== "معتمد") return false;
 if (me && (p.code === me.code || p.gender === me.gender)) return false;
 if (wFilter && p.currentWilaya !== wFilter) return false;
 if (mFilter && String(p.maritalStatus || "") !== mFilter && !String(p.maritalStatus || "").startsWith(mFilter + " ")) return false;
-const childStr = String(p.hasChildren || "");
-const hasChild = childStr.includes("يوجد") && !childStr.startsWith("لا يوجد") && !childStr.startsWith("بدون");
+const hasChild = !hasNoChildren(p.hasChildren);
 if (cFilter === "بدون أولاد" && hasChild) return false;
 if (cFilter === "يوجد أولاد" && !hasChild) return false;
 if (hFilter === "مستقل" && !String(p.housingType || "").includes("مستقل")) return false;
@@ -1949,6 +2080,7 @@ pListEl.innerHTML = filteredProfiles.length === 0
 <div>
 <div class="font-extrabold text-emeraldDeep">${esc(p.code)} — ${esc(p.gender)} (${esc(p.age)} سنة)</div>
 <div class="text-inkMuted">${esc(p.currentWilaya)} • ${esc(p.maritalStatus)}</div>
+${p.guardianPhone ? `<div class="text-emeraldDeep font-semibold">هاتف الولي: <span dir="ltr">${esc(p.guardianPhone)}</span></div>` : ""}
 </div>
 <select onchange="updateProfileStatus(${i}, this.value)" class="px-2 py-1.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs font-bold">
 <option value="قيد المراجعة" ${p.status === "قيد المراجعة" ? "selected" : ""}>قيد المراجعة</option>
@@ -2118,6 +2250,7 @@ bodyType: document.getElementById("bodyTypeInput")?.value || "",
 skinTone: document.getElementById("skinToneInput")?.value || "",
 guardianRelation: document.getElementById("guardianRelationInput")?.value || "الأب",
 guardianCustom: document.getElementById("guardianCustomInput")?.value || "",
+guardianPhone: document.getElementById("guardianPhoneInput")?.value || "",
 guardianNote: document.getElementById("guardianNoteInput")?.value || "",
 currentWilaya: document.getElementById("currentWilayaInput")?.value || "",
 originWilaya: document.getElementById("originWilayaInput")?.value || "",
@@ -2159,6 +2292,7 @@ setVal("bodyTypeInput", d.bodyType);
 setVal("skinToneInput", d.skinTone);
 setVal("guardianRelationInput", d.guardianRelation);
 setVal("guardianCustomInput", d.guardianCustom);
+setVal("guardianPhoneInput", d.guardianPhone);
 setVal("guardianNoteInput", d.guardianNote);
 setVal("currentWilayaInput", d.currentWilaya);
 setVal("originWilayaInput", d.originWilaya);
@@ -2185,6 +2319,7 @@ setVal("prefMinAgeInput", d.prefMinAge);
 setVal("prefMaxAgeInput", d.prefMaxAge);
 setVal("prefMaritalInput", d.prefMarital);
 toggleGuardianCustom();
+applyGenderFormPhrasing(document.getElementById("genderInput").value);
 } catch (e) {}
 }
 
@@ -2199,7 +2334,7 @@ box.innerHTML = `
 <p>• <strong>الدراسة والمهنة:</strong> ${esc(p.education)} — ${esc(p.profession || "غير محددة بعد")}</p>
 <p>• <strong>السكن:</strong> ${esc(p.housingType)}</p>
 <p>• <strong>الموقف من عمل المرأة:</strong> ${esc(p.workStance)}</p>
-${p.gender === "أنثى" ? `<p>• <strong>الوليّ الشرعي:</strong> ${esc(p.guardianInfo || "لم يُحدَّد بعد")}</p>` : ""}
+${p.gender === "أنثى" ? `<p>• <strong>الوليّ الشرعي:</strong> ${esc(p.guardianInfo || "لم يُحدَّد بعد")} (الهاتف محفوظ بسرية للإدارة)</p>` : ""}
 `;
 }
 
