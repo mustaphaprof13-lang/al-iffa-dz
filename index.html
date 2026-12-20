@@ -388,12 +388,12 @@ class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-white text-xs" />
 </div>
 </div>
 </div>
-<!-- الخطوة 3: الدراسة والعمل والسكن والالتزام -->
+<!-- الخطوة 3: الدراسة والمهنة والسكن والالتزام -->
 <div class="form-step hidden space-y-3.5" data-step="3">
 <div class="bg-white rounded-2xl p-4 shadow-card border border-[#DCE5E0] space-y-3">
 <div class="flex items-center gap-2 text-emeraldDeep font-extrabold text-sm">
 <span class="w-6 h-6 rounded-full bg-emeraldDeep text-white text-xs flex items-center justify-center">3</span>
-<h2 id="step3Heading">الدراسة والمهنة والسكن والعمل والالتزام</h2>
+<h2 id="step3Heading">الدراسة والمهنة والسكن والالتزام</h2>
 </div>
 <div>
 <label for="educationInput" id="educationLabel" class="block text-xs font-bold text-inkDark mb-1">المستوى الدراسي</label>
@@ -420,11 +420,11 @@ class="w-full px-3 py-2.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs 
 </select>
 </div>
 <div class="p-3 rounded-xl bg-ivoryBg border border-[#DCE5E0] space-y-2">
-<label for="workStanceInput" id="workStanceLabel" class="block text-xs font-extrabold text-emeraldDeep">العمل (مستقل عن السكن)</label>
+<label for="workStanceInput" id="workStanceLabel" class="block text-xs font-extrabold text-emeraldDeep">الموقف من عمل المرأة</label>
 <select id="workStanceInput" class="w-full px-3 py-2.5 rounded-xl border border-[#DCE5E0] bg-white text-xs font-semibold">
-<option value="عمل في بيئة محترمة ومناسبة">عمل في بيئة محترمة ومناسبة</option>
-<option value="تفرغ للبيت والأسرة">تفرغ للبيت والأسرة</option>
-<option value="مشروع خاص أو عمل عن بُعد">مشروع خاص أو عمل عن بُعد</option>
+<option value="عمل في بيئة محترمة ومناسبة">أفضّل عملها في بيئة محترمة ومناسبة</option>
+<option value="تفرغ للبيت والأسرة">أفضّل تفرغها للبيت والأسرة</option>
+<option value="مشروع خاص أو عمل عن بُعد">مقبول عملها في مشروع خاص أو عن بُعد</option>
 </select>
 </div>
 <div>
@@ -573,7 +573,7 @@ class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs fo
 <option value="عائلي">سكن عائلي</option>
 </select>
 <select id="filterWork" onchange="renderMatches()" class="px-2.5 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs font-semibold">
-<option value="">العمل (الكل)</option>
+<option value="">الموقف من عمل المرأة (الكل)</option>
 <option value="عمل">عمل</option>
 <option value="تفرغ">تفرغ</option>
 <option value="مشروع">مشروع خاص / عن بُعد</option>
@@ -792,7 +792,7 @@ const VALUES_OPTIONS = [
 "الصدق والأمانة", "السكينة والهدوء", "برّ الوالدين", "التفاهم والحوار",
 "الجدّية والالتزام", "التعاون الأسري", "الستر والحياء", "القناعة"
 ];
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyCXocY8MWrua5b_7zUB3d2TP4IJA6hoymeFHM8OzwhQ3yF0197y-7KcaVw4_OaH94t/exec"; // ضع هنا رابط نشر Apps Script بعد إعداد المشروع
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyCXocY8MWrua5b_7zUB3d2TP4IJA6hoymeFHM8OzwhQ3yF0197y-7KcaVw4_OaH94t/exec";
 
 let adminSession = null;
 const DEFAULT_SETTINGS = {
@@ -911,7 +911,7 @@ setText("relocationLabel", isFemale ? "انتقالكِ بعد الزواج" : "
 setText("educationLabel", isFemale ? "مستواكِ الدراسي" : "المستوى الدراسي");
 setText("professionLabel", isFemale ? "مهنتكِ" : "المهنة");
 setText("housingTypeLabel", isFemale ? "وضع سكنكِ" : "السكن");
-setText("workStanceLabel", isFemale ? "عملكِ (مستقل عن السكن)" : "العمل (مستقل عن السكن)");
+setText("workStanceLabel", isFemale ? "موقفكِ من عمل المرأة" : "الموقف من عمل المرأة");
 setText("religiosityLabel", isFemale ? "التزامكِ الديني والخلقي" : "الالتزام الديني والخلقي");
 setText("valuesLabel", isFemale ? "أبرز قيمكِ وأولوياتكِ (اختاري ما يعبّر عنكِ)" : "أبرز القيم والأولويات (اختر ما يعبّر عنك)");
 setText("bioAboutLabel", isFemale ? "نبذة مختصرة عن شخصيتكِ وطباعكِ" : "نبذة مختصرة عن شخصيتك وطباعك");
@@ -925,12 +925,12 @@ setPh("bioPartnerInput", isFemale ? "مثال: حسن الخلق، الجدّي�
 const childSel = document.getElementById("hasChildrenInput");
 if (childSel) {
 const curVal = childSel.value;
-childSel.options[0].value = isFemale ? "بدون أولاد" : "بدون أولاد";
-childSel.options[0].textContent = isFemale ? "بدون أولاد" : "بدون أولاد";
-childSel.options[1].value = isFemale ? "يوجد أولاد يقيمون معي" : "يوجد أولاد يقيمون معي";
-childSel.options[1].textContent = isFemale ? "يوجد أولاد يقيمون معي" : "يوجد أولاد يقيمون معي";
-childSel.options[2].value = isFemale ? "يوجد أولاد لا يقيمون معي" : "يوجد أولاد لا يقيمون معي";
-childSel.options[2].textContent = isFemale ? "يوجد أولاد لا يقيمون معي" : "يوجد أولاد لا يقيمون معي";
+childSel.options[0].value = "بدون أولاد";
+childSel.options[0].textContent = "بدون أولاد";
+childSel.options[1].value = "يوجد أولاد يقيمون معي";
+childSel.options[1].textContent = "يوجد أولاد يقيمون معي";
+childSel.options[2].value = "يوجد أولاد لا يقيمون معي";
+childSel.options[2].textContent = "يوجد أولاد لا يقيمون معي";
 if (curVal) childSel.value = curVal;
 }
 
@@ -1122,7 +1122,7 @@ function updateStepUI() {
 const stepTitles = {
 1: "الخطوة 1 من 5: الميثاق والبيانات الأساسية",
 2: "الخطوة 2 من 5: الموقع والحالة الاجتماعية",
-3: "الخطوة 3 من 5: الدراسة والعمل والسكن والالتزام",
+3: "الخطوة 3 من 5: الدراسة والمهنة والسكن والالتزام",
 4: "الخطوة 4 من 5: النبذة الشخصية والقيم",
 5: "الخطوة 5 من 5: معايير الطرف الآخر والإرسال"
 };
@@ -1208,7 +1208,7 @@ lines.push(
 `• *المستوى الدراسي:* ${p.education || "—"}`,
 `• *المهنة:* ${p.profession || "—"}`,
 `• *السكن:* ${p.housingType || "—"}`,
-`• *العمل:* ${p.workStance || "—"}`,
+`• *الموقف من عمل المرأة:* ${p.workStance || "—"}`,
 `• *الانتقال:* ${p.relocation || "—"}`,
 `• *الالتزام والقيم:* ${p.religiosity || "—"}${(p.values && p.values.length) ? " | " + p.values.join("، ") : ""}`,
 `• *${isFemale ? "نبذتها" : "نبذته"}:* ${p.bioAbout || "—"}`,
@@ -1437,7 +1437,7 @@ const rs = me.religiosity === p.religiosity ? 1 : 0.6;
 add("الالتزام", 10 * rs, 10);
 const ed = Math.abs((EDU_RANK[me.education] ?? 1) - (EDU_RANK[p.education] ?? 1));
 add("الدراسة", 5 * (ed === 0 ? 1 : ed === 1 ? 0.6 : 0.2), 5);
-add("العمل بعد الزواج", 5 * (me.workStance === p.workStance ? 1 : 0.6), 5);
+add("الموقف من عمل المرأة", 5 * (me.workStance === p.workStance ? 1 : 0.6), 5);
 const mk = !String(me.hasChildren || "").includes("لا يوجد");
 const pk = !String(p.hasChildren || "").includes("لا يوجد");
 add("الأطفال", 5 * ((mk === pk) ? (mk ? 0.8 : 1) : 0.6), 5);
@@ -1509,7 +1509,7 @@ ${m.warns.length ? `<div class="flex flex-wrap gap-1">${m.warns.map(n => `<span 
 <details class="text-[11px] text-inkMuted">
 <summary class="cursor-pointer font-bold text-emeraldDeep">تفاصيل التوافق</summary>
 <div class="mt-1.5 space-y-1">
-${m.parts.map(x => `<div class="flex items-center gap-2"><span class="w-24 shrink-0">${x.label}</span><div class="flex-1 h-1.5 rounded-full bg-sandSoft overflow-hidden"><div style="width:${Math.round(x.got / x.max * 100)}%;background:#195456;height:100%"></div></div><span class="w-10 text-left" dir="ltr">${x.got}/${x.max}</span></div>`).join("")}
+${m.parts.map(x => `<div class="flex items-center gap-2"><span class="w-28 shrink-0">${x.label}</span><div class="flex-1 h-1.5 rounded-full bg-sandSoft overflow-hidden"><div style="width:${Math.round(x.got / x.max * 100)}%;background:#195456;height:100%"></div></div><span class="w-10 text-left" dir="ltr">${x.got}/${x.max}</span></div>`).join("")}
 </div>
 </details>
 </div>`;
@@ -1530,7 +1530,7 @@ ${esc(p.gender)} • ${esc(p.age)} سنة • ${esc(p.currentWilaya)}
 <p><strong class="text-inkDark">المستوى الدراسي:</strong> ${esc(p.education || "—")}</p>
 <p><strong class="text-inkDark">المهنة:</strong> ${esc(p.profession || "—")}</p>
 <p><strong class="text-inkDark">السكن:</strong> ${esc(p.housingType || "—")}</p>
-<p><strong class="text-inkDark">العمل:</strong> ${esc(p.workStance || "—")}</p>
+<p><strong class="text-inkDark">الموقف من عمل المرأة:</strong> ${esc(p.workStance || "—")}</p>
 <p><strong class="text-inkDark">القياسات والبشرة:</strong> ${esc(p.height || "—")} سم • ${esc(p.weight || "—")} كغ • ${esc(p.skinTone || "—")}</p>
 </div>
 ${p.bioAbout ? `<p class="text-xs text-inkDark bg-ivoryBg p-2.5 rounded-xl border border-[#DCE5E0]/70">${esc(p.bioAbout)}</p>` : ""}
@@ -1716,7 +1716,7 @@ ${poly ? `<span class="px-1.5 py-0.5 rounded-lg bg-red-50 text-red-700 text-[10p
 <p><strong>الحالة:</strong> ${esc(r.maritalStatus)} (${esc(r.hasChildren || "—")})</p>
 <p><strong>الأصل:</strong> ${esc(r.originWilaya || "—")}</p>
 <p><strong>الدراسة والمهنة:</strong> ${esc(r.education)} — ${esc(r.profession)}</p>
-<p><strong>السكن والعمل:</strong> ${esc(r.housingType)} | ${esc(r.workStance)}</p>
+<p><strong>السكن والموقف من عمل المرأة:</strong> ${esc(r.housingType)} | ${esc(r.workStance)}</p>
 <p><strong>الالتزام:</strong> ${esc(r.religiosity)}</p>
 ${(r.values || []).length ? `<p><strong>القيم:</strong> ${esc((r.values || []).join("، "))}</p>` : ""}
 ${r.bioAbout ? `<p><strong>نبذة:</strong> ${esc(r.bioAbout)}</p>` : ""}
@@ -1902,7 +1902,7 @@ if (adminNav) adminNav.classList.add("hidden");
 document.getElementById("adminPassInput").value = "";
 document.getElementById("adminDashboardBox").classList.add("hidden");
 document.getElementById("adminLoginBox").classList.remove("hidden");
-if (getScriptUrl()) syncFromCloud(false); // إعادة القائمة العامة (المعتمدة فقط)
+if (getScriptUrl()) syncFromCloud(false);
 }
 function openRecoveryModal() {
 openModal("استعادة كلمة المرور الإدارية", `
@@ -2086,7 +2086,6 @@ window.addEventListener("unhandledrejection", e => { try { showToast("خطأ: " 
 function revealAdminIfRequested() {
 const params = new URLSearchParams(location.search);
 if (location.hash === "#admin" || params.get("admin") === "1") {
-const adminBtn = document.getElementById("nav-admin");
 if (location.hash === "#admin" && typeof switchTab === "function") {
 switchTab("admin");
 }
@@ -2198,7 +2197,8 @@ box.innerHTML = `
 <p>• <strong>البيانات:</strong> ${esc(p.gender)} — ${esc(p.age)} سنة — ${esc(p.currentWilaya)}</p>
 <p>• <strong>الحالة والأولاد:</strong> ${esc(p.maritalStatus)} • ${esc(p.hasChildren)}</p>
 <p>• <strong>الدراسة والمهنة:</strong> ${esc(p.education)} — ${esc(p.profession || "غير محددة بعد")}</p>
-<p>• <strong>السكن والعمل:</strong> ${esc(p.housingType)} | ${esc(p.workStance)}</p>
+<p>• <strong>السكن:</strong> ${esc(p.housingType)}</p>
+<p>• <strong>الموقف من عمل المرأة:</strong> ${esc(p.workStance)}</p>
 ${p.gender === "أنثى" ? `<p>• <strong>الوليّ الشرعي:</strong> ${esc(p.guardianInfo || "لم يُحدَّد بعد")}</p>` : ""}
 `;
 }
@@ -2251,7 +2251,7 @@ const tgText = `🌿 منصة العفة للزواج الشرعي في الجز
 الرابط المباشر: ${link}`;
 const fbText = `منصة العفة للزواج الشرعي في الجزائر — تعارف شرعي جاد ومضبوط عبر الوليّ وبعلم الأسرة.
 • شفافية في الميثاق والضوابط
-• تنظيم واضح للحالات والأولاد والسكن والعمل
+• تنظيم واضح للحالات والأولاد والسكن والموقف من عمل المرأة
 • متابعة عبر الوليّ والإدارة
 تفضل بزيارة المنصة: ${link}`;
 openModal("مولّد النصوص التعريفية للنشر", `
