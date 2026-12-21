@@ -246,6 +246,11 @@ if ('serviceWorker' in navigator) {
 </select>
 <p id="seriousnessWarningText" class="text-[11px] text-inkMuted leading-relaxed">يُشترط للقبول: الجدية التامة، عدم التلاعب أو التطفل، وتقديم معلومات صادقة ومطابقة للواقع.</p>
 </div>
+<div>
+<label for="contactHintInput" class="block text-xs font-bold text-inkDark mb-1">وسيلة تواصل سرّية للإدارة فقط (اختياري/موصى به)</label>
+<input type="text" id="contactHintInput" maxlength="160" placeholder="مثال: رقم واتساب أو معرّف تيليغرام لمطابقة ملفك عند المراجعة (لا يُعرض للزوار)"
+class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs font-semibold focus:outline-none focus:border-emeraldDeep" />
+</div>
 <div class="p-3 rounded-xl bg-sageSoft/50 border border-emeraldDeep/15 space-y-1.5">
 <label for="antiSpamInput" class="block text-xs font-bold text-emeraldDeep">تحقق الجدية (منع التطفل التلقائي): ما هو <span id="antiSpamQuestion" class="underline"></span>؟</label>
 <input type="number" id="antiSpamInput" placeholder="اكتب الناتج الرقمي"
@@ -511,7 +516,7 @@ class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs fo
 </div>
 <div id="formSummaryPreview" class="p-3 rounded-xl bg-sageSoft/60 border border-emeraldDeep/20 text-xs text-inkDark space-y-1"></div>
 <div id="formFeeNotice" class="p-3 rounded-xl bg-ivoryBg border border-[#DCE5E0] text-xs text-inkDark leading-relaxed"></div>
-<p class="text-[10px] leading-relaxed text-inkMuted">اختياري: عند تحديد أحد الخيارين ستُفتح خدمة خارجية برسالة تتضمن بيانات ملفك؛ اتركهما دون تحديد إذا رغبت في إبقاء بياناتك داخل المنصة فقط.</p>
+<p class="text-[10px] leading-relaxed text-emeraldDeep font-bold">إجباري: اختر إرسال الاستمارة إلى واتساب الأعمال أو تيليغرام (أو كليهما) ليتم حفظ ملفك وتأكيد متابعته مع الإدارة.</p>
 <div class="grid grid-cols-2 gap-2 pt-1">
 <label class="flex items-center gap-2 p-2.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs font-semibold cursor-pointer">
 <input type="checkbox" id="sendTelegramCheck" class="w-4 h-4 accent-emeraldDeep" />
@@ -756,7 +761,7 @@ class="w-full px-3 py-2.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs 
 <p class="text-[11px] font-extrabold text-emeraldDeep">تغيير بيانات الدخول</p>
 <input type="password" id="credCurrentPass" dir="ltr" placeholder="كلمة المرور الحالية" class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-white text-xs" />
 <input type="email" id="credNewEmail" dir="ltr" placeholder="البريد الجديد" class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-white text-xs" />
-<input type="password" id="credNewPass" dir="ltr" placeholder="كلمة المرور الجديدة (8 أحرف فأكثر)" class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-white text-xs" />
+<input type="password" id="credNewPass" dir="ltr" placeholder="كلمة المرور الجديدة (12 حرفاً فأكثر)" class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-white text-xs" />
 <button type="button" onclick="changeAdminCredentials()" class="w-full py-2 px-4 rounded-xl bg-emeraldDeep text-white font-bold text-xs">تحديث بيانات الدخول</button>
 </div>
 <button type="button" onclick="saveAdminSettings()" class="w-full py-2.5 px-4 rounded-xl bg-emeraldDeep text-white font-bold text-xs">
@@ -778,7 +783,7 @@ class="w-full px-3 py-2.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs 
 </div>
 </div>
 </section>
-<p id="buildStamp" class="text-center text-[10px] text-inkMuted pt-2" dir="ltr">build 2026-12-20 · fresh-v6-poly</p>
+<p id="buildStamp" class="text-center text-[10px] text-inkMuted pt-2" dir="ltr">build 2026-12-21 · synced-2.1.7</p>
 </main>
 <!-- نافذة حوار مخصصة (بديل آمن لـ alert و confirm) -->
 <div id="modalOverlay" class="fixed inset-0 bg-inkDark/60 backdrop-blur-xs z-[10000] hidden items-end sm:items-center justify-center p-3">
@@ -816,8 +821,8 @@ const VALUES_OPTIONS = [
 const READINESS_OPTIONS = {
 female: [
 { value: "", label: "اختر مدى جاهزيتكِ وجديتكِ..." },
-{ value: "جاد ومستعد للارتباط الشرعي والأسري قريباً", label: "جادة ومستعدة للارتباط الشرعي والأسري قريباً (عبر الولي)" },
-{ value: "جاد وأحتاج فترة تعارف شرعي مضبوطة عبر الولي", label: "جادة وتحتاج فترة تعارف شرعي مضبوطة عبر الولي" },
+{ value: "جادة ومستعدة للارتباط الشرعي والأسري قريباً", label: "جادة ومستعدة للارتباط الشرعي والأسري قريباً (عبر الولي)" },
+{ value: "جادة وتحتاج فترة تعارف شرعي مضبوطة عبر الولي", label: "جادة وتحتاج فترة تعارف شرعي مضبوطة عبر الولي" },
 { value: "غير مستعد حالياً للزواج", label: "غير مستعدة حالياً للزواج (تأجيل الملف)" }
 ],
 male: [
@@ -873,6 +878,48 @@ return Array.isArray(saved) ? saved.filter(p => !["DZ-4102", "DZ-5218", "DZ-6389
 }
 function saveProfiles(list) {
 localStorage.setItem("iffa_dz_profiles", JSON.stringify(Array.isArray(list) ? list : []));
+}
+function getProfileByCode(code) {
+const clean = String(code || "").trim();
+if (!clean) return null;
+return getProfiles().find(p => String(p.code || "").trim() === clean) || null;
+}
+function buildGuardianDispatchText(req, targetProfile) {
+const isPoly = targetProfile && targetProfile.maritalStatus === "متزوج يريد التعدد";
+return [
+"🌿 *إحالة طلب تواصل شرعي — منصة العفة*",
+`• رقم الطلب: ${req.id}`,
+`• الملف المستهدف: ${req.targetCode}`,
+`• رمز المتقدم: ${req.requesterCode || "غير محدد"}`,
+isPoly ? "• تنبيه: المتقدم متزوج يريد التعدد" : null,
+`• نبذة الطلب: ${req.introMessage || "—"}`,
+"• التنسيق يتم عبر صفحة الولي الخاصة وبضوابط الأسرة."
+].filter(Boolean).join("\n");
+}
+function openGuardianWhatsAppByReqId(reqId) {
+const req = getRequests().find(r => r.id === reqId);
+if (!req) return;
+const target = getProfileByCode(req.targetCode);
+const text = buildGuardianDispatchText(req, target);
+const phone = normalizeDzPhone(target && target.guardianPhone ? target.guardianPhone : "");
+if (phone) {
+window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+} else {
+openWhatsAppShare(text);
+}
+}
+function openGuardianTelegramByReqId(reqId) {
+const req = getRequests().find(r => r.id === reqId);
+if (!req) return;
+const target = getProfileByCode(req.targetCode);
+const text = buildGuardianDispatchText(req, target);
+openTelegramShare(text);
+}
+function copyGuardianDispatchByReqId(reqId) {
+const req = getRequests().find(r => r.id === reqId);
+if (!req) return;
+const target = getProfileByCode(req.targetCode);
+copyText(buildGuardianDispatchText(req, target));
 }
 function getRequests() {
 try {
@@ -1371,6 +1418,14 @@ nextBtn.style.display = currentStep === totalSteps ? "none" : "block";
 if (currentStep === 5) renderStep5SummaryPreview();
 saveFormDraft();
 }
+function getSelectedDispatchChannel() {
+const wantTg = !!document.getElementById("sendTelegramCheck")?.checked;
+const wantWa = !!document.getElementById("sendWhatsAppCheck")?.checked;
+if (wantTg && wantWa) return "both";
+if (wantWa) return "whatsapp";
+if (wantTg) return "telegram";
+return "";
+}
 function buildProfileObject() {
 const gender = document.getElementById("genderInput").value;
 const maritalStatus = document.getElementById("maritalStatusInput").value;
@@ -1386,10 +1441,14 @@ const guardianKey = (prev && prev.guardianKey) || randomKey();
 const ownerKey = (prev && prev.ownerKey) || (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, "") : (Math.random().toString(36).slice(2) + Date.now().toString(36) + Math.random().toString(36).slice(2)).padEnd(24, "x"));
 const guardianSummary = getGuardianSummaryText(gender);
 const guardianPhone = gender === "أنثى" ? normalizeDzPhone(document.getElementById("guardianPhoneInput")?.value || "") : "";
+const contactHint = (document.getElementById("contactHintInput")?.value || "").trim() || (prev && prev.contactHint) || "";
+const dispatchChannel = getSelectedDispatchChannel() || (prev && prev.dispatchChannel) || "";
 return {
 code,
 ownerKey,
 guardianKey,
+contactHint,
+dispatchChannel,
 gender,
 guardianInfo: guardianSummary,
 guardianPhone,
@@ -1417,7 +1476,7 @@ prefMaxAge: Number(document.getElementById("prefMaxAgeInput").value) || 40,
 prefMarital,
 acceptsPolygyny,
 status: "قيد المراجعة",
-paymentRef: "بانتظار التأكيد",
+paymentRef: "بانتظار تأكيد الإرسال",
 createdAt: new Date().toISOString()
 };
 }
@@ -1446,7 +1505,7 @@ lines.push(
 `• *${isFemale ? "نبذتها" : "نبذته"}:* ${p.bioAbout || "—"}`,
 `• *${isFemale ? "تصوّرها" : "تصوّره"}:* ${p.bioVision || "—"}`,
 `• *${partnerLabel}:* ${p.prefMarital} (${p.prefMinAge} - ${p.prefMaxAge} سنة)${isFemale && p.acceptsPolygyny ? " — أقبل التعدد" : ""}`,
-`• *حالة الملف ومرجع الدفع:* ${p.status || "قيد المراجعة"} | ${p.paymentRef || "بانتظار التأكيد"}`
+`• *حالة الملف ومرجع الدفع:* ${p.status || "قيد المراجعة"} | ${p.paymentRef || "بانتظار تأكيد الإرسال"}`
 );
 return lines.join("\n");
 }
@@ -1538,20 +1597,18 @@ closeModal();
 showToast("حُفظ التعديل محلياً؛ اربط الخادم لاعتماده رسمياً");
 return;
 }
+const seriousnessIntent =
+updated.seriousnessIntent ||
+(updated.gender === "أنثى"
+? "جادة ومستعدة للارتباط الشرعي والأسري قريباً"
+: "جاد ومستعد للارتباط الشرعي والأسري قريباً");
+const dispatchChannel = updated.dispatchChannel || "whatsapp";
 const r = await apiCall({
-type: "profile_update",
+type: "profile",
 data: {
-code: myP.code,
-ownerKey: myP.ownerKey,
-updates: {
-profession: updated.profession,
-housingType: updated.housingType,
-relocation: updated.relocation,
-bioAbout: updated.bioAbout,
-bioVision: updated.bioVision,
-bioPartner: updated.bioPartner,
-updatedAt: updated.updatedAt
-}
+...updated,
+seriousnessIntent,
+dispatchChannel
 }
 });
 if (!r || !r.ok) {
@@ -1560,6 +1617,8 @@ return;
 }
 recordEditRequest(myP, updated, true);
 updated.status = r.status || "قيد المراجعة";
+updated.seriousnessIntent = seriousnessIntent;
+updated.dispatchChannel = dispatchChannel;
 lastSubmittedProfile = updated;
 storeProfileLocally(updated);
 refreshAfterProfile();
@@ -1569,9 +1628,16 @@ showToast("تم إرسال تعديل ملفك للمراجعة");
 async function submitFormFinal() {
 if (!validateStep(1) || !validateStep(3) || !validateStep(4)) return;
 if (!getScriptUrl()) { showToast("التسجيل متوقف مؤقتاً: يجب ربط المنصة بخادم Google Apps Script أولاً"); return; }
+const dispatchChannel = getSelectedDispatchChannel();
+if (!dispatchChannel) {
+showToast("يجب اختيار الإرسال عبر واتساب الأعمال أو تيليغرام لإتمام التسجيل");
+return;
+}
+saveFormDraft();
 const cdErr = checkSubmissionCooldown();
 if (cdErr) { showToast(cdErr); return; }
 const profile = buildProfileObject();
+profile.dispatchChannel = dispatchChannel;
 profile.seriousnessIntent = document.getElementById("seriousnessIntentInput") ? document.getElementById("seriousnessIntentInput").value : "";
 const box = document.getElementById("generatedCodeBox");
 box.textContent = "جارٍ إرسال ملفك بأمان إلى الخادم...";
@@ -1581,25 +1647,23 @@ try {
 const r = await sendToCloud("profile", profile);
 if (!r || !r.ok || !r.code) {
 box.textContent = "لم يتم حفظ الملف. تحقق من الاتصال بالخادم ثم أعد المحاولة.";
-showToast(r && r.error === "duplicate" ? "يوجد ملف سابق بهذا الرمز؛ حدّث الصفحة وحاول مجدداً" : "تعذّر الحفظ على الخادم؛ لم تُحفظ بياناتك محلياً كبديل مضلل");
+showToast(r && r.error === "dispatch_channel_required" ? "يجب اختيار واتساب الأعمال أو تيليغرام" : (r && r.error === "duplicate" ? "يوجد ملف سابق بهذا الرمز؛ حدّث الصفحة وحاول مجدداً" : "تعذّر الحفظ على الخادم؛ لم تُحفظ بياناتك محلياً كبديل مضلل"));
 return;
 }
 profile.code = r.code;
 profile.status = r.status || "قيد المراجعة";
-profile.paymentRef = "بانتظار التأكيد";
+profile.paymentRef = "بانتظار تأكيد الإرسال";
 lastSubmittedProfile = profile;
 storeProfileLocally(profile);
-box.textContent = `تم استلام ملفك على الخادم — رمزك التعريفي: ${profile.code}`;
+box.textContent = `تم حفظ ملفك (${profile.code}) — أكمل إرساله الآن عبر واتساب/تيليغرام لتأكيد المتابعة`;
 document.getElementById("postSubmitActions").classList.remove("hidden");
 refreshAfterProfile();
-const wantTg = document.getElementById("sendTelegramCheck")?.checked;
-const wantWa = document.getElementById("sendWhatsAppCheck")?.checked;
 const shareMessage = formatProfileMessage(profile);
-if (wantTg && wantWa) { openTelegramShare(shareMessage); setTimeout(() => openWhatsAppShare(shareMessage), 500); }
-else if (wantTg) openTelegramShare(shareMessage);
-else if (wantWa) openWhatsAppShare(shareMessage);
+if (dispatchChannel === "both") { openTelegramShare(shareMessage); setTimeout(() => openWhatsAppShare(shareMessage), 500); }
+else if (dispatchChannel === "telegram") openTelegramShare(shareMessage);
+else if (dispatchChannel === "whatsapp") openWhatsAppShare(shareMessage);
 try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (e) {}
-showToast("تم حفظ ملفك على قاعدة البيانات وإرساله للمراجعة");
+showToast("تم حفظ ملفك وفتح قناة الإرسال المختارة");
 } catch (e) {
 box.textContent = "تعذّر الاتصال بالخادم. لم يتم تأكيد التسجيل.";
 showToast("فشل الاتصال؛ أعد المحاولة لاحقاً");
@@ -1899,7 +1963,7 @@ openModal(`طلب تواصل شرعي — الملف ${targetCode}`, `
 <textarea id="reqIntro" rows="2" placeholder="العمر، الولاية، المهنة، وجدّية الطلب..." class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs"></textarea>
 </div>
 <div>
-<label class="block text-xs font-bold mb-1">مرجع الدفع / ملاحظة (اختياري)</label>
+<label class="block text-xs font-bold mb-1">مرجع الدفع / ملاحظة التحويل (إجباري — 4 أحرف فأكثر)</label>
 <input type="text" id="reqPayRef" placeholder="رقم العملية أو تاريخ التحويل" class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs" />
 </div>
 <button type="button" onclick="submitContactRequest('${targetCode}')" class="w-full py-2.5 px-4 rounded-xl bg-emeraldDeep text-white font-bold text-xs">
@@ -1994,7 +2058,7 @@ mine.forEach(m => {
 const u = updates.find(x => x.id === m.id);
 if (!u) return;
 if (normReqStatus(u.status) !== normReqStatus(m.status) || (u.note || "") !== (m.note || "")) changed++;
-m.status = u.status; m.note = u.note || ""; m.updatedAt = u.updatedAt || m.updatedAt;
+m.status = u.status; m.note = u.note || ""; m.updatedAt = u.updatedAt || u.updatedAt;
 });
 saveMyRequests(mine);
 renderMyRequests();
@@ -2355,7 +2419,7 @@ const profiles = getProfiles();
 const requests = getRequests();
 document.getElementById("adminStatsText").textContent = `الملفات: ${profiles.length} • طلبات التواصل: ${requests.length}`;
 
-const pStates = ["الكل", "قيد المراجعة", "معتمد", "مؤرشف"];
+const pStates = ["الكل", "قيد المراجعة", "معتمد", "مرفوض", "موقوف", "مؤرشف"];
 const pFilterBar = document.getElementById("adminProfileFilterBar");
 if (pFilterBar) {
 pFilterBar.innerHTML = pStates.map(st => `<button type="button" onclick="setAdminProfileFilter('${st}')" class="px-2.5 py-1 rounded-xl ${adminProfileFilter === st ? "bg-emeraldDeep text-white" : "bg-ivoryBg text-inkDark"}">${st}</button>`).join("");
@@ -2367,14 +2431,18 @@ pListEl.innerHTML = filteredProfiles.length === 0
 ? `<div class="bg-white rounded-2xl p-4 text-center text-xs text-inkMuted border border-[#DCE5E0]">لا توجد ملفات ضمن هذا التصنيف.</div>`
 : filteredProfiles.map(({ p, i }) => `
 <div class="bg-white rounded-2xl p-3.5 shadow-card border border-[#DCE5E0] flex items-center justify-between gap-2 text-xs">
-<div>
+<div class="space-y-0.5">
 <div class="font-extrabold text-emeraldDeep">${esc(p.code)} — ${esc(p.gender)} (${esc(p.age)} سنة)</div>
 <div class="text-inkMuted">${esc(p.currentWilaya)} • ${esc(p.maritalStatus)}${p.gender === "أنثى" && p.acceptsPolygyny ? " • تقبل التعدد" : ""}</div>
+${p.dispatchChannel ? `<div class="text-[11px] text-inkMuted">قناة الإرسال: <strong>${esc(p.dispatchChannel)}</strong></div>` : ""}
+${p.contactHint ? `<div class="text-[11px] text-emeraldDeep font-semibold">تواصل سري: ${esc(p.contactHint)}</div>` : ""}
 ${p.guardianPhone ? `<div class="text-emeraldDeep font-semibold">هاتف الولي: <span dir="ltr">${esc(p.guardianPhone)}</span></div>` : ""}
 </div>
 <select onchange="updateProfileStatus(${i}, this.value)" class="px-2 py-1.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs font-bold">
 <option value="قيد المراجعة" ${p.status === "قيد المراجعة" ? "selected" : ""}>قيد المراجعة</option>
 <option value="معتمد" ${p.status === "معتمد" ? "selected" : ""}>معتمد</option>
+<option value="مرفوض" ${p.status === "مرفوض" ? "selected" : ""}>مرفوض</option>
+<option value="موقوف" ${p.status === "موقوف" ? "selected" : ""}>موقوف</option>
 <option value="مؤرشف" ${p.status === "مؤرشف" ? "selected" : ""}>مؤرشف</option>
 </select>
 </div>
@@ -2394,6 +2462,10 @@ rListEl.innerHTML = filteredRequests.length === 0
 : filteredRequests.map(({ r, idx }) => {
 const st = normReqStatus(r.status);
 const opts = ["جديد", "قيد التنسيق", "تم", "مغلق"].map(o => `<option value="${o}" ${o === st ? "selected" : ""}>${o}</option>`).join("");
+const targetProf = getProfileByCode(r.targetCode);
+const guardianPhoneBadge = (targetProf && targetProf.guardianPhone)
+? `<p class="text-[11px] text-emeraldDeep font-semibold">هاتف الولي: <span dir="ltr">${esc(targetProf.guardianPhone)}</span></p>`
+: `<p class="text-[11px] text-inkMuted">هاتف الولي: غير مسجّل في الملف (سيُستخدم رقم واتساب الأعمال)</p>`;
 return `
 <div class="bg-white rounded-2xl p-3.5 shadow-card border border-[#DCE5E0] text-xs space-y-1.5">
 <div class="flex justify-between font-extrabold text-emeraldDeep">
@@ -2401,9 +2473,15 @@ return `
 <span>${esc(st)}</span>
 </div>
 <p><strong>المتقدم:</strong> ${esc(r.requesterCode)} | <strong>الدفع:</strong> ${esc(r.paymentRef)}</p>
+${guardianPhoneBadge}
 <p class="text-inkMuted">${esc(r.introMessage)}</p>
 ${r.guardian ? `<p class="p-2 rounded-lg ${r.guardian === "approved" ? "bg-sageSoft" : "bg-red-50"}"><strong>قرار الولي:</strong> ${r.guardian === "approved" ? "وافق" : "اعتذر"}${r.guardianNote ? " — " + esc(r.guardianNote) : ""}</p>` : ""}
 <p class="text-[10px] text-inkMuted">«قيد التنسيق» تُظهر الطلب لوليّ المرأة ليقرّر فيه.</p>
+<div class="grid grid-cols-3 gap-1.5 pt-1">
+<button type="button" onclick="openGuardianWhatsAppByReqId('${esc(r.id)}')" class="py-1.5 px-2 rounded-xl bg-[#128C7E] text-white font-bold text-[11px]">واتساب الولي</button>
+<button type="button" onclick="openGuardianTelegramByReqId('${esc(r.id)}')" class="py-1.5 px-2 rounded-xl bg-[#0088cc] text-white font-bold text-[11px]">تيليغرام</button>
+<button type="button" onclick="copyGuardianDispatchByReqId('${esc(r.id)}')" class="py-1.5 px-2 rounded-xl bg-ivoryBg border border-emeraldDeep/30 text-emeraldDeep font-bold text-[11px]">نسخ النص</button>
+</div>
 <select id="reqStatus-${idx}" class="w-full px-2 py-1.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs font-bold">${opts}</select>
 <input type="text" id="reqNote-${idx}" value="${esc(r.note || "")}" maxlength="300" placeholder="ملاحظة تظهر لصاحب الطلب (اختياري)" class="w-full px-2.5 py-1.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs" />
 <button type="button" onclick="updateRequestStatus(${idx})" class="w-full px-3 py-1.5 rounded-xl bg-emeraldDeep text-white font-bold text-[11px]">
@@ -2534,6 +2612,9 @@ const draft = {
 step: currentStep,
 gender: document.getElementById("genderInput")?.value || "ذكر",
 seriousnessIntent: document.getElementById("seriousnessIntentInput")?.value || "",
+contactHint: document.getElementById("contactHintInput")?.value || "",
+sendTelegram: !!document.getElementById("sendTelegramCheck")?.checked,
+sendWhatsApp: !!document.getElementById("sendWhatsAppCheck")?.checked,
 age: document.getElementById("ageInput")?.value || "",
 height: document.getElementById("heightInput")?.value || "",
 weight: document.getElementById("weightInput")?.value || "",
@@ -2576,6 +2657,9 @@ if (!d || typeof d !== "object") return;
 if (d.gender) selectGender(d.gender);
 const setVal = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined && v !== "") el.value = v; };
 setVal("seriousnessIntentInput", d.seriousnessIntent);
+setVal("contactHintInput", d.contactHint);
+if (document.getElementById("sendTelegramCheck")) document.getElementById("sendTelegramCheck").checked = !!d.sendTelegram;
+if (document.getElementById("sendWhatsAppCheck")) document.getElementById("sendWhatsAppCheck").checked = !!d.sendWhatsApp;
 setVal("ageInput", d.age);
 setVal("heightInput", d.height);
 setVal("weightInput", d.weight);
@@ -2626,6 +2710,7 @@ box.innerHTML = `
 <p>• <strong>السكن:</strong> ${esc(p.housingType)}</p>
 <p>• <strong>الموقف من عمل المرأة:</strong> ${esc(p.workStance)}</p>
 <p>• <strong>المفضّل للطرف الآخر:</strong> ${esc(p.prefMarital)}${p.gender === "أنثى" && p.acceptsPolygyny ? " (تقبل التعدد)" : ""}</p>
+${p.contactHint ? `<p>• <strong>تواصل سري للإدارة:</strong> ${esc(p.contactHint)}</p>` : ""}
 ${p.gender === "أنثى" ? `<p>• <strong>الوليّ الشرعي:</strong> ${esc(p.guardianInfo || "لم يُحدَّد بعد")} (الهاتف محفوظ بسرية للإدارة)</p>` : ""}
 `;
 }
