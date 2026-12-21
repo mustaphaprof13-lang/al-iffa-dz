@@ -127,6 +127,14 @@ background: #B88B3A;
 border-radius: 9999px;
 }
 </style>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#7b1e3a" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js'); });
+}
+</script>
 </head>
 <body class="flex flex-col items-center justify-start">
 <div class="w-full max-w-md sm:max-w-lg bg-ivoryBg shadow-soft flex flex-col min-h-screen relative border-x border-[#DCE5E0]">
