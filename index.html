@@ -683,12 +683,15 @@ class="w-full px-3 py-2.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs 
 </div>
 </div>
 <!-- تبويبات فرعية داخل الإدارة -->
-<div class="grid grid-cols-3 gap-1.5 bg-sandSoft/70 p-1 rounded-2xl text-xs font-bold">
+<div class="grid grid-cols-4 gap-1.5 bg-sandSoft/70 p-1 rounded-2xl text-[11px] font-bold">
 <button type="button" onclick="switchAdminSubtab('profiles')" id="subtab-profiles" class="admin-subtab py-2 rounded-xl bg-white text-emeraldDeep shadow-xs">
 الملفات
 </button>
 <button type="button" onclick="switchAdminSubtab('requests')" id="subtab-requests" class="admin-subtab py-2 rounded-xl text-inkMuted">
 الطلبات
+</button>
+<button type="button" onclick="switchAdminSubtab('edits')" id="subtab-edits" class="admin-subtab py-2 rounded-xl text-inkMuted">
+التعديلات
 </button>
 <button type="button" onclick="switchAdminSubtab('settings')" id="subtab-settings" class="admin-subtab py-2 rounded-xl text-inkMuted">
 الربط والنسخ
@@ -701,6 +704,9 @@ class="w-full px-3 py-2.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs 
 <div id="adminSubtab-requests" class="admin-subpanel hidden space-y-2.5">
 <div id="adminRequestFilterBar" class="flex flex-wrap gap-1.5 bg-white p-2.5 rounded-2xl border border-[#DCE5E0] text-[11px] font-bold"></div>
 <div id="adminRequestsList" class="space-y-2.5"></div>
+</div>
+<div id="adminSubtab-edits" class="admin-subpanel hidden space-y-2.5">
+<div id="adminEditsList" class="space-y-2.5"></div>
 </div>
 <div id="adminSubtab-settings" class="admin-subpanel hidden bg-white rounded-2xl p-4 shadow-card border border-[#DCE5E0] space-y-3">
 <h3 class="text-xs font-extrabold text-emeraldDeep">إعدادات Google Sheets وتيليغرام وواتساب أعمال</h3>
@@ -841,6 +847,15 @@ const totalSteps = 5;
 let selectedValues = ["الصدق والأمانة", "التفاهم والحوار"];
 let lastSubmittedProfile = null;
 let isAdminLoggedIn = false;
+let editingProfileCode = "";
+const EDIT_FIELD_LABELS = {
+profession: "المهنة",
+housingType: "السكن",
+relocation: "الانتقال",
+bioAbout: "النبذة الشخصية",
+bioVision: "تصوّر الحياة الزوجية",
+bioPartner: "صفات الشريك المطلوبة"
+};
 function getSettings() {
 try {
 const saved = JSON.parse(localStorage.getItem("iffa_dz_settings") || "{}");
@@ -869,6 +884,36 @@ return [];
 function saveRequests(list) {
 localStorage.setItem("iffa_dz_requests", JSON.stringify(list));
 updateAdminBadge();
+}
+function getEditRequests() {
+try {
+return JSON.parse(localStorage.getItem("iffa_dz_edit_requests") || "[]");
+} catch (e) {
+return [];
+}
+}
+function saveEditRequests(list) {
+localStorage.setItem("iffa_dz_edit_requests", JSON.stringify(list));
+}
+function recordEditRequest(oldP, newP, synced) {
+const fields = ["profession", "housingType", "relocation", "bioAbout", "bioVision", "bioPartner"];
+const diff = {};
+fields.forEach((k) => {
+const before = String(oldP[k] || "").trim();
+const after = String(newP[k] || "").trim();
+if (before !== after) diff[k] = { old: before, new: after };
+});
+const list = getEditRequests();
+list.unshift({
+id: "EDT-" + Date.now().toString(36).toUpperCase(),
+code: oldP.code,
+status: synced ? "بانتظار المراجعة" : "محلي (غير متزامن)",
+diff,
+oldSnapshot: oldP,
+newSnapshot: newP,
+createdAt: new Date().toISOString()
+});
+saveEditRequests(list);
 }
 function showToast(msg) {
 const box = document.getElementById("toastBox");
@@ -1421,6 +1466,106 @@ updateUserStatusBanner();
 renderMyProfile();
 renderMatches();
 }
+function openEditProfileModal() {
+const myP = JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null");
+if (!myP || !myP.code) {
+showToast("لا يوجد ملف محفوظ لتعديله");
+return;
+}
+editingProfileCode = myP.code;
+openModal(`تعديل بيانات الملف (${esc(myP.code)})`, `
+<div class="space-y-2.5 text-xs">
+<p class="text-inkMuted leading-relaxed">
+يُحفظ التعديل مع الحفاظ على رمزك التعريفي (<strong>${esc(myP.code)}</strong>)، وقد يعود الملف للمراجعة الإدارية دون تكرار رسوم الاعتماد.
+</p>
+<div>
+<label class="block font-bold mb-1">المهنة</label>
+<input type="text" id="editProfession" value="${esc(myP.profession || "")}" class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg" />
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="block font-bold mb-1">السكن</label>
+<input type="text" id="editHousing" value="${esc(myP.housingType || "")}" class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg" />
+</div>
+<div>
+<label class="block font-bold mb-1">الانتقال</label>
+<input type="text" id="editRelocation" value="${esc(myP.relocation || "")}" class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg" />
+</div>
+</div>
+<div>
+<label class="block font-bold mb-1">النبذة الشخصية</label>
+<textarea id="editBioAbout" rows="2" class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg">${esc(myP.bioAbout || "")}</textarea>
+</div>
+<div>
+<label class="block font-bold mb-1">تصوّر الحياة الزوجية</label>
+<textarea id="editBioVision" rows="2" class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg">${esc(myP.bioVision || "")}</textarea>
+</div>
+<div>
+<label class="block font-bold mb-1">صفات الشريك المطلوبة</label>
+<textarea id="editBioPartner" rows="2" class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg">${esc(myP.bioPartner || "")}</textarea>
+</div>
+<button type="button" onclick="submitProfileEdit()" class="w-full py-2.5 px-4 rounded-xl bg-emeraldDeep text-white font-bold">
+حفظ وإرسال التعديل للمراجعة
+</button>
+</div>
+`);
+}
+async function submitProfileEdit() {
+const myP = JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null");
+if (!myP || !myP.code || !myP.ownerKey) {
+showToast("تعذّر التحقق من ملكية الملف");
+return;
+}
+const updated = {
+...myP,
+profession: (document.getElementById("editProfession")?.value || "").trim(),
+housingType: (document.getElementById("editHousing")?.value || "").trim(),
+relocation: (document.getElementById("editRelocation")?.value || "").trim(),
+bioAbout: (document.getElementById("editBioAbout")?.value || "").trim(),
+bioVision: (document.getElementById("editBioVision")?.value || "").trim(),
+bioPartner: (document.getElementById("editBioPartner")?.value || "").trim(),
+updatedAt: new Date().toISOString()
+};
+if (updated.profession.length < 3 || updated.bioAbout.length < 20) {
+showToast("يرجى إدخال مهنة واضحة ونبذة لا تقل عن 20 حرفاً");
+return;
+}
+if (!getScriptUrl()) {
+recordEditRequest(myP, updated, false);
+storeProfileLocally({ ...updated, status: "بانتظار مزامنة التعديل" });
+refreshAfterProfile();
+closeModal();
+showToast("حُفظ التعديل محلياً؛ اربط الخادم لاعتماده رسمياً");
+return;
+}
+const r = await apiCall({
+type: "profile_update",
+data: {
+code: myP.code,
+ownerKey: myP.ownerKey,
+updates: {
+profession: updated.profession,
+housingType: updated.housingType,
+relocation: updated.relocation,
+bioAbout: updated.bioAbout,
+bioVision: updated.bioVision,
+bioPartner: updated.bioPartner,
+updatedAt: updated.updatedAt
+}
+}
+});
+if (!r || !r.ok) {
+showToast(r && r.error === "unauthorized" ? "تعذّر التحقق من رمز ملكية الملف" : "تعذّر حفظ التعديل على الخادم");
+return;
+}
+recordEditRequest(myP, updated, true);
+updated.status = r.status || "قيد المراجعة";
+lastSubmittedProfile = updated;
+storeProfileLocally(updated);
+refreshAfterProfile();
+closeModal();
+showToast("تم إرسال تعديل ملفك للمراجعة");
+}
 async function submitFormFinal() {
 if (!validateStep(1) || !validateStep(3) || !validateStep(4)) return;
 if (!getScriptUrl()) { showToast("التسجيل متوقف مؤقتاً: يجب ربط المنصة بخادم Google Apps Script أولاً"); return; }
@@ -1519,8 +1664,7 @@ let j = null; try { j = JSON.parse(txt); } catch (e) {}
 if (j && j.ok) { out.className = "text-[11px] font-semibold text-emeraldDeep"; out.textContent = "✅ الخادم يعمل (قراءة ناجحة)."; }
 else { out.className = "text-[11px] font-semibold text-red-600"; out.textContent = "⚠️ وصلنا للخادم لكن الرد غير صحيح: " + txt.slice(0, 120).replace(/\s+/g, " "); }
 } catch (e) {
-out.className = "text-[11px] font-semibold text-red-600";
-out.textContent = "❌ تعذّر الاتصال: " + (e && e.message ? e.message : e) + " — راجع نشر Apps Script (الوصول: أي شخص).";
+out.className = "text-[11px] font-semibold text-red-600"; out.textContent = "❌ تعذّر الاتصال: " + (e && e.message ? e.message : e) + " — راجع نشر Apps Script (الوصول: أي شخص).";
 }
 }
 function sendToCloud(type, data) {
@@ -2016,6 +2160,9 @@ card.innerHTML = `
 <p><strong>الحالة:</strong> ${myP.maritalStatus} | ${myP.profession}</p>
 ${myP.gender === "أنثى" && myP.acceptsPolygyny ? `<p><strong>التعدد:</strong> تقبل التعدد</p>` : ""}
 </div>
+<button type="button" onclick="openEditProfileModal()" class="w-full py-2 px-3 rounded-xl border border-emeraldDeep/30 bg-ivoryBg text-emeraldDeep font-bold text-xs hover:bg-sageSoft transition">
+تعديل بيانات الاستمارة
+</button>
 ${myP.gender === "أنثى" && myP.guardianKey ? `
 <div class="p-3 rounded-xl bg-sandGold/10 border border-sandGold/40 space-y-2">
 <p class="text-xs font-extrabold text-emeraldDeep">رابط وليّي الخاص</p>
@@ -2122,6 +2269,7 @@ btn.className = `admin-subtab py-2 rounded-xl text-xs font-bold ${active ? "bg-w
 document.querySelectorAll(".admin-subpanel").forEach(panel => {
 panel.classList.toggle("hidden", panel.id !== "adminSubtab-" + name);
 });
+if (name === "edits") renderAdminEdits();
 }
 function setAdminProfileFilter(st) {
 adminProfileFilter = st;
@@ -2130,6 +2278,77 @@ renderAdminDashboard();
 function setAdminRequestFilter(st) {
 adminRequestFilter = st;
 renderAdminDashboard();
+}
+function renderAdminEdits() {
+const el = document.getElementById("adminEditsList");
+if (!el) return;
+const edits = getEditRequests();
+if (!edits.length) {
+el.innerHTML = `<div class="bg-white rounded-2xl p-4 text-center text-xs text-inkMuted border border-[#DCE5E0]">لا توجد طلبات تعديل مسجلة حالياً.</div>`;
+return;
+}
+el.innerHTML = edits.map((item, idx) => {
+const entries = Object.entries(item.diff || {});
+const diffHtml = entries.length
+? entries.map(([key, val]) => `
+<div class="p-2.5 rounded-xl bg-ivoryBg border border-[#DCE5E0] space-y-1.5">
+<div class="font-extrabold text-emeraldDeep">${esc(EDIT_FIELD_LABELS[key] || key)}</div>
+<div class="p-2 rounded-lg bg-red-50 text-red-800 line-through">${esc(val.old || "—")}</div>
+<div class="p-2 rounded-lg bg-sageSoft text-emeraldDeep font-semibold">${esc(val.new || "—")}</div>
+</div>
+`).join("")
+: `<p class="text-inkMuted">لا توجد فروقات نصية مسجلة.</p>`;
+const actionable = item.status !== "معتمد" && item.status !== "مرفوض";
+return `
+<div class="bg-white rounded-2xl p-3.5 shadow-card border border-[#DCE5E0] text-xs space-y-2.5">
+<div class="flex items-center justify-between font-extrabold text-emeraldDeep">
+<span>${esc(item.id)} • ${esc(item.code)}</span>
+<span class="px-2 py-0.5 rounded-lg text-[10px] ${item.status === "معتمد" ? "bg-sageSoft" : item.status === "مرفوض" ? "bg-red-50 text-red-700" : "bg-sandGold/20"}">${esc(item.status)}</span>
+</div>
+<div class="space-y-2">${diffHtml}</div>
+${actionable ? `
+<div class="grid grid-cols-2 gap-2">
+<button type="button" onclick="decideEditRequest(${idx}, 'approve')" class="py-2 rounded-xl bg-emeraldDeep text-white font-bold">اعتماد التعديل</button>
+<button type="button" onclick="decideEditRequest(${idx}, 'reject')" class="py-2 rounded-xl border border-red-300 text-red-700 font-bold bg-white">رفض وإرجاع</button>
+</div>
+` : ""}
+</div>
+`;
+}).join("");
+}
+async function decideEditRequest(idx, action) {
+const edits = getEditRequests();
+const item = edits[idx];
+if (!item) return;
+const profiles = getProfiles();
+const pIdx = profiles.findIndex((p) => p.code === item.code);
+if (action === "approve") {
+if (pIdx >= 0) {
+profiles[pIdx] = { ...profiles[pIdx], ...item.newSnapshot, status: "معتمد" };
+saveProfiles(profiles);
+}
+const myP = JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null");
+if (myP && myP.code === item.code) {
+localStorage.setItem("iffa_dz_my_profile", JSON.stringify({ ...myP, ...item.newSnapshot, status: "معتمد" }));
+}
+if (adminSession) {
+await apiCall({ type: "admin_set_status", session: adminSession, code: item.code, status: "معتمد" });
+}
+item.status = "معتمد";
+showToast(`تم اعتماد تعديل الملف ${item.code}`);
+} else {
+if (pIdx >= 0 && item.oldSnapshot) {
+profiles[pIdx] = { ...profiles[pIdx], ...item.oldSnapshot };
+saveProfiles(profiles);
+}
+item.status = "مرفوض";
+showToast(`تم رفض التعديل وإبقاء النص السابق للملف ${item.code}`);
+}
+saveEditRequests(edits);
+renderAdminEdits();
+renderAdminDashboard();
+renderMatches();
+renderMyProfile();
 }
 function renderAdminDashboard() {
 const profiles = getProfiles();
@@ -2193,6 +2412,7 @@ ${r.guardian ? `<p class="p-2 rounded-lg ${r.guardian === "approved" ? "bg-sageS
 </div>`;
 }).join("");
 }
+renderAdminEdits();
 }
 async function updateProfileStatus(index, newStatus) {
 if (!adminSession) { showToast("يلزم تسجيل دخول الإدارة عبر الخادم"); return; }
