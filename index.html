@@ -783,7 +783,7 @@ class="w-full px-3 py-2.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs 
 </div>
 </div>
 </section>
-<p id="buildStamp" class="text-center text-[10px] text-inkMuted pt-2" dir="ltr">build 2026-12-22 · synced-2.1.8</p>
+<p id="buildStamp" class="text-center text-[10px] text-inkMuted pt-2" dir="ltr">build 2026-12-22 · synced-2.1.9</p>
 </main>
 <!-- نافذة حوار مخصصة (بديل آمن لـ alert و confirm) -->
 <div id="modalOverlay" class="fixed inset-0 bg-inkDark/60 backdrop-blur-xs z-[10000] hidden items-end sm:items-center justify-center p-3">
@@ -2435,12 +2435,18 @@ const profiles = getProfiles();
 const requests = getRequests();
 document.getElementById("adminStatsText").textContent = `الملفات: ${profiles.length} • طلبات التواصل: ${requests.length}`;
 
-const pStates = ["الكل", "قيد المراجعة", "معتمد", "مرفوض", "موقوف", "مؤرشف"];
+const pStates = ["الكل", "غير مدفوعة", "قيد المراجعة", "معتمد", "مرفوض", "موقوف", "مؤرشف"];
+const deletableCount = profiles.filter(canDeleteProfile_).length;
 const pFilterBar = document.getElementById("adminProfileFilterBar");
 if (pFilterBar) {
-pFilterBar.innerHTML = pStates.map(st => `<button type="button" onclick="setAdminProfileFilter('${st}')" class="px-2.5 py-1 rounded-xl ${adminProfileFilter === st ? "bg-emeraldDeep text-white" : "bg-ivoryBg text-inkDark"}">${st}</button>`).join("");
+pFilterBar.innerHTML = pStates.map(st => `<button type="button" onclick="setAdminProfileFilter('${st}')" class="px-2.5 py-1 rounded-xl ${adminProfileFilter === st ? "bg-emeraldDeep text-white" : "bg-ivoryBg text-inkDark"}">${st}</button>`).join("")
++ (deletableCount > 0 ? `<button type="button" onclick="bulkDeleteInactiveProfiles()" class="px-2.5 py-1 rounded-xl bg-red-700 text-white mr-auto">حذف غير المؤكدة (${deletableCount})</button>` : "");
 }
-const filteredProfiles = profiles.map((p, i) => ({ p, i })).filter(({ p }) => adminProfileFilter === "الكل" || (p.status || "قيد المراجعة") === adminProfileFilter);
+const filteredProfiles = profiles.map((p, i) => ({ p, i })).filter(({ p }) => {
+if (adminProfileFilter === "الكل") return true;
+if (adminProfileFilter === "غير مدفوعة") return isProfileUnpaid_(p);
+return (p.status || "قيد المراجعة") === adminProfileFilter;
+});
 const pListEl = document.getElementById("adminProfilesList");
 if (pListEl) {
 pListEl.innerHTML = filteredProfiles.length === 0
@@ -2450,10 +2456,12 @@ pListEl.innerHTML = filteredProfiles.length === 0
 <div class="space-y-0.5">
 <div class="font-extrabold text-emeraldDeep">${esc(p.code)} — ${esc(p.gender)} (${esc(p.age)} سنة)</div>
 <div class="text-inkMuted">${esc(p.currentWilaya)} • ${esc(p.maritalStatus)}${p.gender === "أنثى" && p.acceptsPolygyny ? " • تقبل التعدد" : ""}</div>
+<div class="text-[10px] ${isProfileUnpaid_(p) ? "text-red-700 font-bold" : "text-inkMuted"}">الدفع: ${esc(p.paymentRef || "بانتظار تأكيد الإرسال")}</div>
 ${p.dispatchChannel ? `<div class="text-[11px] text-inkMuted">قناة الإرسال: <strong>${esc(p.dispatchChannel)}</strong></div>` : ""}
 ${p.contactHint ? `<div class="text-[11px] text-emeraldDeep font-semibold">تواصل سري: ${esc(p.contactHint)}</div>` : ""}
 ${p.guardianPhone ? `<div class="text-emeraldDeep font-semibold">هاتف الولي: <span dir="ltr">${esc(p.guardianPhone)}</span></div>` : ""}
 </div>
+<div class="flex flex-col gap-1.5 shrink-0">
 <select onchange="updateProfileStatus(${i}, this.value)" class="px-2 py-1.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs font-bold">
 <option value="قيد المراجعة" ${p.status === "قيد المراجعة" ? "selected" : ""}>قيد المراجعة</option>
 <option value="معتمد" ${p.status === "معتمد" ? "selected" : ""}>معتمد</option>
@@ -2461,6 +2469,8 @@ ${p.guardianPhone ? `<div class="text-emeraldDeep font-semibold">هاتف الو
 <option value="موقوف" ${p.status === "موقوف" ? "selected" : ""}>موقوف</option>
 <option value="مؤرشف" ${p.status === "مؤرشف" ? "selected" : ""}>مؤرشف</option>
 </select>
+${canDeleteProfile_(p) ? `<button type="button" onclick="deleteProfileFromAdmin('${esc(p.code)}')" class="px-2.5 py-1 rounded-xl bg-red-50 border border-red-300 text-red-700 font-bold text-[11px]">حذف</button>` : ""}
+</div>
 </div>
 `).join("");
 }
@@ -2507,6 +2517,99 @@ ${r.guardian ? `<p class="p-2 rounded-lg ${r.guardian === "approved" ? "bg-sageS
 }).join("");
 }
 renderAdminEdits();
+}
+function isProfileUnpaid_(p) {
+const ref = String(p && p.paymentRef || "").trim();
+if (!ref) return true;
+return /بانتظار|غير مدفوع|لم يدفع|بانتظار تأكيد الإرسال|بانتظار التأكيد/i.test(ref);
+}
+function canDeleteProfile_(p) {
+const st = String(p && p.status || "قيد المراجعة").trim();
+if (["مؤرشف", "مرفوض"].includes(st)) return true;
+if (st === "قيد المراجعة" && isProfileUnpaid_(p)) return true;
+return false;
+}
+function deleteProfileFromAdmin(code) {
+if (!adminSession) { showToast("يلزم تسجيل دخول الإدارة عبر الخادم"); return; }
+const p = getProfileByCode(code);
+if (!p) { showToast("الملف غير موجود"); return; }
+if (!canDeleteProfile_(p)) {
+showToast("يمكن حذف الملفات المؤرشفة أو المرفوضة أو غير المدفوعة فقط");
+return;
+}
+openModal("تأكيد حذف الاستمارة", `
+<div class="space-y-3 text-xs">
+<p class="text-inkDark leading-relaxed">هل أنت متأكد من حذف الاستمارة <strong>${esc(p.code)}</strong> نهائياً من قاعدة البيانات والواجهة؟</p>
+<div class="p-2.5 rounded-xl bg-ivoryBg border border-[#DCE5E0] space-y-1">
+<p><strong>الحالة:</strong> ${esc(p.status || "قيد المراجعة")}</p>
+<p><strong>مرجع الدفع:</strong> ${esc(p.paymentRef || "بانتظار تأكيد الإرسال")}</p>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button type="button" onclick="confirmDeleteProfile('${esc(p.code)}')" class="py-2.5 rounded-xl bg-red-700 text-white font-bold">تأكيد الحذف النهائي</button>
+<button type="button" onclick="closeModal()" class="py-2.5 rounded-xl border border-[#DCE5E0] text-inkDark font-bold bg-white">إلغاء</button>
+</div>
+</div>
+`);
+}
+async function confirmDeleteProfile(code) {
+closeModal();
+if (!adminSession) { showToast("يلزم تسجيل دخول الإدارة عبر الخادم"); return; }
+const r = await apiCall({ type: "admin_delete_profile", session: adminSession, code });
+if (!r || !r.ok) {
+showToast(r && r.error === "cannot_delete_active" ? "لا يمكن حذف ملف معتمد أو نشط" : (lastApiError || "تعذّر حذف الملف على الخادم"));
+return;
+}
+const list = getProfiles().filter(x => x.code !== code);
+saveProfiles(list);
+const myP = JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null");
+if (myP && myP.code === code) {
+localStorage.removeItem("iffa_dz_my_profile");
+updateUserStatusBanner();
+renderMyProfile();
+}
+renderMatches();
+renderAdminDashboard();
+showToast("تم حذف الاستمارة " + code + " نهائياً");
+}
+function bulkDeleteInactiveProfiles() {
+if (!adminSession) { showToast("يلزم تسجيل دخول الإدارة عبر الخادم"); return; }
+const targets = getProfiles().filter(canDeleteProfile_);
+if (!targets.length) {
+showToast("لا توجد استمارات غير مدفوعة أو مؤرشفة أو مرفوضة للحذف");
+return;
+}
+openModal("تنظيف الاستمارات غير المؤكدة", `
+<div class="space-y-3 text-xs">
+<p class="text-inkDark leading-relaxed">سيتم حذف <strong>${targets.length}</strong> استمارة (مؤرشفة، مرفوضة، أو قيد المراجعة بدون دفع مؤكد) نهائياً.</p>
+<div class="grid grid-cols-2 gap-2">
+<button type="button" onclick="confirmBulkDeleteInactive()" class="py-2.5 rounded-xl bg-red-700 text-white font-bold">حذف الكل (${targets.length})</button>
+<button type="button" onclick="closeModal()" class="py-2.5 rounded-xl border border-[#DCE5E0] text-inkDark font-bold bg-white">إلغاء</button>
+</div>
+</div>
+`);
+}
+async function confirmBulkDeleteInactive() {
+closeModal();
+if (!adminSession) { showToast("يلزم تسجيل دخول الإدارة عبر الخادم"); return; }
+const targets = getProfiles().filter(canDeleteProfile_);
+const codes = targets.map(p => p.code);
+const r = await apiCall({ type: "admin_bulk_delete_profiles", session: adminSession, codes });
+if (!r || !r.ok) {
+showToast(lastApiError || "تعذّر الحذف الجماعي على الخادم");
+return;
+}
+const deletedSet = new Set(Array.isArray(r.deleted) ? r.deleted : codes);
+const list = getProfiles().filter(x => !deletedSet.has(x.code));
+saveProfiles(list);
+const myP = JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null");
+if (myP && deletedSet.has(myP.code)) {
+localStorage.removeItem("iffa_dz_my_profile");
+updateUserStatusBanner();
+renderMyProfile();
+}
+renderMatches();
+renderAdminDashboard();
+showToast("تم حذف " + deletedSet.size + " استمارة");
 }
 async function updateProfileStatus(index, newStatus) {
 if (!adminSession) { showToast("يلزم تسجيل دخول الإدارة عبر الخادم"); return; }
