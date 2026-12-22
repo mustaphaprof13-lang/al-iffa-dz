@@ -138,7 +138,6 @@ if ('serviceWorker' in navigator) {
 </head>
 <body class="flex flex-col items-center justify-start">
 <div class="w-full max-w-md sm:max-w-lg bg-ivoryBg shadow-soft flex flex-col min-h-screen relative border-x border-[#DCE5E0]">
-<!-- الرأس العلوي -->
 <header class="hero-banner text-white px-4 pt-4 pb-5 rounded-b-3xl shadow-md relative overflow-hidden">
 <div class="flex items-center justify-between gap-2 mb-3">
 <div class="flex items-center gap-2.5">
@@ -163,7 +162,6 @@ if ('serviceWorker' in navigator) {
 </button>
 </div>
 </div>
-<!-- شريط التقدم داخل الاستمارة -->
 <div id="stepProgressBox" class="bg-white/10 rounded-2xl p-2.5 border border-white/15">
 <div class="flex items-center justify-between text-[11px] text-sandGoldLight mb-1.5">
 <span id="stepTitleLabel" class="font-bold">الخطوة 1 من 5: الميثاق والبيانات الأساسية</span>
@@ -174,9 +172,8 @@ if ('serviceWorker' in navigator) {
 </div>
 </div>
 </header>
-<!-- شريط التنقل العلوي -->
 <nav class="bottom-nav-fixed">
-<div class="w-full max-w-md sm:max-w-lg mx-auto grid grid-cols-3 gap-1">
+<div id="mainNavGrid" class="w-full max-w-md sm:max-w-lg mx-auto grid grid-cols-3 gap-1">
 <button type="button" onclick="switchTab('form')" id="nav-form" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-emeraldDeep bg-sageSoft font-bold transition">
 <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -205,19 +202,16 @@ if ('serviceWorker' in navigator) {
 </button>
 </div>
 </nav>
-<!-- تنبيه حالة الملف الحالي للمستخدم -->
 <div id="userStatusBanner" class="hidden mx-3.5 sm:mx-5 mt-3 p-3 rounded-2xl bg-sageSoft border border-emeraldDeep/20 text-xs text-emeraldDeep flex items-center justify-between gap-2">
 <div id="userStatusText" class="font-semibold leading-relaxed"></div>
 <button type="button" onclick="switchTab('profile')" class="shrink-0 px-2.5 py-1 rounded-xl bg-emeraldDeep text-white text-[11px] font-bold">
 ملفي
 </button>
 </div>
-<!-- المحتوى الرئيسي -->
 <main class="flex-1 px-3.5 sm:px-5 pt-4 pb-6">
 <!-- 1. استمارة التوافق التفاعلية -->
 <section id="tab-form" class="tab-panel fade-in space-y-4">
 <form id="marriageForm" onsubmit="event.preventDefault(); submitFormFinal();" class="space-y-4">
-<!-- الخطوة 1: الميثاق والبيانات الأساسية -->
 <div class="form-step space-y-3.5" data-step="1">
 <div class="bg-white rounded-2xl p-4 shadow-card border border-[#DCE5E0] space-y-3">
 <div class="flex items-center gap-2 text-emeraldDeep font-extrabold text-sm">
@@ -343,7 +337,6 @@ class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-white text-xs" />
 </div>
 </div>
 </div>
-<!-- الخطوة 2: الموقع والحالة الاجتماعية -->
 <div class="form-step hidden space-y-3.5" data-step="2">
 <div class="bg-white rounded-2xl p-4 shadow-card border border-[#DCE5E0] space-y-3">
 <div class="flex items-center gap-2 text-emeraldDeep font-extrabold text-sm">
@@ -406,7 +399,6 @@ class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-white text-xs" />
 </div>
 </div>
 </div>
-<!-- الخطوة 3: الدراسة والمهنة والسكن والالتزام -->
 <div class="form-step hidden space-y-3.5" data-step="3">
 <div class="bg-white rounded-2xl p-4 shadow-card border border-[#DCE5E0] space-y-3">
 <div class="flex items-center gap-2 text-emeraldDeep font-extrabold text-sm">
@@ -455,7 +447,6 @@ class="w-full px-3 py-2.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs 
 </div>
 </div>
 </div>
-<!-- الخطوة 4: النبذة الشخصية والقيم -->
 <div class="form-step hidden space-y-3.5" data-step="4">
 <div class="bg-white rounded-2xl p-4 shadow-card border border-[#DCE5E0] space-y-3">
 <div class="flex items-center gap-2 text-emeraldDeep font-extrabold text-sm">
@@ -483,7 +474,6 @@ class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs fo
 </div>
 </div>
 </div>
-<!-- الخطوة 5: معايير الطرف الآخر والإرسال -->
 <div class="form-step hidden space-y-3.5" data-step="5">
 <div class="bg-white rounded-2xl p-4 shadow-card border border-[#DCE5E0] space-y-3">
 <div class="flex items-center gap-2 text-emeraldDeep font-extrabold text-sm">
@@ -546,7 +536,6 @@ class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs fo
 </div>
 </div>
 </div>
-<!-- أزرار التنقل بين الخطوات -->
 <div id="stepNavButtons" class="step-nav-row">
 <button type="button" id="prevStepBtn" onclick="changeStep(-1)" class="step-nav-btn step-nav-prev" style="display:none">
 السابق
@@ -642,7 +631,7 @@ class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs fo
 </div>
 </div>
 </section>
-<!-- صفحة الولي (تظهر فقط عند فتح الرابط الخاص) -->
+<!-- صفحة الولي -->
 <section id="tab-wali" class="tab-panel hidden fade-in space-y-3.5">
 <div class="hero-banner text-white rounded-2xl p-4 space-y-1">
 <h2 class="text-base font-extrabold">صفحة الولي</h2>
@@ -687,7 +676,6 @@ class="w-full px-3 py-2.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs 
 </button>
 </div>
 </div>
-<!-- تبويبات فرعية داخل الإدارة -->
 <div class="grid grid-cols-4 gap-1.5 bg-sandSoft/70 p-1 rounded-2xl text-[11px] font-bold">
 <button type="button" onclick="switchAdminSubtab('profiles')" id="subtab-profiles" class="admin-subtab py-2 rounded-xl bg-white text-emeraldDeep shadow-xs">
 الملفات
@@ -783,9 +771,8 @@ class="w-full px-3 py-2.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs 
 </div>
 </div>
 </section>
-<p id="buildStamp" class="text-center text-[10px] text-inkMuted pt-2" dir="ltr">build 2026-12-22 · synced-2.1.9</p>
+<p id="buildStamp" class="text-center text-[10px] text-inkMuted pt-2" dir="ltr">build 2026-12-22 · synced-2.1.10</p>
 </main>
-<!-- نافذة حوار مخصصة (بديل آمن لـ alert و confirm) -->
 <div id="modalOverlay" class="fixed inset-0 bg-inkDark/60 backdrop-blur-xs z-[10000] hidden items-end sm:items-center justify-center p-3">
 <div id="modalCard" class="w-full max-w-md bg-white rounded-3xl p-4 sm:p-5 shadow-xl border border-[#DCE5E0] space-y-3 max-h-[85vh] overflow-y-auto">
 <div class="flex items-center justify-between border-b border-[#DCE5E0] pb-2.5">
@@ -797,7 +784,6 @@ class="w-full px-3 py-2.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs 
 <div id="modalBody" class="text-xs text-inkDark space-y-2.5"></div>
 </div>
 </div>
-<!-- إشعار خفيف (Toast) -->
 <div id="toastBox" class="fixed top-4 left-1/2 -translate-x-1/2 z-[10001] hidden px-4 py-2.5 rounded-2xl bg-emeraldDeep text-white text-xs font-bold shadow-lg border border-sandGoldLight/50 max-w-xs text-center"></div>
 </div>
 <script>
@@ -861,6 +847,14 @@ bioAbout: "النبذة الشخصية",
 bioVision: "تصوّر الحياة الزوجية",
 bioPartner: "صفات الشريك المطلوبة"
 };
+function normText(v) { return String(v || "").trim(); }
+function syncNavGridLayout() {
+const grid = document.getElementById("mainNavGrid");
+if (!grid) return;
+grid.className = isAdminLoggedIn
+? "w-full max-w-md sm:max-w-lg mx-auto grid grid-cols-4 gap-1"
+: "w-full max-w-md sm:max-w-lg mx-auto grid grid-cols-3 gap-1";
+}
 function getSettings() {
 try {
 const saved = JSON.parse(localStorage.getItem("iffa_dz_settings") || "{}");
@@ -1875,8 +1869,8 @@ const wkFilter = document.getElementById("filterWork") ? document.getElementById
 let me = null;
 try { me = JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null"); } catch (e) {}
 let profiles = getProfiles().filter(p => {
-if (p.status !== "معتمد") return false;
-if (me && (p.code === me.code || p.gender === me.gender)) return false;
+if (normText(p.status) !== "معتمد") return false;
+if (!isAdminLoggedIn && me && (normText(p.code) === normText(me.code) || normText(p.gender) === normText(me.gender))) return false;
 if (wFilter && p.currentWilaya !== wFilter) return false;
 if (mFilter && String(p.maritalStatus || "") !== mFilter && !String(p.maritalStatus || "").startsWith(mFilter + " ")) return false;
 const hasChild = !hasNoChildren(p.hasChildren);
@@ -1898,7 +1892,10 @@ if (ageFilter === "46+" && pAge < 46) return false;
 return true;
 });
 let banner = "";
-if (me) {
+if (isAdminLoggedIn) {
+profiles = profiles.map(p => ({ p, m: me && me.gender !== p.gender ? computeMatch(me, p) : null }));
+banner = `<div class="p-2.5 rounded-xl bg-sandGold/15 border border-sandGold/40 text-[11px] text-inkDark font-semibold">معاينة الإدارة: عرض جميع الملفات المعتمدة (${profiles.length}) بغض النظر عن الجنس.</div>`;
+} else if (me) {
 profiles = profiles.map(p => ({ p, m: computeMatch(me, p) })).sort((a, b) => b.m.score - a.m.score);
 banner = `<div class="p-2.5 rounded-xl bg-sageSoft border border-emeraldDeep/20 text-[11px] text-emeraldDeep font-semibold">الملفات مرتّبة حسب نسبة توافقها مع ملفك (${esc(me.code)}) وتفضيلاتك.</div>`;
 } else {
@@ -1969,7 +1966,7 @@ function openContactModal(targetCode) {
 const s = getSettings();
 const myP = JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null");
 openModal(`طلب تواصل شرعي — الملف ${targetCode}`, `
-<p class="text-xs text-inkMuted leading-relaxed">يتم التنسيق حصراً عبر الولي والضوابط الشرعية. رسوم الوساطة والتنسيق: <strong>${s.mediationFee} دج</strong>.</p>
+<p class="text-xs text-inkMuted leading-relaxed">يتم التنسيق حصراً عبر الولي والضوابط الشرعية. رسوم الوساطة والتنسيق مع الولي: <strong>${s.mediationFee} دج</strong>.</p>
 <div>
 <label class="block text-xs font-bold mb-1">رمز ملفك التعريفي (اختياري)</label>
 <input type="text" id="reqMyCode" value="${myP ? esc(myP.code) : ""}" placeholder="مثال: DZ-1234" class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs font-bold" />
@@ -2074,7 +2071,7 @@ mine.forEach(m => {
 const u = updates.find(x => x.id === m.id);
 if (!u) return;
 if (normReqStatus(u.status) !== normReqStatus(m.status) || (u.note || "") !== (m.note || "")) changed++;
-m.status = u.status; m.note = u.note || ""; m.updatedAt = u.updatedAt || u.updatedAt;
+m.status = u.status; m.note = u.note || ""; m.updatedAt = u.updatedAt || m.updatedAt;
 });
 saveMyRequests(mine);
 renderMyRequests();
@@ -2117,7 +2114,6 @@ openModal("الرسوم وآلية الدفع", `
 </div>
 `);
 }
-/* ===== صفحة الولي ===== */
 let waliCreds = null;
 function initWaliFromHash() {
 const m = /^#wali=(DZ-\d{4}(?:-\d{6})?)\.([A-Za-z0-9]{16,64})$/.exec(location.hash);
@@ -2284,7 +2280,6 @@ return;
 }
 if (!email || !pass) { fail("يرجى إدخال البريد الإلكتروني وكلمة المرور"); return; }
 if (!getScriptUrl()) { fail("لوحة الإدارة غير متاحة قبل ربط خادم Google Apps Script"); return; }
-{
 msg.textContent = "جارٍ التحقق..."; msg.classList.remove("hidden");
 const r = await apiCall({ type: "admin_login", email, password: pass });
 if (!r) { fail("تعذّر الاتصال بالخادم" + (lastApiError ? " — " + lastApiError : "")); return; }
@@ -2296,11 +2291,11 @@ return;
 }
 adminSession = r.session;
 isAdminLoggedIn = true;
+syncNavGridLayout();
 const adminNav = document.getElementById("nav-admin");
 if (adminNav) adminNav.classList.remove("hidden");
 const loaded = await loadAdminFromServer();
-if (!loaded) { adminSession = null; isAdminLoggedIn = false; fail("تم التحقق من الدخول لكن تعذّر تحميل بيانات الإدارة"); return; }
-}
+if (!loaded) { adminSession = null; isAdminLoggedIn = false; syncNavGridLayout(); fail("تم التحقق من الدخول لكن تعذّر تحميل بيانات الإدارة"); return; }
 msg.classList.add("hidden");
 document.getElementById("adminPassInput").value = "";
 document.getElementById("adminLoginBox").classList.add("hidden");
@@ -2326,11 +2321,13 @@ function logoutAdmin(silent) {
 if (adminSession) { apiCall({ type: "admin_logout", session: adminSession }); }
 adminSession = null;
 isAdminLoggedIn = false;
+syncNavGridLayout();
 const adminNav = document.getElementById("nav-admin");
 if (adminNav) adminNav.classList.add("hidden");
 document.getElementById("adminPassInput").value = "";
 document.getElementById("adminDashboardBox").classList.add("hidden");
 document.getElementById("adminLoginBox").classList.remove("hidden");
+renderMatches();
 if (getScriptUrl()) syncFromCloud(false);
 }
 function openRecoveryModal() {
@@ -2674,6 +2671,7 @@ showToast(window.location.href);
 }
 }
 function switchTab(tabName) {
+syncNavGridLayout();
 document.querySelectorAll(".tab-panel").forEach(panel => {
 panel.classList.toggle("hidden", panel.id !== "tab-" + tabName);
 });
