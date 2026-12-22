@@ -783,7 +783,7 @@ class="w-full px-3 py-2.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs 
 </div>
 </div>
 </section>
-<p id="buildStamp" class="text-center text-[10px] text-inkMuted pt-2" dir="ltr">build 2026-12-21 · synced-2.1.7</p>
+<p id="buildStamp" class="text-center text-[10px] text-inkMuted pt-2" dir="ltr">build 2026-12-22 · synced-2.1.8</p>
 </main>
 <!-- نافذة حوار مخصصة (بديل آمن لـ alert و confirm) -->
 <div id="modalOverlay" class="fixed inset-0 bg-inkDark/60 backdrop-blur-xs z-[10000] hidden items-end sm:items-center justify-center p-3">
@@ -1626,6 +1626,11 @@ closeModal();
 showToast("تم إرسال تعديل ملفك للمراجعة");
 }
 async function submitFormFinal() {
+const box = document.getElementById("generatedCodeBox");
+const postBox = document.getElementById("postSubmitActions");
+const submitBtn = document.getElementById("submitFormBtn");
+if (submitBtn) submitBtn.disabled = true;
+try {
 if (!validateStep(1) || !validateStep(3) || !validateStep(4)) return;
 if (!getScriptUrl()) { showToast("التسجيل متوقف مؤقتاً: يجب ربط المنصة بخادم Google Apps Script أولاً"); return; }
 const dispatchChannel = getSelectedDispatchChannel();
@@ -1639,15 +1644,22 @@ if (cdErr) { showToast(cdErr); return; }
 const profile = buildProfileObject();
 profile.dispatchChannel = dispatchChannel;
 profile.seriousnessIntent = document.getElementById("seriousnessIntentInput") ? document.getElementById("seriousnessIntentInput").value : "";
-const box = document.getElementById("generatedCodeBox");
-box.textContent = "جارٍ إرسال ملفك بأمان إلى الخادم...";
-const submitBtn = document.getElementById("submitFormBtn");
-if (submitBtn) submitBtn.disabled = true;
-try {
+if (!profile.code) {
+profile.code = "DZ-" + new Date().getFullYear() + "-LOCAL-" + String(Date.now()).slice(-6);
+}
+if (box) box.textContent = "تم حفظ ملفك مؤقتاً محلياً (" + profile.code + ") — جارٍ المزامنة مع الخادم...";
+if (postBox) postBox.classList.remove("hidden");
+lastSubmittedProfile = profile;
+storeProfileLocally(profile);
+refreshAfterProfile();
+
 const r = await sendToCloud("profile", profile);
 if (!r || !r.ok || !r.code) {
-box.textContent = "لم يتم حفظ الملف. تحقق من الاتصال بالخادم ثم أعد المحاولة.";
-showToast(r && r.error === "dispatch_channel_required" ? "يجب اختيار واتساب الأعمال أو تيليغرام" : (r && r.error === "duplicate" ? "يوجد ملف سابق بهذا الرمز؛ حدّث الصفحة وحاول مجدداً" : "تعذّر الحفظ على الخادم؛ لم تُحفظ بياناتك محلياً كبديل مضلل"));
+const errMsg = r && r.error === "dispatch_channel_required"
+? "يجب اختيار واتساب الأعمال أو تيليغرام"
+: (r && r.error === "duplicate" ? "يوجد ملف سابق بهذا الرمز؛ حدّث الصفحة وحاول مجدداً" : (lastApiError || "تعذّر الحفظ على الخادم؛ حُفظ ملفك محلياً لتتمكن من المتابعة أو نسخ نصه"));
+if (box) box.textContent = "حُفظ محلياً (" + profile.code + ") — لم تكتمل المزامنة: " + errMsg;
+showToast(errMsg);
 return;
 }
 profile.code = r.code;
@@ -1655,19 +1667,23 @@ profile.status = r.status || "قيد المراجعة";
 profile.paymentRef = "بانتظار تأكيد الإرسال";
 lastSubmittedProfile = profile;
 storeProfileLocally(profile);
-box.textContent = `تم حفظ ملفك (${profile.code}) — أكمل إرساله الآن عبر واتساب/تيليغرام لتأكيد المتابعة`;
-document.getElementById("postSubmitActions").classList.remove("hidden");
+if (box) box.textContent = `تم حفظ ملفك (${profile.code}) ومزامنته — اضغط زر الإرسال أدناه لإكمال المتابعة عبر واتساب/تيليغرام`;
+if (postBox) postBox.classList.remove("hidden");
 refreshAfterProfile();
 const shareMessage = formatProfileMessage(profile);
 if (dispatchChannel === "both") { openTelegramShare(shareMessage); setTimeout(() => openWhatsAppShare(shareMessage), 500); }
 else if (dispatchChannel === "telegram") openTelegramShare(shareMessage);
 else if (dispatchChannel === "whatsapp") openWhatsAppShare(shareMessage);
 try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (e) {}
-showToast("تم حفظ ملفك وفتح قناة الإرسال المختارة");
+showToast("تم حفظ ملفك ومزامنته بنجاح");
 } catch (e) {
-box.textContent = "تعذّر الاتصال بالخادم. لم يتم تأكيد التسجيل.";
-showToast("فشل الاتصال؛ أعد المحاولة لاحقاً");
-} finally { if (submitBtn) submitBtn.disabled = false; }
+const msg = (e && e.message) ? e.message : "خطأ غير متوقع أثناء الحفظ";
+if (box) box.textContent = "تعذّر الإرسال: " + msg;
+if (postBox) postBox.classList.remove("hidden");
+showToast("خطأ: " + msg);
+} finally {
+if (submitBtn) submitBtn.disabled = false;
+}
 }
 function sendCurrentProfileToTelegram() {
 const p = lastSubmittedProfile || JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null") || buildProfileObject();
@@ -2757,7 +2773,7 @@ const link = location.href.split("#")[0];
 const waText = `🌿 *منصة العفة للزواج الشرعي في الجزائر*
 تعارف شرعي منضبط عبر الوليّ وباحترام الأسرة، مع إمكانية حساب نسبة التوافق وفق الضوابط والمعايير الشرعية.
 • التسجيل وتصفح التوافق: ${link}
-• واتساب أعمال: ${s.whatsappPhone || "213699391789"}`;
+• واتساب أعمال: @3ouroudzawadj | تيليغرام: @al3iffadz`;
 const tgText = `🌿 منصة العفة للزواج الشرعي في الجزائر
 تعارف شرعي منضبط عبر الوليّ الشرعي، مع عرض الملفات وفق الضوابط ومراعاة السرية والجدية.
 الرابط المباشر: ${link}`;
