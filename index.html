@@ -787,7 +787,7 @@ class="w-full px-3 py-2.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs 
 </div>
 </div>
 </section>
-<p id="buildStamp" class="text-center text-[10px] text-inkMuted pt-2" dir="ltr">build 2026-12-22 · dz69-editcode-2.2.0</p>
+<p id="buildStamp" class="text-center text-[10px] text-inkMuted pt-2" dir="ltr">build 2026-12-22 · dz69-editcode-2.2.1-hardened</p>
 </main>
 <div id="modalOverlay" class="fixed inset-0 bg-inkDark/60 backdrop-blur-xs z-[10000] hidden items-end sm:items-center justify-center p-3">
 <div id="modalCard" class="w-full max-w-md bg-white rounded-3xl p-4 sm:p-5 shadow-xl border border-[#DCE5E0] space-y-3 max-h-[85vh] overflow-y-auto">
@@ -1543,7 +1543,10 @@ const p = lastSubmittedProfile || JSON.parse(localStorage.getItem("iffa_dz_my_pr
 await copyText(formatProfileMessage(p));
 }
 function storeProfileLocally(profile) {
-localStorage.setItem("iffa_dz_my_profile", JSON.stringify(profile));
+const safeLocal = { ...profile };
+delete safeLocal.editCodeHash;
+delete safeLocal.editCodeSalt;
+localStorage.setItem("iffa_dz_my_profile", JSON.stringify(safeLocal));
 const profiles = getProfiles();
 const idx = profiles.findIndex(x => x.code === profile.code);
 if (idx >= 0) profiles[idx] = profile; else profiles.unshift(profile);
@@ -2046,7 +2049,14 @@ const reqId = "REQ-" + Date.now().toString(36).toUpperCase();
 const trackKey = randomKey();
 const item = { id:reqId, targetCode, requesterCode:myCode || "غير محدد", introMessage:intro, paymentRef:payRef, status:"جديد", note:"", createdAt:new Date().toISOString(), updatedAt:new Date().toISOString() };
 const r = await sendToCloud("contact_request", { ...item, trackKey });
-if (!r || !r.ok) { showToast("لم يُحفظ الطلب على الخادم. يرجى المحاولة لاحقاً."); return; }
+if (!r || !r.ok) {
+  if (r && (r.error === "rate_limited" || r.error === "target_rate_limited")) {
+    showToast("تم تجاوز الحد المسموح لإرسال الطلبات مؤقتاً؛ يرجى المحاولة لاحقاً.");
+  } else {
+    showToast("لم يُحفظ الطلب على الخادم. يرجى المحاولة لاحقاً.");
+  }
+  return;
+}
 closeModal();
 const mine = getMyRequests();
 mine.unshift({ id:r.id || reqId, targetCode, trackKey, status:"جديد", note:"", createdAt:item.createdAt, updatedAt:item.updatedAt });
@@ -2246,7 +2256,12 @@ if (!r || !r.ok || !r.profile) {
 showToast(r && r.error === "locked" ? "تم الحظر مؤقتاً لكثرة المحاولات" : "رقم الملف أو كود التعديل غير صحيح");
 return;
 }
-const p = { ...r.profile };
+const existingLocal = getProfileByCode(code) || JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null") || {};
+const p = {
+  ...r.profile,
+  ownerKey: (existingLocal.code === code && existingLocal.ownerKey) ? existingLocal.ownerKey : "",
+  guardianKey: (existingLocal.code === code && existingLocal.guardianKey) ? existingLocal.guardianKey : ""
+};
 setMyEditCode(editCode);
 lastSubmittedProfile = p;
 storeProfileLocally(p);
@@ -2596,6 +2611,8 @@ renderAdminEdits();
 }
 function isProfileUnpaid_(p) {
 const ref = String(p && p.paymentRef || "").trim();
+const st = String(p && p.status || "").trim();
+if (/بانتظار|غير مدفوع|لم يدفع|مرفوض|ملغى/i.test(st)) return true;
 if (!ref) return true;
 return /بانتظار|غير مدفوع|لم يدفع|بانتظار تأكيد الإرسال|بانتظار التأكيد/i.test(ref);
 }
