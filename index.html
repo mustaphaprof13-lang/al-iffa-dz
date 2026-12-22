@@ -148,7 +148,7 @@ if ('serviceWorker' in navigator) {
 <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">
 العفة <span class="text-sandGoldLight font-semibold text-xs sm:text-sm">— زواج شرعي</span>
 </h1>
-<p class="text-[11px] text-white/80">تعارف شرعي منضبط عبر الولي في الجزائر</p>
+<p class="text-[11px] text-white/80">تعارف شرعي منضبط عبر الولي في الجزائر (69 ولاية)</p>
 </div>
 </div>
 <div class="flex items-center gap-1.5">
@@ -504,6 +504,10 @@ class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs fo
 </select>
 <p id="prefPolyHint" class="text-[11px] text-inkMuted mt-1"></p>
 </div>
+<div>
+<label for="profilePaymentRefInput" class="block text-xs font-bold text-inkDark mb-1">مرجع تحويل رسوم الاعتماد (BaridiMob / CCP — اختياري)</label>
+<input type="text" id="profilePaymentRefInput" maxlength="120" placeholder="مثال: رقم العملية أو تاريخ التحويل لتسريع المطابقة" class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs font-semibold" />
+</div>
 <div id="formSummaryPreview" class="p-3 rounded-xl bg-sageSoft/60 border border-emeraldDeep/20 text-xs text-inkDark space-y-1"></div>
 <div id="formFeeNotice" class="p-3 rounded-xl bg-ivoryBg border border-[#DCE5E0] text-xs text-inkDark leading-relaxed"></div>
 <p class="text-[10px] leading-relaxed text-emeraldDeep font-bold">إجباري: اختر إرسال الاستمارة إلى واتساب الأعمال أو تيليغرام (أو كليهما) ليتم حفظ ملفك وتأكيد متابعته مع الإدارة.</p>
@@ -602,6 +606,10 @@ class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs fo
 <option value="46+">46 سنة فأكثر</option>
 </select>
 </div>
+<label class="flex items-center gap-2 text-[11px] text-inkMuted font-semibold pt-0.5">
+<input type="checkbox" id="includeParentWilayaCheck" onchange="renderMatches()" class="accent-emeraldDeep" />
+<span>تضمين الولاية الأم عند اختيار ولاية مستحدثة (59–69)</span>
+</label>
 </div>
 <div class="p-2.5 rounded-xl bg-sageSoft/70 border border-emeraldDeep/15 text-[11px] text-inkDark leading-relaxed">
 <strong>ميثاق الأمانة والسرية:</strong> الملفات المعروضة أمانة شرعية ولا يجوز تصويرها أو نشرها خارج إطار الجدية. التواصل يكون عبر الولي حصراً.
@@ -611,6 +619,14 @@ class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs fo
 <!-- 3. ملفي والرسوم والدفع -->
 <section id="tab-profile" class="tab-panel hidden fade-in space-y-3.5">
 <div id="myProfileCard" class="bg-white rounded-2xl p-4 shadow-card border border-[#DCE5E0] space-y-3"></div>
+<div class="bg-white rounded-2xl p-4 shadow-card border border-[#DCE5E0] space-y-2.5">
+<h3 class="text-sm font-extrabold text-emeraldDeep">استرجاع ملف من جهاز آخر (رقم الملف + كود التعديل)</h3>
+<div class="grid grid-cols-2 gap-2">
+<input type="text" id="recoverCodeInput" dir="ltr" placeholder="DZ-2026-000001" class="px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs font-bold" />
+<input type="text" id="recoverEditCodeInput" dir="ltr" placeholder="ED-XXXXXX" class="px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs font-bold uppercase" />
+</div>
+<button type="button" onclick="recoverProfileByEditCode()" class="w-full py-2.5 rounded-xl bg-emeraldDeep text-white font-bold text-xs">استرجاع الملف للتعديل</button>
+</div>
 <div id="myRequestsCard" class="bg-white rounded-2xl p-4 shadow-card border border-[#DCE5E0] space-y-3"></div>
 <div class="bg-white rounded-2xl p-4 shadow-card border border-[#DCE5E0] space-y-3">
 <h3 class="text-sm font-extrabold text-emeraldDeep">باقات ورسوم الاعتماد والوساطة الشرعية</h3>
@@ -771,7 +787,7 @@ class="w-full px-3 py-2.5 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs 
 </div>
 </div>
 </section>
-<p id="buildStamp" class="text-center text-[10px] text-inkMuted pt-2" dir="ltr">build 2026-12-22 · synced-2.1.10</p>
+<p id="buildStamp" class="text-center text-[10px] text-inkMuted pt-2" dir="ltr">build 2026-12-22 · dz69-editcode-2.2.0</p>
 </main>
 <div id="modalOverlay" class="fixed inset-0 bg-inkDark/60 backdrop-blur-xs z-[10000] hidden items-end sm:items-center justify-center p-3">
 <div id="modalCard" class="w-full max-w-md bg-white rounded-3xl p-4 sm:p-5 shadow-xl border border-[#DCE5E0] space-y-3 max-h-[85vh] overflow-y-auto">
@@ -798,8 +814,24 @@ const WILAYAS_DZ = [
 "42 - تيبازة", "43 - ميلة", "44 - عين الدفلى", "45 - النعامة", "46 - عين تموشنت",
 "47 - غرداية", "48 - غيليزان", "49 - تيميمون", "50 - برج باجي مختار", "51 - أولاد جلال",
 "52 - بني عباس", "53 - إن صالح", "54 - إن قزام", "55 - تقرت", "56 - جانت",
-"57 - المغير", "58 - المنيعة"
+"57 - المغير", "58 - المنيعة",
+"59 - أفلو", "60 - بريكة", "61 - القنطرة", "62 - بئر العاتر", "63 - العريشة",
+"64 - قصر الشلالة", "65 - عين وسارة", "66 - مسعد", "67 - قصر البخاري", "68 - بوسعادة",
+"69 - الأبيض سيدي الشيخ"
 ];
+const PARENT_WILAYA_MAP = {
+"59 - أفلو": "03 - الأغواط",
+"60 - بريكة": "05 - باتنة",
+"61 - القنطرة": "07 - بسكرة",
+"62 - بئر العاتر": "12 - تبسة",
+"63 - العريشة": "13 - تلمسان",
+"64 - قصر الشلالة": "14 - تيارت",
+"65 - عين وسارة": "17 - الجلفة",
+"66 - مسعد": "17 - الجلفة",
+"67 - قصر البخاري": "26 - المدية",
+"68 - بوسعادة": "28 - المسيلة",
+"69 - الأبيض سيدي الشيخ": "32 - البيض"
+};
 const VALUES_OPTIONS = [
 "الصدق والأمانة", "السكينة والهدوء", "برّ الوالدين", "التفاهم والحوار",
 "الجدّية والالتزام", "التعاون الأسري", "الستر والحياء", "القناعة"
@@ -827,7 +859,7 @@ scriptUrl: "",
 telegramUsername: "al3iffadz",
 whatsappPhone: "213699391789",
 maleFee: 1000,
-femaleFee: 0,
+femaleFee: 500,
 mediationFee: 1500,
 ripNumber: "00799999000845446968",
 ccpNumber: "08454469/68",
@@ -926,6 +958,9 @@ function saveRequests(list) {
 localStorage.setItem("iffa_dz_requests", JSON.stringify(list));
 updateAdminBadge();
 }
+const EDIT_CODE_STORAGE_KEY = 'iffa_dz_my_edit_code';
+function getMyEditCode() { try { return String(localStorage.getItem(EDIT_CODE_STORAGE_KEY) || '').trim().toUpperCase(); } catch (e) { return ''; } }
+function setMyEditCode(c) { try { if (c) localStorage.setItem(EDIT_CODE_STORAGE_KEY, String(c).trim().toUpperCase()); } catch (e) {} }
 function getEditRequests() {
 try {
 return JSON.parse(localStorage.getItem("iffa_dz_edit_requests") || "[]");
@@ -985,7 +1020,7 @@ sel.innerHTML = WILAYAS_DZ.map(w => `<option value="${w}" ${w === "16 - الجز
 });
 const filterW = document.getElementById("filterWilaya");
 if (filterW) {
-filterW.innerHTML = `<option value="">كل الولايات</option>` + WILAYAS_DZ.map(w => `<option value="${w}">${w}</option>`).join("");
+filterW.innerHTML = `<option value="">كل الولايات (69)</option>` + WILAYAS_DZ.map(w => `<option value="${w}">${w}</option>`).join("");
 }
 }
 function renderValuesChips() {
@@ -1470,7 +1505,7 @@ prefMaxAge: Number(document.getElementById("prefMaxAgeInput").value) || 40,
 prefMarital,
 acceptsPolygyny,
 status: "قيد المراجعة",
-paymentRef: "بانتظار تأكيد الإرسال",
+paymentRef: (document.getElementById("profilePaymentRefInput")?.value || "").trim() || (prev && prev.paymentRef) || "بانتظار تأكيد الإرسال",
 createdAt: new Date().toISOString()
 };
 }
@@ -1565,7 +1600,7 @@ openModal(`تعديل بيانات الملف (${esc(myP.code)})`, `
 }
 async function submitProfileEdit() {
 const myP = JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null");
-if (!myP || !myP.code || !myP.ownerKey) {
+if (!myP || !myP.code || (!myP.ownerKey && !getMyEditCode())) {
 showToast("تعذّر التحقق من ملكية الملف");
 return;
 }
@@ -1601,6 +1636,7 @@ const r = await apiCall({
 type: "profile",
 data: {
 ...updated,
+editCode: getMyEditCode(),
 seriousnessIntent,
 dispatchChannel
 }
@@ -1658,10 +1694,11 @@ return;
 }
 profile.code = r.code;
 profile.status = r.status || "قيد المراجعة";
-profile.paymentRef = "بانتظار تأكيد الإرسال";
+profile.paymentRef = profile.paymentRef || "بانتظار تأكيد الإرسال";
+if (r.editCode) setMyEditCode(r.editCode);
 lastSubmittedProfile = profile;
 storeProfileLocally(profile);
-if (box) box.textContent = `تم حفظ ملفك (${profile.code}) ومزامنته — اضغط زر الإرسال أدناه لإكمال المتابعة عبر واتساب/تيليغرام`;
+if (box) box.textContent = `تم حفظ ملفك (${profile.code}) ومزامنته${r.editCode ? " • كود التعديل: " + r.editCode : ""} — اضغط زر الإرسال أدناه لإكمال المتابعة`;
 if (postBox) postBox.classList.remove("hidden");
 refreshAfterProfile();
 const shareMessage = formatProfileMessage(profile);
@@ -1871,7 +1908,11 @@ try { me = JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null"); } c
 let profiles = getProfiles().filter(p => {
 if (normText(p.status) !== "معتمد") return false;
 if (!isAdminLoggedIn && me && (normText(p.code) === normText(me.code) || normText(p.gender) === normText(me.gender))) return false;
-if (wFilter && p.currentWilaya !== wFilter) return false;
+if (wFilter) {
+const incParent = !!document.getElementById("includeParentWilayaCheck")?.checked;
+const okW = p.currentWilaya === wFilter || (incParent && PARENT_WILAYA_MAP[wFilter] === p.currentWilaya);
+if (!okW) return false;
+}
 if (mFilter && String(p.maritalStatus || "") !== mFilter && !String(p.maritalStatus || "").startsWith(mFilter + " ")) return false;
 const hasChild = !hasNoChildren(p.hasChildren);
 if (cFilter === "بدون أولاد" && hasChild) return false;
@@ -2195,6 +2236,42 @@ if (r && r.ok) showToast("تم تسجيل قرارك");
 else showToast(r && r.error === "not_pending" ? "سبق اتخاذ قرار في هذا الطلب" : "تعذّر تسجيل القرار");
 loadWali();
 }
+async function recoverProfileByEditCode() {
+const code = (document.getElementById("recoverCodeInput")?.value || "").trim();
+const editCode = (document.getElementById("recoverEditCodeInput")?.value || "").trim().toUpperCase();
+if (!code || !editCode) { showToast("أدخل رقم الملف وكود التعديل"); return; }
+if (!getScriptUrl()) { showToast("يلزم ربط الخادم لاسترجاع الملف"); return; }
+const r = await apiCall({ type: "profile_lookup", data: { code, editCode } });
+if (!r || !r.ok || !r.profile) {
+showToast(r && r.error === "locked" ? "تم الحظر مؤقتاً لكثرة المحاولات" : "رقم الملف أو كود التعديل غير صحيح");
+return;
+}
+const p = { ...r.profile };
+setMyEditCode(editCode);
+lastSubmittedProfile = p;
+storeProfileLocally(p);
+refreshAfterProfile();
+showToast("تم استرجاع الملف بنجاح");
+}
+async function rotateMyEditCode() {
+const myP = JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null");
+if (!myP || !myP.code) return;
+const r = await apiCall({ type: "profile_rotate_edit_code", data: { code: myP.code, ownerKey: myP.ownerKey || "", editCode: getMyEditCode() } });
+if (!r || !r.ok || !r.editCode) { showToast("تعذّر تجديد كود التعديل"); return; }
+setMyEditCode(r.editCode);
+renderMyProfile();
+showToast("تم تجديد كود التعديل وإبطال القديم");
+}
+async function rotateMyGuardianKey() {
+const myP = JSON.parse(localStorage.getItem("iffa_dz_my_profile") || "null");
+if (!myP || !myP.code) return;
+const r = await apiCall({ type: "profile_rotate_guardian_key", data: { code: myP.code, ownerKey: myP.ownerKey || "", editCode: getMyEditCode() } });
+if (!r || !r.ok || !r.guardianKey) { showToast("تعذّر تجديد رابط الوليّ"); return; }
+myP.guardianKey = r.guardianKey;
+storeProfileLocally(myP);
+renderMyProfile();
+showToast("تم تجديد رابط الوليّ وإبطال القديم");
+}
 function guardianLinkFor(myP) {
 return location.href.split("#")[0] + "#wali=" + myP.code + "." + myP.guardianKey;
 }
@@ -2233,9 +2310,10 @@ card.innerHTML = `
 </div>
 <div class="text-xs text-inkDark space-y-1">
 <p><strong>البيانات:</strong> ${myP.gender} — ${myP.age} سنة — ${myP.currentWilaya}</p>
-<p><strong>الحالة:</strong> ${myP.maritalStatus} | ${myP.profession}</p>
+<p><strong>الحالة:</strong> ${myP.maritalStatus} | ${myP.profession} • <strong>الدفع:</strong> ${esc(myP.paymentRef || "بانتظار التأكيد")}</p>
 ${myP.gender === "أنثى" && myP.acceptsPolygyny ? `<p><strong>التعدد:</strong> تقبل التعدد</p>` : ""}
 </div>
+${getMyEditCode() ? `<div class="p-2.5 rounded-xl bg-ivoryBg border border-[#DCE5E0] flex items-center justify-between gap-2 text-xs"><span>كود التعديل: <strong dir="ltr">${esc(getMyEditCode())}</strong></span><div class="flex gap-1.5"><button type="button" onclick="copyText('${esc(getMyEditCode())}')" class="px-2 py-1 rounded-lg bg-sageSoft font-bold">نسخ</button><button type="button" onclick="rotateMyEditCode()" class="px-2 py-1 rounded-lg border font-bold">تجديد</button></div></div>` : ""}
 <button type="button" onclick="openEditProfileModal()" class="w-full py-2 px-3 rounded-xl border border-emeraldDeep/30 bg-ivoryBg text-emeraldDeep font-bold text-xs hover:bg-sageSoft transition">
 تعديل بيانات الاستمارة
 </button>
@@ -2248,6 +2326,7 @@ ${myP.gender === "أنثى" && myP.guardianKey ? `
 <button type="button" onclick="copyText(guardianLinkFor(JSON.parse(localStorage.getItem('iffa_dz_my_profile'))))" class="py-2 rounded-xl bg-white border border-emeraldDeep/30 text-emeraldDeep font-bold text-xs">نسخ الرابط</button>
 <button type="button" onclick="shareGuardianLink('wa')" class="py-2 rounded-xl bg-[#128C7E] text-white font-bold text-xs">واتساب</button>
 <button type="button" onclick="shareGuardianLink('tg')" class="py-2 rounded-xl bg-[#0088cc] text-white font-bold text-xs">تيليغرام</button>
+<button type="button" onclick="rotateMyGuardianKey()" class="col-span-3 py-2 rounded-xl bg-emeraldDeep text-white font-bold text-xs">تجديد رابط الوليّ وإبطال القديم</button>
 </div>
 </div>` : ""}
 `;
