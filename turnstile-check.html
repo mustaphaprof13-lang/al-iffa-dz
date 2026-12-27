@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فحص الحماية - العِفّة</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f5f3e9;color:#183b35;margin:0;padding:24px;display:grid;place-items:center;min-height:100vh}
+main{background:#fff;border:1px solid #dce5e0;border-radius:18px;padding:24px;max-width:420px;width:100%;box-sizing:border-box;text-align:center}
+h1{font-size:22px}p{line-height:1.8;color:#52645e}#captcha{display:flex;justify-content:center;margin:22px 0}
+button{background:#174b40;color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:700;font-size:15px}
+#result{margin-top:18px;font-weight:700;min-height:28px}
+</style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+</head>
+<body>
+<main>
+<h1>فحص حماية العِفّة</h1>
+<p>هذه صفحة اختبار مؤقتة. أكمل التحقق أدناه لفحص اتصال Cloudflare بخادم Supabase. لن يتم إنشاء ملف أو طلب تواصل.</p>
+<div id="captcha"></div>
+<button id="verify" type="button" disabled>فحص التحقق</button>
+<div id="result" role="status" aria-live="polite"></div>
+</main>
+<script>
+(() => {
+const SITE_KEY = "0x4AAAAAAHDTg_mwyTLx7Afb";
+const VERIFY_URL = "https://ixobxhavrjaurxcoahja.supabase.co/functions/v1/aliffa-turnstile-verify";
+let token = "";
+const button = document.getElementById("verify");
+const result = document.getElementById("result");
+function ready() {
+ if (!window.turnstile) return setTimeout(ready, 150);
+ window.turnstile.render("#captcha", {
+  sitekey:SITE_KEY, action:"profile",
+  callback:t=>{token=t;button.disabled=false;result.textContent="اكتمل التحدي. اضغط فحص التحقق."},
+  "expired-callback":()=>{token="";button.disabled=true;result.textContent="انتهت صلاحية التحقق؛ أعد المحاولة."},
+  "error-callback":()=>{token="";button.disabled=true;result.textContent="تعذّر تحميل التحدي؛ حدّث الصفحة."}
+ });
+}
+button.addEventListener("click", async () => {
+ if (!token) return;
+ button.disabled=true; result.textContent="جارٍ فحص الاتصال...";
+ const current=token; token="";
+ try {
+  const response=await fetch(VERIFY_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:current,action:"profile"})});
+  const data=await response.json();
+  if(response.ok && data.success===true) result.textContent="نجح التحقق: Cloudflare وSupabase متصلان.";
+  else if(data.error==="captcha_not_configured") result.textContent="لم يجد الخادم المفتاح السري؛ راجع اسم المتغير CLOUDFLARE_TURNSTILE_SECRET.";
+  else result.textContent="فشل التحقق. أعد تحميل الصفحة وحاول مجدداً.";
+ } catch(e) { result.textContent="تعذّر الاتصال بالخادم. تحقق من الإنترنت ثم أعد المحاولة."; }
+});
+ready();
+})();
+</script>
+</body>
+</html>
