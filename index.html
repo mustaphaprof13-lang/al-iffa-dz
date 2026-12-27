@@ -250,6 +250,11 @@ class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs fo
 <input type="number" id="antiSpamInput" placeholder="اكتب الناتج الرقمي"
 class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-white text-xs font-bold focus:outline-none focus:border-emeraldDeep" />
 </div>
+<div class="p-3 rounded-xl bg-white border border-emeraldDeep/20 space-y-2">
+<p class="text-xs font-bold text-emeraldDeep">التحقق الأمني قبل التسجيل</p>
+<div id="profileTurnstile" class="min-h-[65px] flex justify-center"></div>
+<p class="text-[10px] text-inkMuted">تحقق آمن لحماية بياناتك ومنع التسجيل الآلي.</p>
+</div>
 <div>
 <label class="block text-xs font-bold text-inkDark mb-1.5">الجنس</label>
 <div class="grid grid-cols-2 gap-2.5">
@@ -1331,6 +1336,75 @@ if (next < 1 || next > totalSteps) return;
 currentStep = next;
 updateStepUI();
 }
+const TURNSTILE_SITE_KEY = "0x4AAAAAAHDTg_mwyTLx7Afb";
+const TURNSTILE_VERIFY_URL = "https://ixobxhavrjaurxcoahja.supabase.co/functions/v1/aliffa-turnstile-verify";
+const turnstileTokens = { profile: "", contact: "" };
+const turnstileWidgets = {};
+let turnstileLoader = null;
+function loadTurnstile() {
+if (window.turnstile) return Promise.resolve();
+if (turnstileLoader) return turnstileLoader;
+turnstileLoader = new Promise((resolve, reject) => {
+const script = document.createElement("script");
+script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+script.async = true; script.defer = true;
+script.onload = resolve;
+script.onerror = () => { turnstileLoader = null; reject(new Error("turnstile_load_failed")); };
+document.head.appendChild(script);
+});
+return turnstileLoader;
+}
+async function renderTurnstileWidget(containerId, action) {
+const container = document.getElementById(containerId);
+if (!container) return;
+try {
+await loadTurnstile();
+if (!document.getElementById(containerId) || !window.turnstile) return;
+if (turnstileWidgets[action] !== undefined) {
+try { window.turnstile.remove(turnstileWidgets[action]); } catch (e) {}
+turnstileWidgets[action] = undefined;
+}
+turnstileTokens[action] = "";
+turnstileWidgets[action] = window.turnstile.render("#" + containerId, {
+sitekey: TURNSTILE_SITE_KEY,
+action,
+theme: "light",
+callback: token => { turnstileTokens[action] = token; },
+"expired-callback": () => { turnstileTokens[action] = ""; },
+"error-callback": () => { turnstileTokens[action] = ""; }
+});
+} catch (e) {
+container.textContent = "تعذّر تحميل التحقق الأمني. يرجى تحديث الصفحة والمحاولة مجدداً.";
+}
+}
+async function verifyTurnstile(action) {
+const token = turnstileTokens[action];
+if (!token) {
+showToast("يرجى إكمال التحقق الأمني أولاً");
+return false;
+}
+turnstileTokens[action] = "";
+try {
+const response = await fetch(TURNSTILE_VERIFY_URL, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ token, action })
+});
+const result = await response.json();
+if (!response.ok || result.success !== true) {
+showToast(result.error === "captcha_not_configured"
+? "الحماية لم تُفعّل بعد من إعدادات الخادم؛ لم يتم إرسال الطلب."
+: "فشل التحقق الأمني أو انتهت صلاحيته. أعد التحقق ثم حاول مجدداً.");
+renderTurnstileWidget(action === "profile" ? "profileTurnstile" : "contactTurnstile", action);
+return false;
+}
+return true;
+} catch (e) {
+showToast("تعذّر الاتصال بخدمة التحقق الأمني؛ لم يتم إرسال الطلب.");
+renderTurnstileWidget(action === "profile" ? "profileTurnstile" : "contactTurnstile", action);
+return false;
+}
+}
 let antiSpamExpected = 0;
 function initAntiSpamChallenge() {
 const a = Math.floor(2 + Math.random() * 7);
@@ -1674,6 +1748,7 @@ return;
 saveFormDraft();
 const cdErr = checkSubmissionCooldown();
 if (cdErr) { showToast(cdErr); return; }
+if (!(await verifyTurnstile("profile"))) return;
 const profile = buildProfileObject();
 profile.dispatchChannel = dispatchChannel;
 profile.seriousnessIntent = document.getElementById("seriousnessIntentInput") ? document.getElementById("seriousnessIntentInput").value : "";
@@ -2023,10 +2098,15 @@ openModal(`طلب تواصل شرعي — الملف ${targetCode}`, `
 <label class="block text-xs font-bold mb-1">مرجع الدفع / ملاحظة التحويل (إجباري — 4 أحرف فأكثر)</label>
 <input type="text" id="reqPayRef" placeholder="رقم العملية أو تاريخ التحويل" class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs" />
 </div>
+<div class="p-3 rounded-xl bg-white border border-emeraldDeep/20 space-y-2">
+<p class="text-xs font-bold text-emeraldDeep">التحقق الأمني قبل إرسال الطلب</p>
+<div id="contactTurnstile" class="min-h-[65px] flex justify-center"></div>
+</div>
 <button type="button" onclick="submitContactRequest('${targetCode}')" class="w-full py-2.5 px-4 rounded-xl bg-emeraldDeep text-white font-bold text-xs">
 إرسال طلب التواصل
 </button>
 `);
+renderTurnstileWidget("contactTurnstile", "contact");
 }
 function randomKey() {
 if (window.crypto && crypto.randomUUID) return crypto.randomUUID().replace(/-/g, "");
@@ -2045,6 +2125,7 @@ const payRef = document.getElementById("reqPayRef").value.trim();
 if (!getScriptUrl()) { showToast("طلبات التواصل تتطلب ربط الخادم أولاً"); return; }
 if (intro.length < 25 || isGibberishOrLowEffort(intro)) { showToast("يرجى كتابة تعريف جاد ومفصّل لا يقل عن 25 حرفاً"); return; }
 if (!payRef || payRef.length < 4) { showToast("يرجى إدخال مرجع الدفع أو تفاصيل التحويل لتأكيد الجدية"); return; }
+if (!(await verifyTurnstile("contact"))) return;
 const reqId = "REQ-" + Date.now().toString(36).toUpperCase();
 const trackKey = randomKey();
 const item = { id:reqId, targetCode, requesterCode:myCode || "غير محدد", introMessage:intro, paymentRef:payRef, status:"جديد", note:"", createdAt:new Date().toISOString(), updatedAt:new Date().toISOString() };
@@ -3008,6 +3089,7 @@ const _pw = document.getElementById("adminPassInput");
 if (_pw) _pw.addEventListener("keydown", e => { if (e.key === "Enter") loginAdmin(); });
 populateWilayas();
 initAntiSpamChallenge();
+renderTurnstileWidget("profileTurnstile", "profile");
 renderValuesChips();
 syncMaritalByGender();
 applyGenderFormPhrasing(document.getElementById("genderInput").value);
