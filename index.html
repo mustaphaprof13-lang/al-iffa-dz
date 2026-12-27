@@ -1748,7 +1748,7 @@ const r = await sendToCloud("profile", profile);
 if (!r || !r.ok || !r.code) {
 const errMsg = r && r.error === "dispatch_channel_required"
 ? "يجب اختيار واتساب الأعمال أو تيليغرام"
-: (r && r.error === "duplicate" ? "يوجد ملف سابق بهذا الرمز؛ حدّث الصفحة وحاول مجدداً" : (lastApiError || "تعذّر الحفظ على الخادم؛ حُفظ ملفك محلياً لتتمكن من المتابعة أو نسخ نصه"));
+: (r && r.error === "duplicate" ? "يوجد ملف سابق بهذا الرمز؛ حدّث الصفحة وحاول مجدداً" : (r && r.error ? ("رفض الخادم الطلب: " + r.error) : (lastApiError || "تعذّر الحفظ على الخادم؛ حُفظ ملفك محلياً لتتمكن من المتابعة أو نسخ نصه")));
 if (box) box.textContent = "حُفظ محلياً (" + profile.code + ") — لم تكتمل المزامنة: " + errMsg;
 showToast(errMsg);
 return;
