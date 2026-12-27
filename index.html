@@ -1381,29 +1381,10 @@ async function verifyTurnstile(action) {
 const token = turnstileTokens[action];
 if (!token) {
 showToast("يرجى إكمال التحقق الأمني أولاً");
-return false;
+return "";
 }
 turnstileTokens[action] = "";
-try {
-const response = await fetch(TURNSTILE_VERIFY_URL, {
-method: "POST",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ token, action })
-});
-const result = await response.json();
-if (!response.ok || result.success !== true) {
-showToast(result.error === "captcha_not_configured"
-? "الحماية لم تُفعّل بعد من إعدادات الخادم؛ لم يتم إرسال الطلب."
-: "فشل التحقق الأمني أو انتهت صلاحيته. أعد التحقق ثم حاول مجدداً.");
-renderTurnstileWidget(action === "profile" ? "profileTurnstile" : "contactTurnstile", action);
-return false;
-}
-return true;
-} catch (e) {
-showToast("تعذّر الاتصال بخدمة التحقق الأمني؛ لم يتم إرسال الطلب.");
-renderTurnstileWidget(action === "profile" ? "profileTurnstile" : "contactTurnstile", action);
-return false;
-}
+return token;
 }
 let antiSpamExpected = 0;
 function initAntiSpamChallenge() {
@@ -1748,8 +1729,10 @@ return;
 saveFormDraft();
 const cdErr = checkSubmissionCooldown();
 if (cdErr) { showToast(cdErr); return; }
-if (!(await verifyTurnstile("profile"))) return;
+const turnstileToken = await verifyTurnstile("profile");
+if (!turnstileToken) return;
 const profile = buildProfileObject();
+profile.turnstileToken = turnstileToken;
 profile.dispatchChannel = dispatchChannel;
 profile.seriousnessIntent = document.getElementById("seriousnessIntentInput") ? document.getElementById("seriousnessIntentInput").value : "";
 if (!profile.code) {
@@ -2125,11 +2108,12 @@ const payRef = document.getElementById("reqPayRef").value.trim();
 if (!getScriptUrl()) { showToast("طلبات التواصل تتطلب ربط الخادم أولاً"); return; }
 if (intro.length < 25 || isGibberishOrLowEffort(intro)) { showToast("يرجى كتابة تعريف جاد ومفصّل لا يقل عن 25 حرفاً"); return; }
 if (!payRef || payRef.length < 4) { showToast("يرجى إدخال مرجع الدفع أو تفاصيل التحويل لتأكيد الجدية"); return; }
-if (!(await verifyTurnstile("contact"))) return;
+const turnstileToken = await verifyTurnstile("contact");
+if (!turnstileToken) return;
 const reqId = "REQ-" + Date.now().toString(36).toUpperCase();
 const trackKey = randomKey();
 const item = { id:reqId, targetCode, requesterCode:myCode || "غير محدد", introMessage:intro, paymentRef:payRef, status:"جديد", note:"", createdAt:new Date().toISOString(), updatedAt:new Date().toISOString() };
-const r = await sendToCloud("contact_request", { ...item, trackKey });
+const r = await sendToCloud("contact_request", { ...item, trackKey, turnstileToken });
 if (!r || !r.ok) {
   if (r && (r.error === "rate_limited" || r.error === "target_rate_limited")) {
     showToast("تم تجاوز الحد المسموح لإرسال الطلبات مؤقتاً؛ يرجى المحاولة لاحقاً.");
