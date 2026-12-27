@@ -635,7 +635,7 @@ class="w-full px-3 py-2 rounded-xl border border-[#DCE5E0] bg-ivoryBg text-xs fo
 <p class="font-bold text-emeraldDeep">بيانات الدفع (BaridiMob / CCP):</p>
 <p>رقم الحساب / RIP: <strong id="displayRipText" class="select-all">00799999000845446968</strong></p>
 <p>الحساب الجاري (CCP): <strong id="displayCcpText" class="select-all" dir="ltr">08454469/68</strong></p>
-<p>الاسم: <strong id="displayAccountName">مصطفى — منصة العفة</strong></p>
+<p>الاسم: <strong id="displayAccountName">العِفّة</strong></p>
 </div>
 <div class="grid grid-cols-2 gap-2">
 <button type="button" onclick="sendCurrentProfileToTelegram()" class="py-2.5 px-3 rounded-xl bg-[#0088cc] text-white font-bold text-xs">
@@ -858,12 +858,12 @@ const DEFAULT_SETTINGS = {
 scriptUrl: "",
 telegramUsername: "al3iffadz",
 whatsappPhone: "213699391789",
-maleFee: 1000,
+maleFee: 500,
 femaleFee: 500,
 mediationFee: 1500,
 ripNumber: "00799999000845446968",
 ccpNumber: "08454469/68",
-accountName: "مصطفى — منصة العفة"
+accountName: "العِفّة"
 };
 let currentStep = 1;
 const totalSteps = 5;
@@ -2731,8 +2731,8 @@ const s = getSettings();
 document.getElementById("cfgScriptUrl").value = s.scriptUrl || "";
 document.getElementById("cfgTelegramUser").value = s.telegramUsername || "al3iffadz";
 document.getElementById("cfgWhatsAppPhone").value = s.whatsappPhone || "213699391789";
-document.getElementById("cfgMaleFee").value = s.maleFee ?? 1000;
-document.getElementById("cfgFemaleFee").value = s.femaleFee ?? 0;
+document.getElementById("cfgMaleFee").value = s.maleFee ?? 500;
+document.getElementById("cfgFemaleFee").value = s.femaleFee ?? 500;
 document.getElementById("cfgMediationFee").value = s.mediationFee ?? 1500;
 document.getElementById("cfgRipNumber").value = s.ripNumber || "";
 document.getElementById("cfgCcpNumber").value = s.ccpNumber || "";
